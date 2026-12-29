@@ -31,6 +31,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #pop{position:fixed;left:50%;bottom:calc(44px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;display:flex;gap:6px;padding:0 16px;border-radius:20px;background:#fff;color:#b3261e;box-shadow:0 2px 8px #0008}#pop[hidden],#pt[hidden]{display:none}
 #pt{transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 2px 8px #0008}#pt button{width:auto;padding:0 12px;border-radius:20px}#pd{color:#8c1d16}
 #msg{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:180px;color:#eee}
+@media(max-width:640px){#side{left:12px;width:auto;top:auto;bottom:calc(112px + env(safe-area-inset-bottom,0px));grid-template-columns:104px 1fr;gap:6px}
+#braids{grid-row:span 2;padding:6px;gap:4px;border-radius:14px}#braids button{border-radius:8px}#cols{align-items:center}}
 #side{max-height:calc(100% - 200px);overflow-y:auto;align-content:start}
 #size,#sim{color:#eee}#size{background:none!important;padding:0!important}#sim{display:grid;gap:4px}#sim[hidden]{display:none}
 .pill{display:flex;align-items:center;height:32px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#c4c4c4 var(--f,50%),#fff var(--f,50%));margin:2px 0 6px;color:#111}
@@ -38,10 +40,11 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .pill input{flex:1;min-width:0;height:32px;appearance:none;-webkit-appearance:none;background:none}
 .pill input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:32px}.pill input::-moz-range-thumb{width:12px;height:32px;opacity:0}
 .row{display:flex;gap:8px}.row button{flex:1;width:auto;border-radius:20px;background:var(--bar)}
-#tree{position:fixed;left:12px;bottom:calc(163px + env(safe-area-inset-bottom,0px));width:230px;background:var(--bar);border-radius:12px;padding:4px 8px;color:var(--ink);font-family:ui-monospace,monospace}
+@media(max-width:640px){#side{max-height:42%}}
+#tree{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:230px;background:var(--bar);border-radius:12px;padding:4px 8px;color:var(--ink);font-family:ui-monospace,monospace}
 #tree button{width:auto;height:32px;border-radius:6px;font:inherit}#tl{max-height:25vh;overflow-y:auto}#tl .row{gap:2px}#tl .row button:first-child{flex:1;justify-content:start;padding-left:6px}#tl .row button{flex:none;min-width:32px;background:none}#tl .row button.sel{background:var(--on);color:#fff}#tl svg{width:18px;height:18px}
-@media(max-height:600px){#tree{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
-#msg{position:fixed;top:calc(20px + env(safe-area-inset-top,0px));left:360px;right:12px;pointer-events:none}
+@media(max-width:640px){#tree{left:64px;bottom:auto;top:calc(76px + env(safe-area-inset-top,0px));width:190px}}
+#msg{position:fixed;top:calc(20px + env(safe-area-inset-top,0px));left:360px;right:12px;pointer-events:none}@media(max-width:640px){#msg{display:none}}
 #em{left:68px;top:calc(180px + env(safe-area-inset-top,0px))}#em[hidden]{display:none}#em button{width:auto;padding:0 14px;border-radius:20px}
 /* tidy layout */
 #side{width:232px;gap:10px;scrollbar-width:none;border-radius:18px}#side::-webkit-scrollbar{display:none}
@@ -52,52 +55,27 @@ label{display:flex;align-items:center;gap:6px;margin:0 0 7px}
 #tree{font-family:system-ui,sans-serif}#th{font-weight:600}
 #msg{top:auto;left:50%;right:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:60%;padding:8px 14px;border-radius:18px;background:#000b;text-align:center;opacity:0}
 #msg.show{animation:toast 4s}@keyframes toast{0%,80%{opacity:1}100%{opacity:0}}
-/* compact controls: phones in either orientation */
-@media (max-width:640px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
-#top{max-width:calc(100% - 24px)}#top button{flex:0 1 40px;min-width:0}
-#side{gap:6px}#side>*{min-width:0}
-#braids{padding:6px}#braids button{font-size:10px;line-height:1.2;padding:0 2px;text-align:center}
-#size,#sim:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;padding:8px 10px!important}
-#bx:not([hidden]){display:contents}
-#side .pill{height:32px;margin:0}#side .pill button{width:40px;height:32px}#side .pill input{height:32px}
-#side label,#side .row{grid-column:1/-1;margin:0}#side label{min-height:28px}#side label input{width:auto}
-#cols{padding:6px 8px}
-#giz{width:56px;height:56px}
-#tree{width:auto}#tl{width:190px}
+#sh{display:none}
+/* phones: the panel becomes a bottom sheet */
+@media(max-width:640px){
+ #top{left:8px;gap:0;padding:2px}#top button{width:38px}#tools{left:8px;gap:4px}#em{left:60px;top:calc(150px + env(safe-area-inset-top,0px))}
+ #side{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:36%;display:block}#side>*{margin-bottom:8px}
+ #cols{overflow-x:auto}#sh{display:block;position:fixed;right:8px;bottom:calc(36% + 16px);width:auto;height:30px;padding:0 12px;border-radius:15px;background:var(--bar)}
+ .closed #side{display:none}.closed #sh{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ #giz,#zoom{display:none}#tree{left:auto;right:8px;top:calc(60px + env(safe-area-inset-top,0px));bottom:auto;width:180px}#tl{max-height:16vh}
+ #pop{left:auto;right:120px;transform:none;bottom:calc(36% + 14px)}.closed #pop{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 }
-/* phone upright: settings become a full-width sheet, view controls move up */
-@media (max-width:640px) and (orientation:portrait){
-#side{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:42%}
-#braids{display:flex;overflow-x:auto;scrollbar-width:none}#braids button{flex:0 0 56px;height:56px}
-#cols button{width:32px;height:32px}
-#zoom{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto}
-#giz{right:8px;top:calc(180px + env(safe-area-inset-top,0px));bottom:auto}
-#tree{left:68px;top:calc(76px + env(safe-area-inset-top,0px));bottom:auto}#tl{width:158px;max-height:112px}
-#em{left:12px;top:calc(240px + env(safe-area-inset-top,0px))}
-#pop{bottom:calc(var(--sheet,0px) + 12px)}
-#msg{bottom:calc(var(--sheet,0px) + 64px);max-width:calc(100% - 48px)}
-}
-/* phone sideways: settings use the full height on the right */
-@media (max-height:500px) and (orientation:landscape){
-:root{--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
-#top{left:calc(12px + var(--l));max-width:calc(100% - 268px - var(--l) - var(--r))}
-#tools{left:calc(12px + var(--l))}
-#side{right:calc(12px + var(--r));top:12px;max-height:calc(100% - 24px)}
-#braids{grid-template-columns:repeat(4,1fr)}
-#zoom{right:calc(256px + var(--r))}
-#giz{right:calc(252px + var(--r));bottom:calc(116px + env(safe-area-inset-bottom,0px))}
-#tree{left:calc(68px + var(--l))}#tl{width:158px;max-height:calc(100vh - 192px)}
-#em{left:calc(68px + var(--l));top:76px}
-#pop{left:calc(68px + var(--l));top:76px;bottom:auto;transform:none}
-#msg{left:var(--cx,50%);bottom:64px;max-width:var(--free,60%)}
+@media(max-height:520px) and (min-width:641px){
+ #tools{flex-direction:row;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px))}#em{top:auto;left:12px;bottom:60px}#side{top:8px;max-height:calc(100% - 16px)}
+ #giz{display:none}#zoom{right:256px}#tree{top:64px;bottom:auto;width:200px}#tl{max-height:30vh}
 }
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="bar" id="top">
 <button id="new" title="New project" aria-label="New project"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg></button>
 <button id="imp" title="Import OBJ head" aria-label="Import OBJ head"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
-<button disabled title="Save: stage 2" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 4v5h7V4M7 20v-7h10v7"/></svg></button>
-<button disabled title="Export: stage 2" aria-label="Export"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 14v7h16v-7"/></svg></button>
+<button id="save" title="Save project" aria-label="Save project"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 4v5h7V4M7 20v-7h10v7"/></svg></button>
+<button id="exp" title="Export 3D model" aria-label="Export 3D model"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 14v7h16v-7"/></svg></button>
 <button id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h11a5 5 0 010 10h-3"/></svg></button>
 <button id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H9a5 5 0 000 10h3"/></svg></button>
 <button id="simb" title="Simulation" aria-label="Simulation"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg></button>
@@ -108,23 +86,26 @@ label{display:flex;align-items:center;gap:6px;margin:0 0 7px}
 <button data-t="erase" title="Erase" aria-label="Erase"><svg viewBox="0 0 24 24"><path d="m4 15 10-10 6 6-9 9H8zM9 10l6 6M11 20h10"/></svg></button>
 </div>
 <div class="bar" id="em" hidden><button data-e="point" class="on">By point</button><button data-e="stroke">By stroke</button></div>
+<button id="sh">Hide panel</button>
 <div id="side">
 <div id="braids"></div>
-<div id="size">Size<input id="sz" type="range" min="50" max="220" value="100" aria-label="Braid size">Hang length<input id="hg" type="range" min="0" max="100" value="0" aria-label="Hang length"><div id="bx" hidden>Hair density<input id="dn" type="range" min="40" max="300" value="130" aria-label="Hair density">Curl<input id="cl" type="range" min="0" max="100" value="50" aria-label="Curl">Direction<input id="di" type="range" min="-180" max="180" value="0" aria-label="Hair direction">Weave<input id="wv" type="range" min="0" max="100" value="0" aria-label="Weave"><label><input id="sn" type="checkbox" checked> Snap to braid</label></div></div>
+<div id="size">Size<input id="sz" type="range" min="50" max="220" value="100" aria-label="Braid size">Hang length<input id="hg" type="range" min="0" max="100" value="0" aria-label="Hang length"><div id="bx" hidden>Hair density<input id="dn" type="range" min="40" max="300" value="130" aria-label="Hair density">Curl<input id="cl" type="range" min="0" max="100" value="50" aria-label="Curl">Direction<input id="di" type="range" min="-180" max="180" value="0" aria-label="Hair direction">Weave<input id="wv" type="range" min="0" max="100" value="0" aria-label="Weave"><label><input id="sn" type="checkbox" checked> Snap to braid</label><label><input id="bo" type="checkbox" checked> Both sides of braid</label></div></div>
 <div id="sim" hidden>Weight<input id="sw" type="range" value="50" aria-label="Weight">Stiffness<input id="ss" type="range" value="30" aria-label="Stiffness">Damping<input id="sd" type="range" value="60" aria-label="Damping">Wind<input id="sv" type="range" value="0" aria-label="Wind">Wind direction<input id="sa" type="range" max="360" value="90" aria-label="Wind direction"><label><input id="sc" type="checkbox" checked> Braids collide</label><div class="row"><button id="play">Play</button><button id="rest">Reset</button></div></div>
 <div id="cols"></div>
 </div>
-<div id="tree"><button id="th">Paths ▴</button><div id="tl"></div></div>
 <div id="giz" title="Tap to reset view"><svg viewBox="-50 -50 100 100"><path id="gx" stroke="#6d5"/><path id="gy" stroke="#f44"/><path id="gz" stroke="#56c"/></svg></div>
 <div class="bar" id="zoom"><button id="zin" aria-label="Zoom in">＋</button><button id="zout" aria-label="Zoom out">－</button></div>
+<div id="tree"><button id="th">Paths ▴</button><div id="tl"></div></div>
 <div id="msg" role="status">Draw on the head. Drag the background to rotate.</div>
 <button id="pop" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>Delete braid</button>
 <div id="pt" class="bar" hidden><button id="pd">Delete point</button><button id="ph">Hang from here</button></div>
-<input type="file" id="file" accept=".obj,.glb" hidden>
+<input type="file" id="file" accept=".obj,.glb,.json" hidden>
 <input type="file" id="bfile" accept=".obj,.glb" hidden>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/OBJExporter.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/STLExporter.js"></script>
 <script>
 const $=id=>document.getElementById(id),V=THREE.Vector3,cv=$('c');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -142,6 +123,13 @@ function polar(q){
  return{r,cy,i:Math.max(0,Math.min(H-1,Math.floor((h+1.2)/2.8*H)))*M+Math.min(M-1,Math.floor((Math.atan2(q.x,q.z)/(2*Math.PI)+.5)*M))};
 }
 function collide(q,off){const a=polar(q),min=field[a.i]+off;if(field[a.i]&&a.r<min&&a.r>1e-4){const k=min/a.r;q.x*=k;q.z*=k;q.y=a.cy+(q.y-a.cy)*k}return q}
+const outward=q=>q.clone().sub(new V(0,Math.min(q.y,.3),0)).normalize();
+// put a point exactly on the scalp (pulls floating points down as well as pushing sunk ones out)
+function stick(q,lift){
+ const a=polar(q),row=Math.floor(a.i/M),col=a.i%M;let sum=0,n=0;
+ for(let r=-1;r<=1;r++)for(let c=-1;c<=1;c++){const v=field[Math.max(0,Math.min(H-1,row+r))*M+(col+c+M)%M];if(v){sum+=v;n++}}
+ if(n&&a.r>1e-4){const k=(sum/n+lift)/a.r;q.x*=k;q.z*=k;q.y=a.cy+(q.y-a.cy)*k}return q;
+}
 function buildField(){
  field.fill(0);const A=new V,B=new V,C=new V,q=new V;
  head.traverse(m=>{if(!m.isMesh)return;const pos=m.geometry.attributes.position,ix=m.geometry.index,n=ix?ix.count:pos.count;
@@ -272,13 +260,15 @@ function hairs(s,curve,n,len){
   let q=curve.getPointAt(Math.min(1,u)).clone(),pts=[],flow=t,out=side,lean=0;
   // snap: root each hair on the edge of the nearest braid, streaming toward the stroke
   let near=null,ni=0,nd=.45;braids.forEach(b=>b.p.forEach((v,i)=>{const d=v.distanceTo(q);if(d<nd){nd=d;near=b;ni=i}}));
-  if(near){const bp=near.p[ni];flow=near.p[Math.min(ni+1,near.p.length-1)].clone().sub(near.p[Math.max(ni-1,0)]).normalize();up.copy(near.n[ni]);
-   out=q.clone().sub(bp);out.addScaledVector(up,-out.dot(up)).addScaledVector(flow,-out.dot(flow));
-   if(out.length()<.02)out.crossVectors(up,flow);out.normalize();q=bp.clone().addScaledVector(out,.055*near.size);lean=.6}
-  for(let k=0;k<=16;k++){const f=k/16,a=a0+lean+bendBy*f**1.4,d=out.clone().multiplyScalar(Math.cos(a)).addScaledVector(flow,Math.sin(a));
-   if(k)q.addScaledVector(d,L/16);collide(q,.004);const across=new V().crossVectors(d,up).normalize(),ph=f*Math.PI*4+(h%2)*Math.PI;
+  if(near){const bp=near.p[ni];flow=near.p[Math.min(ni+1,near.p.length-1)].clone().sub(near.p[Math.max(ni-1,0)]).normalize();
+   const up0=outward(bp),across0=new V().crossVectors(up0,flow).normalize(),sign=s.both?(h%2?1:-1):(q.clone().sub(bp).dot(across0)<0?-1:1);
+   out=across0.multiplyScalar(sign);q=bp.clone().addScaledVector(out,.042*near.size);lean=.6}
+  stick(q,.006);
+  for(let k=0;k<=16;k++){const f=k/16,a=a0+lean+bendBy*f**1.4,d=out.clone().multiplyScalar(Math.cos(a)).addScaledVector(flow,Math.sin(a)),nm=outward(q);
+   d.addScaledVector(nm,-d.dot(nm)).normalize();if(k)q.addScaledVector(d,L/16);stick(q,.006);
+   const across=new V().crossVectors(d,nm).normalize(),ph=f*Math.PI*4+((h>>1)%2)*Math.PI;
    // weave: neighbouring hairs cross side to side, passing over and under
-   const c=q.clone().addScaledVector(across,Math.sin(ph)*s.weave*.022*Math.min(1,f*4)).addScaledVector(up,Math.max(0,Math.cos(ph))*s.weave*.008);
+   const c=q.clone().addScaledVector(across,Math.sin(ph)*s.weave*.022*Math.min(1,f*4));stick(c,.006+Math.max(0,Math.cos(ph))*s.weave*.008);
    const w=across.multiplyScalar(.0028*(1-f*.9));pts.push([c.clone().add(w),c.clone().sub(w)])}
   for(let k=0;k<16;k++){const[a,b]=pts[k],[c,d]=pts[k+1];[a,b,c,b,d,c].forEach(v=>pos.push(v.x,v.y,v.z))}
  }
@@ -299,11 +289,17 @@ function renderTree(){
   name.textContent=s.name;if(s===sel)name.className='sel';
   const flip=k=>()=>{stopSim();s[k]=!s[k];if(sel===s)sel=null;redraw()};
   btn(s.hidden?SHUT:EYE,s.hidden?'Show':'Hide',flip('hidden'));btn(s.locked?LOCK:OPEN,s.locked?'Unlock':'Lock',flip('locked'));
+  btn(BIN,'Delete',()=>{if(s.locked){$('msg').textContent='Unlock this path to delete it.';return}stopSim();if(sel===s)sel=null;commit(strokes.filter(x=>x!==s))});
   $('tl').append(row);
  });
 }
-function showPaths(on){$('tl').hidden=!on;$('th').textContent='Paths '+(on?'▴':'▾')}
-$('th').onclick=()=>showPaths($('tl').hidden);
+const BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>';
+let grab=null;
+function moveTree(x,y){const t=$('tree');t.style.left=Math.max(0,Math.min(innerWidth-t.offsetWidth,x))+'px';t.style.top=Math.max(0,Math.min(innerHeight-40,y))+'px';t.style.bottom='auto'}
+$('th').onpointerdown=e=>{const r=$('tree').getBoundingClientRect();grab={x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};$('th').setPointerCapture(e.pointerId)};
+$('th').onpointermove=e=>{if(!grab)return;if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)>6)grab.moved=true;if(grab.moved)moveTree(e.clientX-grab.dx,e.clientY-grab.dy)};
+$('th').onpointerup=$('th').onpointercancel=()=>{if(grab&&!grab.moved){const l=$('tl');l.hidden=!l.hidden;$('th').textContent='Paths '+(l.hidden?'\u25be':'\u25b4')}grab=null};
+addEventListener('resize',()=>{const t=$('tree');if(t.style.top)moveTree(t.offsetLeft,t.offsetTop)});
 function castB(e){ray.setFromCamera({x:e.clientX/cv.clientWidth*2-1,y:1-e.clientY/cv.clientHeight*2},cam);return ray.intersectObjects(braidGroup.children.filter(g=>{const s=g.children[0].userData.s;return!s.hidden&&!s.locked}),true)[0]}
 function build(s){const g=make(s);g.visible=!s.hidden;return g}
 function make(s){
@@ -373,7 +369,7 @@ cv.onpointerdown=e=>{
  if(hi!==null){startDrag(hi);mode='handle'}
  else if(tool==='pen'&&h){mode='draw';base=nearTip(h.point);
   if(base){cur={...base,p:[...base.p],n:[...base.n]};drop(braidGroup.children.find(g=>g.children[0].userData.s===base));cur.hang=0;live=build(cur);braidGroup.add(live)}
-  else cur={p:[],n:[],size:$('sz').value/100,color,style,hang:0,baby,dens:+$('dn').value,curl:$('cl').value/100,dir:$('di').value*Math.PI/180,weave:$('wv').value/100,snap:$('sn').checked};
+  else cur={p:[],n:[],size:$('sz').value/100,color,style,hang:0,baby,dens:+$('dn').value,curl:$('cl').value/100,dir:$('di').value*Math.PI/180,weave:$('wv').value/100,snap:$('sn').checked,both:$('bo').checked};
   addPoint(h)}
  else if(tool==='erase'&&(h||cast(e,braidGroup))){mode='erase';before=strokes;erase(e)}
  else mode='orbit';
@@ -390,7 +386,7 @@ cv.onpointerup=cv.onpointercancel=e=>{
  ptr.delete(e.pointerId);
  if(mode==='draw'&&cur){const s=cur,old=base;if(s.p.length>(old?old.p.length:2)){s.hang=s.baby?0:old?old.hang:$('hg').value/100;base=null;cancel();commit(old?strokes.map(x=>x===old?s:x):[...strokes,s])}else cancel()}
  else if(mode==='erase'||mode==='handle'){if(mode==='handle')popAt=moved<8?drag.i:null;endErase();showHandles()}
- else if(tool==='select'&&mode==='orbit'&&moved<8){const h=castB(e);sel=h?h.object.userData.s:null;popAt=null;if(sel){$('sz').value=sel.size*100;$('hg').value=(sel.hang||0)*100;if(sel.baby){$('dn').value=sel.dens;$('cl').value=sel.curl*100;$('di').value=Math.round(sel.dir*180/Math.PI);$('wv').value=sel.weave*100;$('sn').checked=sel.snap}}redraw()}
+ else if(tool==='select'&&mode==='orbit'&&moved<8){const h=castB(e),same=h&&h.object.userData.s===sel;if(same)insertPoint(h.point);else popAt=null;sel=h?h.object.userData.s:null;if(sel){$('sz').value=sel.size*100;$('hg').value=(sel.hang||0)*100;if(sel.baby){$('dn').value=sel.dens;$('cl').value=sel.curl*100;$('di').value=Math.round(sel.dir*180/Math.PI);$('wv').value=sel.weave*100;$('sn').checked=sel.snap;$('bo').checked=sel.both}}redraw()}
  if(!ptr.size)mode=null;
 };
 const zoom=f=>dist=Math.max(2,Math.min(10,dist*f));
@@ -439,29 +435,14 @@ $('new').onclick=()=>{sel=null;if(strokes.length){commit([]);$('msg').textConten
 $('imp').onclick=()=>$('file').click();
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;$('msg').textContent='Loading '+f.name+'…';
- try{setHead(await loadModel(f));reset();$('msg').textContent='Head loaded. Draw on it.'}
+ try{if(/\.json$/i.test(f.name)){openProject(await f.text());$('msg').textContent='Project opened.';e.target.value='';return}setHead(await loadModel(f));reset();$('msg').textContent='Head loaded. Draw on it.'}
  catch{$('msg').textContent='That file has no readable mesh. Choose an .obj or uncompressed .glb file.'}
  e.target.value='';
 };
-// fit the head into the space the panels leave free (same breakpoints as the CSS)
-const sheet=matchMedia('(max-width:640px) and (orientation:portrait)'),wide=matchMedia('(max-height:500px) and (orientation:landscape)');
-const fit={k:1,x:0,y:0},view={...fit};
-function layout(){
- const w=innerWidth,h=innerHeight,box=id=>$(id).getBoundingClientRect(),up=sheet.matches,side=box('side');
- const x0=up?0:box('tools').right+8,x1=up?w:Math.min(side.left,box('zoom').left)-8,y0=up||wide.matches?box('top').bottom+8:0,y1=up?side.top-8:h;
- const s=Math.max(20,Math.min(h/3,(x1-x0)/1.75,(y1-y0)/2.35)),into=(c,a,b,r)=>Math.max(a+r,Math.min(b-r,c));
- fit.k=h/3/s;fit.x=into(w/2,x0,x1,s*.875)-w/2;fit.y=into(h/2,y0,y1,s*1.175)-h/2;
- Object.entries({sheet:up?h-side.top:0,cx:(x0+x1)/2,free:x1-x0}).forEach(([n,v])=>document.documentElement.style.setProperty('--'+n,v+'px'));
-}
-const compact=()=>showPaths(!sheet.matches&&!wide.matches);
-[sheet,wide].forEach(m=>m.addEventListener('change',compact));
-addEventListener('resize',layout);new ResizeObserver(layout).observe($('side'));
 function frame(){
- const w=innerWidth,h=innerHeight;if(cv.width!==Math.floor(w*R.getPixelRatio())||cv.height!==Math.floor(h*R.getPixelRatio())){R.setSize(w,h,false)}
- for(const i in fit)view[i]=Math.abs(fit[i]-view[i])<.001?fit[i]:view[i]+(fit[i]-view[i])*.25;
- cam.setViewOffset(w,h,-view.x,-view.y,w,h);
- const d=dist*view.k;
- cam.position.set(d*Math.sin(ph)*Math.sin(th),d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,0,0);
+ const w=innerWidth,h=innerHeight;if(cv.width!==Math.floor(w*R.getPixelRatio())||cv.height!==Math.floor(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const d=dist*(w<640?1.35:1);
+ cam.position.set(d*Math.sin(ph)*Math.sin(th),d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,w<640?-.35:0,0);
  const q=cam.quaternion.clone().invert();
  [['gx',new V(1,0,0)],['gy',new V(0,1,0)],['gz',new V(0,0,1)]].forEach(([id,a])=>{a.applyQuaternion(q);$(id).setAttribute('d',`M0 0L${a.x*34} ${-a.y*34}m-3 0a3 3 0 106 0a3 3 0 10-6 0`)});
  simStep();fill();R.render(scene,cam);placePop();requestAnimationFrame(frame);
@@ -501,5 +482,37 @@ let eraseBy='point';
 document.querySelectorAll('#em button').forEach(b=>b.onclick=()=>{eraseBy=b.dataset.e;document.querySelectorAll('#em button').forEach(x=>x.classList.toggle('on',x===b));$('msg').textContent=eraseBy==='point'?'Rub over a braid to erase that part.':'Tap a braid to remove all of it.'});
 const toast=()=>{const m=$('msg');m.classList.remove('show');void m.offsetWidth;m.classList.add('show')};
 new MutationObserver(toast).observe($('msg'),{childList:true});toast();
-placeholder();redraw();compact();layout();Object.assign(view,fit);frame();
+function insertPoint(pt){
+ const nearest=list=>list.reduce((b,v,i)=>v.distanceTo(pt)<b[1]?[i,v.distanceTo(pt)]:b,[-1,Infinity]);
+ const[i,d]=nearest(sel.p),[,td]=nearest(tail(sel).p),ids=anchors.get(sel.p);
+ if(td<d){$('msg').textContent='Add points on the scalp part, above the blue point.';return}
+ let at=ids.find(j=>sel.p[j].distanceTo(sel.p[i])<.05);
+ if(at===undefined){ids.push(i);ids.sort((a,b)=>a-b);at=i;$('msg').textContent='Point added. Drag it to reshape.'}
+ popAt=at;
+}
+// save, open and export
+const downloads=window.claude&&claude.use?claude.use('downloads'):null;
+async function give(filename,data){
+ if(!downloads){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return}
+ $('msg').textContent='Preparing file\u2026';
+ try{const d=await downloads;if(!d)throw 0;await d.save({filename,data});$('msg').textContent='Saved '+filename}
+ catch(e){$('msg').textContent=e&&e.code==='declined'?'Save cancelled.':'This view cannot save files. Try a desktop browser.'}
+}
+const flat=a=>a.flatMap(v=>[+v.x.toFixed(4),+v.y.toFixed(4),+v.z.toFixed(4)]),vecs=a=>{const o=[];for(let i=0;i<a.length;i+=3)o.push(new V(a[i],a[i+1],a[i+2]));return o};
+$('save').onclick=()=>give('braid-project.json',JSON.stringify({app:'braid-studio',customs:customs.map(c=>({...c,pos:[...c.pos]})),
+ strokes:strokes.map(s=>{const t=tails.get(s.p);return{...s,p:flat(s.p),n:flat(s.n),ids:anchors.get(s.p),tail:t&&{len:t.len,size:t.size,p:flat(t.p),n:flat(t.n)}}})}));
+function openProject(text){
+ const d=JSON.parse(text);if(d.app!=='braid-studio')throw 0;stopSim();
+ const base=customs.length;(d.customs||[]).forEach((c,i)=>{customs.push(c);const id=base+i+2,b=document.createElement('button');b.textContent='Braid '+(base+i+1);b.onclick=()=>{style=id;[...$('braids').children].forEach(y=>y.classList.toggle('on',y===b))};$('braids').insertBefore(b,add)});
+ const list=d.strokes.map(({ids,tail:t,...s})=>{const o={...s,style:s.style>1?s.style+base:s.style,p:vecs(s.p),n:vecs(s.n)};if(ids)anchors.set(o.p,ids);if(t)tails.set(o.p,{...t,p:vecs(t.p),n:vecs(t.n)});return o});
+ serial=list.length;sel=null;commit(list);
+}
+$('exp').onclick=()=>{
+ const g=new THREE.Group();g.add(head.clone());braidGroup.children.forEach(b=>{if(b.visible)g.add(b.clone())});g.updateMatrixWorld(true);
+ if(downloads)give('braid-model.stl',new THREE.STLExporter().parse(g,{binary:true}).buffer);
+ else give('braid-model.obj',new THREE.OBJExporter().parse(g));
+};
+$('sh').onclick=()=>{const off=document.body.classList.toggle('closed');$('sh').textContent=off?'Show panel':'Hide panel'};
+$('bo').onchange=()=>{if(sel?.baby)edit({both:$('bo').checked})};
+placeholder();redraw();frame();
 </script></body></html>
