@@ -45,6 +45,16 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #tree button{width:auto;height:32px;border-radius:6px;font:inherit}#tl{max-height:25vh;overflow-y:auto}#tl .row{gap:2px}#tl .row button:first-child{flex:1;justify-content:start;padding-left:6px}#tl .row button{flex:none;min-width:32px;background:none}#tl .row button.sel{background:var(--on);color:#fff}#tl svg{width:18px;height:18px}
 @media(max-width:640px){#tree{left:64px;bottom:auto;top:calc(76px + env(safe-area-inset-top,0px));width:190px}}
 #msg{position:fixed;top:calc(20px + env(safe-area-inset-top,0px));left:360px;right:12px;pointer-events:none}@media(max-width:640px){#msg{display:none}}
+#em{left:68px;top:calc(180px + env(safe-area-inset-top,0px))}#em[hidden]{display:none}#em button{width:auto;padding:0 14px;border-radius:20px}
+/* tidy layout */
+#side{width:232px;gap:10px;scrollbar-width:none;border-radius:18px}#side::-webkit-scrollbar{display:none}
+#braids,#cols,#sim,#bx,#size{border-radius:18px}#braids{grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}#braids button{border-radius:12px;font-size:11px}#cols{padding:8px}#cols button{width:28px}
+#size,#sim{font-size:11px;letter-spacing:.02em}#size.pill,.pill{height:28px;margin:3px 0 7px}.pill button,.pill input{height:28px}
+#sim{background:#0004;padding:10px!important}#size{background:#0004!important;padding:10px 10px 3px!important}
+label{display:flex;align-items:center;gap:6px;margin:0 0 7px}
+#tree{font-family:system-ui,sans-serif}#th{font-weight:600}
+#msg{top:auto;left:50%;right:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:60%;padding:8px 14px;border-radius:18px;background:#000b;text-align:center;opacity:0}
+#msg.show{animation:toast 4s}@keyframes toast{0%,80%{opacity:1}100%{opacity:0}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="bar" id="top">
@@ -61,6 +71,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 <button data-t="pen" class="on" title="Draw" aria-label="Draw"><svg viewBox="0 0 24 24"><path d="M4 20v-4L16 4l4 4L8 20z"/></svg></button>
 <button data-t="erase" title="Erase" aria-label="Erase"><svg viewBox="0 0 24 24"><path d="m4 15 10-10 6 6-9 9H8zM9 10l6 6M11 20h10"/></svg></button>
 </div>
+<div class="bar" id="em" hidden><button data-e="point" class="on">By point</button><button data-e="stroke">By stroke</button></div>
 <div id="side">
 <div id="braids"></div>
 <div id="size">Size<input id="sz" type="range" min="50" max="220" value="100" aria-label="Braid size">Hang length<input id="hg" type="range" min="0" max="100" value="0" aria-label="Hang length"><div id="bx" hidden>Hair density<input id="dn" type="range" min="40" max="300" value="130" aria-label="Hair density">Curl<input id="cl" type="range" min="0" max="100" value="50" aria-label="Curl">Direction<input id="di" type="range" min="-180" max="180" value="0" aria-label="Hair direction">Weave<input id="wv" type="range" min="0" max="100" value="0" aria-label="Weave"><label><input id="sn" type="checkbox" checked> Snap to braid</label></div></div>
@@ -302,7 +313,9 @@ function addPoint(h){
 let base=null,before=null;
 function erase(e){
  const h=castB(e);if(!h||cast(e,head)?.distance<h.distance-.1)return;
- const s=h.object.userData.s,dd=s.p.map(v=>v.distanceTo(h.point)),min=Math.min(...dd),r=Math.max(.09,min+.001);
+ const s=h.object.userData.s;
+ if(eraseBy==='stroke'){strokes=strokes.filter(x=>x!==s);drop(braidGroup.children.find(g=>g.children[0].userData.s===s));return}
+ const dd=s.p.map(v=>v.distanceTo(h.point)),min=Math.min(...dd),r=Math.max(.09,min+.001);
  const td=tail(s).p.map(v=>v.distanceTo(h.point)),tm=Math.min(...td);
  if(tm<min){const q={...s,hang:td.indexOf(tm)*STEP/2.4};strokes=strokes.map(x=>x===s?q:x);drop(braidGroup.children.find(g=>g.children[0].userData.s===s));braidGroup.add(build(q));return}
  const parts=[];let part=null,run=s.off||0;
@@ -349,7 +362,7 @@ $('zin').onclick=()=>zoom(.85);$('zout').onclick=()=>zoom(1.18);
 $('giz').onclick=()=>{th=-1.35;ph=1.5;dist=5.6};
 
 document.querySelectorAll('#tools button').forEach(b=>b.onclick=()=>{
- tool=b.dataset.t;document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x===b));
+ tool=b.dataset.t;$('em').hidden=tool!=='erase';document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x===b));
  if(sel&&tool!=='select'){sel=null;redraw()}
  $('msg').textContent={pen:'Draw on the head. Drag the background to rotate.',select:'Tap a braid. Tap a point for its options, or drag it.',erase:'Rub over a braid to erase that section.'}[tool]});
 const cols=['#1c1a1b','#4a2a1a','#8a5a30','#c9a05a','#7a2e1e','#2a35a8','#5b2585'],names=['Natural black','Chestnut brown','Light brown','Blonde','Auburn','Blue','Purple'];
@@ -432,5 +445,9 @@ ranges.forEach(r=>{const box=document.createElement('div');box.className='pill';
  const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',(t==='+'?'More ':'Less ')+r.getAttribute('aria-label'));b.onclick=()=>{f();r.dispatchEvent(new Event('change'))};return b};
  box.append(btn('−',()=>r.stepDown(5)),r,btn('+',()=>r.stepUp(5)))});
 function fill(){ranges.forEach(r=>{const lo=+r.min||0,hi=r.max===''?100:+r.max;r.parentNode.style.setProperty('--f',(r.value-lo)/(hi-lo)*100+'%')})}
+let eraseBy='point';
+document.querySelectorAll('#em button').forEach(b=>b.onclick=()=>{eraseBy=b.dataset.e;document.querySelectorAll('#em button').forEach(x=>x.classList.toggle('on',x===b));$('msg').textContent=eraseBy==='point'?'Rub over a braid to erase that part.':'Tap a braid to remove all of it.'});
+const toast=()=>{const m=$('msg');m.classList.remove('show');void m.offsetWidth;m.classList.add('show')};
+new MutationObserver(toast).observe($('msg'),{childList:true});toast();
 placeholder();redraw();frame();
 </script></body></html>
