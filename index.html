@@ -28,8 +28,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #zoom{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));flex-direction:column}
 #giz{position:fixed;right:76px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:88px;height:88px;border-radius:50%;background:#6c6c6c;border:2px solid #fff}
 #giz svg{width:100%;height:100%;stroke-width:3}
-#pop{position:fixed;left:50%;bottom:calc(44px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;display:flex;gap:6px;padding:0 16px;border-radius:20px;background:#fff;color:#b3261e;box-shadow:0 2px 8px #0008}#pop[hidden],#pt[hidden]{display:none}
-#pt{transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 2px 8px #0008}#pt button{width:auto;padding:0 12px;border-radius:20px}#pd{color:#8c1d16}
+#pop{position:fixed;left:50%;bottom:calc(44px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;display:flex;gap:6px;padding:0 16px;border-radius:20px;background:#fff;color:#b3261e;box-shadow:0 2px 8px #0008}#pop[hidden]{display:none}
+#pd{color:#8c1d16!important}
 #msg{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:180px;color:#eee}
 @media(max-width:640px){#side{left:12px;width:auto;top:auto;bottom:calc(112px + env(safe-area-inset-bottom,0px));grid-template-columns:104px 1fr;gap:6px}
 #braids{grid-row:span 2;padding:6px;gap:4px;border-radius:14px}#braids button{border-radius:8px}#cols{align-items:center}}
@@ -150,6 +150,24 @@ body.camon{background:transparent!important}
 #side>.drag,#lp>.drag,#pm>.drag,#cam>.drag{position:sticky;right:auto;margin-left:auto;border-radius:0 var(--rad)}.drag.over{background:var(--surf)}
 #side>.drag{margin-bottom:-32px}#lp>.drag{top:-10px;margin:-10px -10px -22px auto}#pm>.drag{top:-10px;margin:-10px -10px -28px auto}#cam{grid-template-columns:minmax(0,1fr)}#cam>.drag{top:-12px;margin:-12px -12px -20px auto}#cat{margin-top:-8px}#side #braids{margin-top:-10px;padding-top:28px}
 @media(max-width:640px){#side>.drag{display:none}#side #braids{margin-top:0;padding-top:8px}}
+/* points panel shares the point brush look */
+#tf{position:fixed;left:68px;top:calc(76px + env(safe-area-inset-top,0px));width:220px;max-height:calc(100% - 90px);overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:var(--rad);background:var(--surf);color:#111;font-size:10.5px;letter-spacing:.01em;z-index:5;box-shadow:0 2px 10px #0004}
+#tf[hidden],#tf [hidden],#pv [hidden],#ring[hidden]{display:none}#tf>*{flex:none}#tf label{margin:0}#tfh{font-weight:600;user-select:none;-webkit-user-select:none}#tft{line-height:1.35}
+#tf .seg button,#pva .seg button,#jtx,#pvz{flex:1;width:auto;height:32px;border-radius:16px;background:#fff;color:#111;font-size:11px}#tf .seg button.on{background:var(--on);color:#fff}
+#jtw{display:grid;grid-template-columns:1fr auto;gap:4px;padding:8px;border-radius:12px;background:#fff8}#jtl{grid-column:1/-1;font-weight:600}#jt{min-width:0;height:32px;border:0;border-radius:8px;background:#fff;color:#111;font-size:11px;padding:0 4px}#jtx{padding:0 12px}
+#tf>.drag{position:sticky;right:auto;top:-10px;margin:-10px -10px -28px auto;border-radius:0 var(--rad)}
+/* snap marker */
+#ring{position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;border:3px solid #1e90ff;border-radius:50%;box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fff;pointer-events:none;z-index:4}
+#ringt{position:absolute;left:32px;top:-4px;white-space:nowrap;padding:4px 10px;border-radius:12px;background:#1467c2;color:#fff;font-size:11px;font-weight:600}
+/* preview with photos underneath */
+#pv{left:300px;max-height:calc(100% - 90px);overflow-y:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#pvw{grid-column:1/-1;position:relative;border-radius:10px;overflow:hidden}#pvw canvas{display:block;width:100%}#pvr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#pvs,#pvq{grid-column:auto;width:auto;height:32px;border-radius:16px;font-size:12px;font-weight:600}#pvq{background:var(--on);color:#fff}#pvs{background:#fff;color:#111}
+#pvp{grid-column:1/-1;display:grid;gap:6px;min-width:0}#pvph{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}#pvz{flex:none;height:26px;padding:0 12px}#pvn{line-height:1.35}
+#pvt{display:flex;gap:6px;overflow-x:auto;padding:2px}#pvt button{flex:none;width:58px;height:auto;border-radius:9px;display:block;font-size:10px;line-height:1.5}#pvt img{display:block;width:58px;height:70px;object-fit:cover;border-radius:8px}#pvt button.on{background:none;color:#111;font-weight:600}#pvt button.on img{box-shadow:0 0 0 2px #1467c2}
+#pva{display:grid;gap:6px}#pva label{margin:0;justify-content:space-between}#pva input{flex:1;min-width:0;accent-color:#464646}
+#pv>.drag{position:sticky;grid-column:1/-1;right:auto;top:-10px;margin:-10px -10px -28px auto;border-radius:0 var(--rad)}
+#ex{left:130px}
+@media(max-width:640px){#pv{left:60px}#ex{left:60px}#tf{left:60px;top:calc(60px + env(safe-area-inset-top,0px));width:190px;max-height:46%}}
 </style></head><body>
 <video id="vid" playsinline muted autoplay hidden></video><canvas id="c"></canvas>
 <div class="bar" id="top">
@@ -170,6 +188,13 @@ body.camon{background:transparent!important}
 <div class="seg" id="pmm"><button data-m="path" class="on">Path</button><button data-m="flat">Flat coil</button><button data-m="cone">Cone</button></div>
 <p id="pmt"></p><div class="ctl" id="cww">Width<input id="cw" type="range" min="40" max="220" value="100" aria-label="Width"></div><div class="ctl" id="chw">Height<input id="ch" type="range" min="20" max="260" value="100" aria-label="Height"></div><div class="ctl" id="ctw">Turns (coil rate)<input id="ct" type="range" min="2" max="10" value="5" aria-label="Turns (coil rate)"></div><div class="ctl" id="cdw">Direction<div class="seg" id="cd"><button data-d="1" class="on">Clockwise</button><button data-d="-1">Anti-clockwise</button></div></div>
 <label><input id="psn" type="checkbox" checked> Snap to braid points</label><button id="pmf">Create braid</button><div class="seg"><button id="pmu">Undo point</button><button id="pmx">Clear</button></div></div>
+<div id="tf" hidden><div id="tfh">Points</div>
+<div class="seg" id="tfm"><button data-m="translate" class="on">Move</button><button data-m="rotate">Rotate</button><button data-m="scale">Scale</button></div>
+<p id="tft"></p>
+<div class="seg"><button id="tfa">Select all</button><button id="tfn">Select none</button></div>
+<div class="seg" id="pt" hidden><button id="pd">Delete point</button><button id="ph">Hang from here</button></div>
+<div id="jtw" hidden><span id="jtl"></span><select id="jt" aria-label="Joint type"></select><button id="jtx">Release</button></div>
+<label><input id="tfp" type="checkbox"> Select several</label><label><input id="tfs2" type="checkbox" checked> Snap to other braids</label><label><input id="tfs" type="checkbox" checked> Stay on scalp</label></div>
 <div class="bar" id="em" hidden><button data-e="point" class="on">By point</button><button data-e="stroke">By stroke</button></div>
 <button id="sh">Hide panel</button>
 <div id="side">
@@ -178,14 +203,17 @@ body.camon{background:transparent!important}
 <div id="sim" hidden>Weight<input id="sw" type="range" value="60" aria-label="Weight">Stiffness<input id="ss" type="range" value="45" aria-label="Stiffness">Damping<input id="sd" type="range" value="35" aria-label="Damping">Wind<input id="sv" type="range" value="0" aria-label="Wind">Wind direction<input id="sa" type="range" max="360" value="90" aria-label="Wind direction">Shake speed<input id="sq" type="range" min="25" max="250" value="100" aria-label="Shake speed"><label><input id="sc" type="checkbox" checked> Braids collide</label><div class="row"><button id="play">Play</button><button id="shake">Shake</button><button id="rest">Reset</button></div></div>
 <div id="cols"></div>
 </div>
-<div id="giz" title="Tap to reset view"><svg viewBox="-50 -50 100 100"><path id="gx" stroke="#6d5"/><path id="gy" stroke="#f44"/><path id="gz" stroke="#56c"/></svg></div>
+<div id="giz" title="Tap to reset view"><svg viewBox="-50 -50 100 100"><path id="gx" stroke="#f44"/><path id="gy" stroke="#6d5"/><path id="gz" stroke="#56c"/></svg></div>
 <div class="bar" id="view"><button id="pvb" title="Studio preview" aria-label="Studio preview"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="lb" title="Lighting" aria-label="Lighting"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 117 0c-.8.7-1 1.5-1 3.500h-5c0-2-.2-2.8-1-3.500z"/></svg></button><button id="sym" title="Symmetry" aria-label="Symmetry" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 10v4M12 18v3M9 7v10H3zM15 7v10h6z"/></svg></button></div>
 <div class="bar" id="zoom"><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
 <div id="tree"><button id="th">Paths ▴</button><div id="tl"></div></div>
-<div id="pv" hidden><div id="pvh">Studio preview<button id="pvx" aria-label="Close preview">✕</button></div><canvas id="pvc"></canvas><select id="pvl" aria-label="Lighting"><option>Soft studio</option><option>Sunlight</option><option>Dramatic</option></select><select id="pvk" aria-label="Head finish"><option value="#8d5a3c">Brown skin</option><option value="#5e382a">Deep skin</option><option value="#b5815c">Tan skin</option><option value="#d9a98a">Light skin</option><option value="#aaa6a2" selected>Clay</option></select><select id="pvm" aria-label="Preview style"><option value="real">Realistic</option><option value="toon">Toon</option><option value="low">Low poly</option><option value="hand">Hand drawn</option><option value="flat">Flat vector</option></select><button id="pvs">Save image</button></div>
+<div id="pv" hidden><div id="pvh">Studio preview<button id="pvx" aria-label="Close preview">✕</button></div><div id="pvw"><canvas id="pvc"></canvas><img id="pvr" alt="" hidden></div><select id="pvl" aria-label="Lighting"><option>Soft studio</option><option>Sunlight</option><option>Dramatic</option></select><select id="pvk" aria-label="Head finish"><option value="#8d5a3c">Brown skin</option><option value="#5e382a">Deep skin</option><option value="#b5815c">Tan skin</option><option value="#d9a98a">Light skin</option><option value="#aaa6a2" selected>Clay</option></select><select id="pvm" aria-label="Preview style"><option value="real">Realistic</option><option value="toon">Toon</option><option value="low">Low poly</option><option value="hand">Hand drawn</option><option value="flat">Flat vector</option></select><button id="pvq">Capture photo</button><button id="pvs">Save image</button>
+<div id="pvp" hidden><div id="pvph">Photos<button id="pvz">Save all</button></div><div id="pvt"></div>
+<div id="pva" hidden><label>Photo over preview<input id="pvo" type="range" min="0" max="100" value="55"></label><div class="seg"><button id="pvf">Save photo</button><button id="pvd">Delete photo</button></div></div><p id="pvn" role="status"></p></div></div>
 <div id="lp" hidden><div id="lph">Light<button id="lx" aria-label="Close lighting">✕</button></div><label><input id="lo" type="checkbox"> Light on</label>Intensity<input id="li" type="range" min="0" max="150" value="70" aria-label="Intensity"><label>Light colour <input id="lc" type="color" value="#ffd9a8"></label><label>Background <input id="pvg" type="color" value="#8d8a87"></label><button id="bgr">Reset background</button><label>Skin colour <input id="sk" type="color" value="#aaa6a2"></label>Skin bumps<input id="sbu" type="range" min="0" max="100" value="0" aria-label="Skin bumps">Skin glow<input id="sem" type="range" min="0" max="100" value="0" aria-label="Skin glow">Left to right<input id="px" type="range" min="-100" max="100" value="50" aria-label="Left to right">Height<input id="py" type="range" min="-100" max="100" value="40" aria-label="Height">Back to front<input id="pz" type="range" min="-100" max="100" value="60" aria-label="Back to front"></div>
 <div id="dl" hidden><b id="dln"></b><span id="dls" role="status"></span><img id="dlimg" alt="Preview to save" hidden><div class="row"><button id="dlgo">Save file</button><button id="dlsh">Share</button><button id="dlx">Close</button></div></div>
 <div class="sheet" id="im" hidden><button id="imf">Model or project file</button><button id="imc">Live camera try-on</button><button id="ima">Capture angle photos</button></div>
+<div class="sheet" id="ex" hidden><button id="exg">GLB, small, keeps colours</button><button id="exo">OBJ, opens in any 3D app</button></div>
 <div class="sheet" id="cam" hidden><b id="cat">Camera</b><span id="cas" role="status"></span>
 <div id="live"><select id="chd" aria-label="Head display"><option value="hide">Braids only</option><option value="ghost">Ghost head</option><option value="solid">Solid head</option></select><label><input id="ctr" type="checkbox" checked> Follow my face</label><label>Fit size<input id="cfs" type="range" min="60" max="160" value="100"></label><label>Fit height<input id="cfy" type="range" min="-60" max="60" value="0"></label></div>
 <button id="casnap">Take photo</button><button id="cazip" hidden>Save all photos</button><button id="caflip">Switch camera</button><button id="cax">Close camera</button></div>
@@ -194,17 +222,16 @@ body.camon{background:transparent!important}
 <button id="pop" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>Delete braid</button>
 <button id="multi">Multi-select</button><button id="ec" hidden>Edit coil</button>
 <button id="cp" hidden><svg viewBox="0 0 24 24"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg>Copy braid</button>
-<div id="pt" class="bar" hidden><button id="pd">Delete point</button><button id="ph">Hang from here</button></div>
+<div id="ring" hidden><span id="ringt"></span></div>
 <input type="file" id="file" accept=".obj,.glb,.json" hidden>
 <input type="file" id="bfile" accept=".obj,.glb" hidden>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/OBJExporter.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/STLExporter.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),V=THREE.Vector3,cv=$('c');
+// loaders, exporters and tools are fetched the first time they are used
+const LIB='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/',ZIP='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',libs={};
+const need=url=>libs[url]||(libs[url]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=url;e.onload=ok;e.onerror=()=>{delete libs[url];no(new Error('Could not load a needed library. Check your connection.'))};document.head.append(e)}));
+const pause=()=>new Promise(r=>setTimeout(r));
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.05,100);
 scene.add(new THREE.HemisphereLight(0xffffff,0x444450,.75),cam);
@@ -236,13 +263,47 @@ function buildField(){
 }
 // average normals across shared positions so imported heads are not faceted
 function smooth(g){
- g.computeVertexNormals();const p=g.attributes.position,n=g.attributes.normal,sum=new Map(),keys=[];
- for(let i=0;i<p.count;i++){const k=Math.round(p.getX(i)*1e4)+','+Math.round(p.getY(i)*1e4)+','+Math.round(p.getZ(i)*1e4);keys.push(k);let v=sum.get(k);if(!v)sum.set(k,v=new V());v.x+=n.getX(i);v.y+=n.getY(i);v.z+=n.getZ(i)}
- for(let i=0;i<p.count;i++){const v=sum.get(keys[i]),l=v.length()||1;n.setXYZ(i,v.x/l,v.y/l,v.z/l)}n.needsUpdate=true;
+ g.computeVertexNormals();g.computeBoundingBox();
+ const p=g.attributes.position,n=g.attributes.normal,b=g.boundingBox,S=131071,k=S/(b.getSize(new V).length()||1),ids=new Map(),at=new Uint32Array(p.count),sum=new Float64Array(p.count*3);
+ for(let i=0;i<p.count;i++){
+  const key=(Math.round((p.getX(i)-b.min.x)*k)*(S+1)+Math.round((p.getY(i)-b.min.y)*k))*(S+1)+Math.round((p.getZ(i)-b.min.z)*k);
+  let j=ids.get(key);if(j===undefined)ids.set(key,j=ids.size);at[i]=j;sum[j*3]+=n.getX(i);sum[j*3+1]+=n.getY(i);sum[j*3+2]+=n.getZ(i)}
+ for(let i=0;i<p.count;i++){const j=at[i]*3,l=Math.hypot(sum[j],sum[j+1],sum[j+2])||1;n.setXYZ(i,sum[j]/l,sum[j+1]/l,sum[j+2]/l)}n.needsUpdate=true;
+}
+// a tree of boxes over the triangles, so finding the scalp does not test every triangle
+function fastHits(m){
+ const g=m.geometry,pos=g.attributes.position,ix=g.index,n=Math.floor((ix?ix.count:pos.count)/3),T=new Float32Array(n*9),C=new Float32Array(n*3),ids=new Uint32Array(n);
+ for(let t=0;t<n;t++){ids[t]=t;for(let k=0;k<3;k++){const i=ix?ix.getX(t*3+k):t*3+k;[pos.getX(i),pos.getY(i),pos.getZ(i)].forEach((v,a)=>{T[t*9+k*3+a]=v;C[t*3+a]+=v/3})}}
+ const box=new Float32Array(n*12+6),A=new Int32Array(n*2+1),B=new Int32Array(n*2+1);let used=0;
+ const split=(lo,hi)=>{
+  const id=used++,o=id*6,c0=[Infinity,Infinity,Infinity],c1=[-Infinity,-Infinity,-Infinity];
+  for(let a=0;a<3;a++){let mn=Infinity,mx=-Infinity;for(let i=lo;i<hi;i++){const t=ids[i];for(let k=a;k<9;k+=3){const v=T[t*9+k];if(v<mn)mn=v;if(v>mx)mx=v}const c=C[t*3+a];if(c<c0[a])c0[a]=c;if(c>c1[a])c1[a]=c}box[o+a]=mn;box[o+3+a]=mx}
+  if(hi-lo<=6){A[id]=lo;B[id]=lo-hi;return id}
+  const d=[0,1,2].map(a=>c1[a]-c0[a]),a=d.indexOf(Math.max(...d)),half=(c0[a]+c1[a])/2;let i=lo,j=hi-1;
+  while(i<=j){if(C[ids[i]*3+a]<half)i++;else{const t=ids[i];ids[i]=ids[j];ids[j--]=t}}
+  if(i===lo||i===hi)i=(lo+hi)>>1;
+  split(lo,i);B[id]=split(i,hi);return id;
+ };
+ if(n)split(0,n);
+ const inv=new THREE.Matrix4(),lr=new THREE.Ray(),a=new V,b=new V,c=new V,q=new V,e1=new V,e2=new V,P=new V,Q=new V;
+ // a hair of slack at the edges, or rays that run exactly along the centre seam slip between triangles
+ const meet=(o,d)=>{e1.subVectors(b,a);e2.subVectors(c,a);P.crossVectors(d,e2);const det=e1.dot(P);if(Math.abs(det)<1e-14)return false;
+  Q.subVectors(o,a);const u=Q.dot(P)/det;if(u<-1e-4||u>1.0001)return false;Q.cross(e1);const v=d.dot(Q)/det;if(v<-1e-4||u+v>1.0001)return false;
+  const t=e2.dot(Q)/det;if(t<0)return false;q.copy(d).multiplyScalar(t).add(o);return true};
+ m.raycast=function(rc,hits){
+  if(!n)return;lr.copy(rc.ray).applyMatrix4(inv.copy(this.matrixWorld).invert());
+  const o=lr.origin,d=lr.direction,unit=q.copy(o).add(d).applyMatrix4(this.matrixWorld).distanceTo(rc.ray.origin),far=rc.far/unit,O=[o.x,o.y,o.z],D=[d.x,d.y,d.z].map(v=>1/(v||1e-12)),stack=[0];
+  while(stack.length){const id=stack.pop(),x=id*6;let t0=0,t1=far;
+   for(let k=0;k<3;k++){const u=(box[x+k]-1e-6-O[k])*D[k],v=(box[x+3+k]+1e-6-O[k])*D[k];if(u<v){if(u>t0)t0=u;if(v<t1)t1=v}else{if(v>t0)t0=v;if(u<t1)t1=u}}
+   if(t0>t1)continue;if(B[id]>=0){stack.push(id+1,B[id]);continue}
+   for(let i=A[id];i<A[id]-B[id];i++){const t=ids[i];a.fromArray(T,t*9);b.fromArray(T,t*9+3);c.fromArray(T,t*9+6);
+    if(!meet(o,d))continue;const point=q.clone().applyMatrix4(this.matrixWorld),distance=point.distanceTo(rc.ray.origin);
+    if(distance>=rc.near&&distance<=rc.far)hits.push({distance,point,object:this,faceIndex:t,face:{normal:b.clone().sub(a).cross(c.clone().sub(a)).normalize()}})}}
+ };
 }
 function setHead(obj){
  if(head)scene.remove(head);
- obj.traverse(m=>{if(m.isMesh){m.material=skin;smooth(m.geometry);}});
+ obj.traverse(m=>{if(m.isMesh){m.material=skin;smooth(m.geometry);fastHits(m)}});
  const box=new THREE.Box3().setFromObject(obj),s=2.2/box.getSize(new V).y,c=box.getCenter(new V);
  head=new THREE.Group();obj.scale.multiplyScalar(s);obj.position.sub(c).multiplyScalar(s);head.add(obj);scene.add(head);head.updateMatrixWorld(true);buildField();
 }
@@ -283,8 +344,9 @@ function bend(s,curve,n,len,w,mat){
  const g=new THREE.Group(),m=new THREE.Mesh(geo,mat);mat.map=mat.bumpMap=null;mat.side=THREE.DoubleSide;m.userData.s=s;g.add(m);return g;
 }
 async function loadModel(f){
- const o=/\.glb$/i.test(f.name)?await new Promise(async(ok,no)=>new THREE.GLTFLoader().parse(await f.arrayBuffer(),'',g=>ok(g.scene),no)):new THREE.OBJLoader().parse(await f.text());
- let n=0;o.traverse(m=>{if(m.isMesh)n++});if(!n)throw 0;o.updateMatrixWorld(true);return o;
+ const glb=/\.glb$/i.test(f.name);await need(LIB+(glb?'loaders/GLTFLoader.js':'loaders/OBJLoader.js'));await pause();
+ const o=glb?await new Promise(async(ok,no)=>new THREE.GLTFLoader().parse(await f.arrayBuffer(),'',g=>ok(g.scene),no)):new THREE.OBJLoader().parse(await f.text());
+ await pause();let n=0;o.traverse(m=>{if(m.isMesh)n++});if(!n)throw 0;o.updateMatrixWorld(true);return o;
 }
 // editable path. Points are stored per path, so a deleted point stays deleted
 const handles=new THREE.Group();scene.add(handles);
@@ -298,38 +360,230 @@ function path(s){
  return{p,n,ids:[...anchors.get(s.p),...(t.p.length?spaced(p,s.p.length-1).filter(i=>i>=s.p.length):[])]};
 }
 function showHandles(){
- handles.clear();if(!sel||tool!=='select'||!strokes.includes(sel))return;
+ handles.clear();if(!sel||!strokes.includes(sel))popAt=null;if(popAt===null)picks.clear();else picks.add(popAt);
+ if(!sel||tool!=='select'||!strokes.includes(sel)){placeGizmo();return}
  more.forEach(s=>{if(!strokes.includes(s))return;const i=s.p.length>>1,m=new THREE.Mesh(dot,blue);m.position.copy(s.p[i]).addScaledVector(s.n[i],.08);m.userData.i=-1;m.renderOrder=2;handles.add(m)});
  const{p,n,ids}=path(sel);
- ids.forEach(i=>{const start=sel.hang&&!sel.baby&&i===sel.p.length-1,m=new THREE.Mesh(dot,start?blue:i<sel.p.length?yellow:white);
-  if(start)m.scale.setScalar(1.8);if(i===popAt)m.scale.multiplyScalar(1.4);
+ ids.forEach(i=>{const start=sel.hang&&!sel.baby&&i===sel.p.length-1,m=new THREE.Mesh(dot,picks.has(i)?orange:start?blue:i<sel.p.length?yellow:white);
+  if(start)m.scale.setScalar(1.8);if(picks.has(i))m.scale.multiplyScalar(1.4);
   m.renderOrder=start?2:1;m.position.copy(p[i]).addScaledVector(n[i],.07*sel.size);m.userData.i=i;handles.add(m)});
+ placeGizmo();
 }
 function pickHandle(e){
  let best=null,bd=32;const v=new V();
  handles.children.forEach(m=>{if(m.userData.i<0)return;v.copy(m.position).project(cam);const d=Math.hypot((v.x+1)/2*cv.clientWidth-e.clientX,(1-v.y)/2*cv.clientHeight-e.clientY)+m.position.distanceTo(cam.position);if(d<bd){bd=d;best=m.userData.i}});
  return best;
 }
+// ---- choosing points and reshaping the braid through them
+const picks=new Set(),orange=paint(0xff5a1f),pivot=new THREE.Object3D();scene.add(pivot);
+let tfMode='translate',tc=null,giz=null,ringAt=null;
+const arc=p=>{const at=[0];for(let i=1;i<p.length;i++)at.push(at[i-1]+p[i].distanceTo(p[i-1]));return at};
+const ease=k=>k<=0?0:k>=1?1:k*k*(3-2*k),inCoil=(s,i)=>!!s.coil&&i<(s.coil.len||s.p.length);
+const isEnd=(s,i)=>!s.box&&(i===0||i===s.p.length-1&&!s.hang);
+const nearest=(v,p)=>{let b=-1,d=Infinity;p.forEach((q,i)=>{const x=q.distanceTo(v);if(x<d){d=x;b=i}});return[b,d]};
+function tapPoint(i,add){
+ if(!add){picks.clear();popAt=i;return}
+ if(picks.has(i)){picks.delete(i);if(popAt===i)popAt=picks.size?[...picks].pop():null}else{picks.add(i);popAt=i}
+}
+// how far each spot on the braid follows: a lone point pulls its surroundings along softly,
+// a set of points moves whole while the points that were not chosen stay where they are
+function follow(p,ids,set){
+ const at=arc(p);if(set.length===1)return at.map(a=>ease(1-Math.abs(a-at[set[0]])/.5));
+ const on=new Set(set),w=p.map(()=>0);
+ for(let k=0;k<ids.length-1;k++){const a=ids[k],b=ids[k+1],x=+on.has(a),y=+on.has(b);for(let i=a;i<=b;i++)w[i]=x+(y-x)*ease((at[i]-at[a])/(at[b]-at[a]||1))}
+ return w;
+}
 function startDrag(i){
- const f=path(sel),bake=i>=sel.p.length;before=strokes;
- drag={i,bake,p:bake?f.p:sel.p,n:bake?f.n:sel.n,ids:bake?f.ids:anchors.get(sel.p),plane:new THREE.Plane()};
- drag.plane.setFromNormalAndCoplanarPoint(cam.getWorldDirection(new V),drag.p[i]);
+ const f=path(sel),set=picks.has(i)&&picks.size>1?[...picks]:[i],bake=set.some(k=>k>=sel.p.length),p=bake?f.p:sel.p,n=bake?f.n:sel.n,ids=bake?f.ids:anchors.get(sel.p),s=sel;before=strokes;
+ const w=follow(p,ids,set);
+ // remember each spot's height above the scalp, to keep it while the braid slides
+ const lift=p.map((v,k)=>{if(!w[k]||k>=s.p.length||s.box||inCoil(s,k))return null;const h=snap(v,n[k]);return h.hit?v.clone().sub(h.p).dot(h.n):null});
+ drag={i,bake,p,n,ids,set,w,lift,solo:set.length===1,snap:null,plane:new THREE.Plane()};
+ drag.plane.setFromNormalAndCoplanarPoint(cam.getWorldDirection(new V),p[i]);
 }
-function swap(q){const old=sel;sel=q;strokes=strokes.map(x=>x===old?q:x);drop(braidGroup.children.find(g=>g.children[0].userData.s===old));braidGroup.add(build(q));showHandles()}
+function swap(q){const old=sel;sel=q;strokes=strokes.map(x=>x===old?q:x);drop(groupOf(old));braidGroup.add(build(q));showHandles()}
+function reshape(move,raise,pin){
+ const p=[],n=[],hug=$('tfs').checked;
+ drag.p.forEach((v,i)=>{
+  const w=drag.w[i],q=v.clone(),m=drag.n[i].clone();if(w){move(q,m,w);m.normalize();
+   if(hug&&drag.lift[i]!==null){const h=snap(q,m);if(h.hit){q.copy(h.p).addScaledVector(h.n,drag.lift[i]+w*raise);m.lerp(h.n,w).normalize()}}}
+  p.push(q);n.push(m)});
+ if(pin)p[drag.i].copy(pin);
+ const q={...sel,hang:drag.bake?0:sel.hang,p,n};anchors.set(p,drag.ids);if(drag.bake)$('hg').value=0;swap(q);
+}
+// lay the dragged point exactly on the braid it snapped to
+function land(t){
+ const d=t.p.clone().sub(drag.p[drag.i]),up=inCoil(t.s,t.j)?new V().copy(t.s.coil.n):t.n,h=snap(t.p,up),high=h.hit?t.p.clone().sub(h.p).dot(h.n):0;
+ drag.kind=defineJoint(sel,drag.i,t,drag.bake);ringAt={p:t.p,text:KINDS[drag.kind]};
+ reshape((q,m,w)=>{q.addScaledVector(d,w);m.lerp(t.n,w)},high-(drag.lift[drag.i]||0),t.p);
+}
+const snapping=e=>drag.solo&&!sel.baby&&$('psn').checked&&!(e&&e.altKey);
 function dragHandle(e){
- const h=cast(e,head),to=h?h.point.clone():ray.ray.intersectPlane(drag.plane,new V);if(!to)return;
- let hn=null;if(h){hn=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(hn.dot(ray.ray.direction)>0)hn.negate()}
- const delta=to.sub(drag.p[drag.i]),at=[0];drag.p.forEach((v,i)=>{if(i)at.push(at[i-1]+v.distanceTo(drag.p[i-1]))});
- const wt=at.map(a=>{const k=Math.max(0,1-Math.abs(a-at[drag.i])/.5);return k*k*(3-2*k)});
- const q={...sel,hang:drag.bake?0:sel.hang,p:drag.p.map((v,i)=>v.clone().addScaledVector(delta,wt[i])),n:drag.n.map((v,i)=>hn?v.clone().lerp(hn,wt[i]).normalize():v)};
- anchors.set(q.p,drag.ids);if(drag.bake)$('hg').value=0;swap(q);
+ const h=cast(e,head),on=snapping(e);
+ if(on&&(drag.snap=snapTarget(e.clientX,e.clientY,sel,drag.snap)))return land(drag.snap);
+ drag.snap=ringAt=null;
+ // points of a coil move in the air, everything else follows the scalp
+ const air=!h||inCoil(sel,drag.i),to=air?ray.ray.intersectPlane(drag.plane,new V):h.point.clone();if(!to)return;
+ let hn=null;if(!air){hn=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(hn.dot(ray.ray.direction)>0)hn.negate()}
+ if(on&&symmetry&&!air){const mid=to.clone().setX(0);if(Math.abs(onScreen(mid)[0]-onScreen(to)[0])<12){to.x=0;ringAt={p:to,text:'Centre line'}}}
+ const d=to.sub(drag.p[drag.i]);
+ reshape((q,m,w)=>{q.addScaledVector(d,w);if(hn&&drag.solo)m.lerp(hn,w)},drag.solo&&!air?-(drag.lift[drag.i]||0):0);
 }
+// a long pull leaves the braid's points far apart; fill the gaps along the scalp
+function fillGaps(q,ids){
+ const p=[],n=[],map=[],high=(v,m)=>{const h=snap(v,m);return h.hit?v.clone().sub(h.p).dot(h.n):0};
+ q.p.forEach((v,i)=>{const a=q.p[i-1],gap=i?a.distanceTo(v):0;
+  if(gap>.1&&!q.box&&!inCoil(q,i)){const m=Math.ceil(gap/.05),y0=high(a,q.n[i-1]),y1=high(v,q.n[i]);
+   for(let k=1;k<m;k++){const c=a.clone().lerp(v,k/m),u=q.n[i-1].clone().lerp(q.n[i],k/m).normalize(),h=snap(c,u),on=h.hit&&$('tfs').checked;p.push(on?h.p.addScaledVector(h.n,y0+(y1-y0)*k/m):c);n.push(on?h.n:u)}}
+  map.push(p.length);p.push(v);n.push(q.n[i])});
+ if(p.length===q.p.length)return map;
+ q.p=p;q.n=n;anchors.set(p,ids.map(i=>map[i]));q.joins=q.joins.map(c=>({...c,i:map[c.i],n:p.length}));return map;
+}
+function endDrag(){
+ const d=drag,s=sel,t=d.snap;ringAt=null;d.snap=null;popAt=d.i;if(strokes===before)return;
+ const q={...s,joins:(s.joins||[]).filter(c=>!d.set.includes(c.i))};
+ anchors.set(q.p,d.ids);const map=fillGaps(q,d.ids),i=map[d.i],chosen=[...picks];popAt=i;picks.clear();chosen.forEach(k=>picks.add(map[k]));
+ if(t&&d.kind==='join'){fuseInto(q,i,t,s);return}
+ if(t){q.joins.push(jointTo(q,i,d.kind,t));$('msg').textContent=KINDS[d.kind]+': '+t.s.name+'. Change the joint in the Points panel.'}
+ if(!q.joins.length)delete q.joins;sel=q;
+ // braids joined to this one keep their place on it, even when it gained points
+ const own=c=>c.to===s.name;strokes=strokes.map(x=>x===s?q:map.length!==q.p.length&&x.joins&&x.joins.some(own)?{...x,joins:x.joins.map(c=>own(c)?{...c,j:map[c.j],m:q.p.length}:c)}:x);
+}
+// ---- the move, rotate and scale gizmo
+async function loadGizmo(){
+ if(tc)return;try{await need(LIB+'controls/TransformControls.js')}catch{$('msg').textContent='The move, rotate and scale gizmo could not load. Dragging points still works.';return}
+ if(tc)return;tc=new THREE.TransformControls(cam,cv);tc.setSize(.62);tc.setSpace('local');scene.add(tc);
+ tc.addEventListener('mouseDown',()=>{
+  giz={};stopSim();startDrag(popAt);
+  const c=new V;drag.set.forEach(i=>c.add(drag.p[i]));c.divideScalar(drag.set.length);
+  giz={c,at:pivot.position.clone(),q:pivot.quaternion.clone(),qi:pivot.quaternion.clone().invert(),up:new V(0,0,1).applyQuaternion(pivot.quaternion)}});
+ tc.addEventListener('objectChange',()=>{
+  if(!giz||!giz.c)return;const d=pivot.position.clone().sub(giz.at),turned=pivot.quaternion.clone().multiply(giz.qi),k=pivot.scale;
+  if(tfMode==='translate'&&snapping()){const[x,y]=onScreen(drag.p[drag.i].clone().add(d));if(drag.snap=snapTarget(x,y,sel,drag.snap))return land(drag.snap);ringAt=null}
+  reshape((q,m,w)=>{const r=new THREE.Quaternion().slerp(turned,w);
+   q.sub(giz.c).applyQuaternion(giz.qi);['x','y','z'].forEach(a=>q[a]*=1+(Math.max(.05,k[a])-1)*w);
+   q.applyQuaternion(giz.q).applyQuaternion(r).add(giz.c).addScaledVector(d,w);m.applyQuaternion(r)},d.dot(giz.up))});
+ tc.addEventListener('mouseUp',()=>{if(!giz)return;giz=null;endDrag();endErase();showHandles()});
+ placeGizmo();
+}
+function placeGizmo(){
+ if(!tc||giz)return;
+ if(!sel||tool!=='select'||!picks.size||!strokes.includes(sel)||sel.locked){if(tc.object)tc.detach();return}
+ const{p,n}=path(sel),set=[...picks].filter(i=>p[i]),c=new V,up=new V;set.forEach(i=>{c.add(p[i]);up.add(n[i])});c.divideScalar(set.length);up.normalize();
+ const i=set[0],y=p[Math.min(p.length-1,i+2)].clone().sub(p[Math.max(0,i-2)]);y.addScaledVector(up,-y.dot(up));if(y.lengthSq()<1e-6)y.copy(basis(up)[0]);y.normalize();
+ pivot.position.copy(c).addScaledVector(up,.07*sel.size);pivot.scale.set(1,1,1);
+ pivot.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V().crossVectors(y,up),y,up));tc.setMode(tfMode);tc.attach(pivot);
+}
+const dropGizmo=()=>{if(tc)tc.pointerUp({button:0})};
+// true when the press lands on the gizmo; the middle of the move gizmo is left to the point itself
+function grabGizmo(e){
+ if(!tc||!tc.object||e.button)return false;
+ tc.pointerHover({x:e.clientX/cv.clientWidth*2-1,y:1-e.clientY/cv.clientHeight*2,button:0});
+ if(tc.axis&&!(tfMode==='translate'&&tc.axis==='XYZ'))return true;
+ tc.enabled=false;tc.axis=null;return false;
+}
+// ---- snapping: ends pull hardest, then points, then anywhere along a braid
+const onScreen=v=>{const q=v.clone().project(cam);return[(q.x+1)/2*cv.clientWidth,(1-q.y)/2*cv.clientHeight,q.z]};
+function snapTarget(x,y,self,held){
+ let best=null,score=1;const eye=new V;
+ strokes.forEach(s=>{
+  if(s===self||s.hidden||s.baby||symmetry&&self&&s.link&&s.link===self.link)return;
+  const marks=new Set(anchors.get(s.p)||[]),last=s.p.length-1;let atEnd=false;
+  const order=[last,0];for(let j=1;j<last;j++)order.push(j);
+  order.forEach(j=>{if(s.box&&j||atEnd&&j&&j!==last)return;const v=s.p[j];
+   const end=!s.box&&(j===0||j===last),reach=(end?s.coil&&j===last?40:30:marks.has(j)?20:14)*(held&&held.s===s&&held.j===j?1.5:1),q=onScreen(v),d=Math.hypot(q[0]-x,q[1]-y);
+   if(d>=reach||q[2]>1||s.n[j].dot(eye.copy(cam.position).sub(v).normalize())<-.15)return;
+   if(end)atEnd=true;const k=d/reach*(end?.55:marks.has(j)?.85:1);if(k<score){score=k;best={s,j,p:v.clone(),n:s.n[j].clone(),end:end?(j?1:0):null}}})});
+ return best;
+}
+// ---- joints. A joint is stored on the braid that joins: which of its points, onto which point of which path
+const KINDS={join:'Continues as one braid',tuck:'Feeds in underneath',tie:'Tied with a band',over:'Crosses over',under:'Crosses under'};
+const alike=(a,b)=>a.style===b.style&&a.color===b.color&&Math.abs(a.size-b.size)<.01;
+const fusable=(a,b)=>!a.box&&!b.box&&!a.baby&&!b.baby&&!b.locked&&alike(a,b);
+// end to end continues the braid, an end on a braid feeds in, and crossings alternate over and under
+function defineJoint(s,i,t,baked){
+ const end=!s.box&&(i===0||i===(baked?drag.p:s.p).length-1&&(baked||!s.hang)),tip=isEnd(t.s,t.j);
+ if(end)return tip?(fusable(s,t.s)?'join':'tie'):'tuck';if(tip)return'over';
+ const others=(s.joins||[]).filter(c=>c.i!==i&&(c.k==='over'||c.k==='under')).sort((a,b)=>Math.abs(a.i-i)-Math.abs(b.i-i)),c=others.find(c=>c.i<i)||others[0];
+ return c&&c.k==='over'?'under':'over';
+}
+const jointTo=(s,i,k,t)=>({i,n:s.p.length,k,to:t.s.name,j:t.j,m:t.s.p.length,h:.04*t.s.size});
+const twinName=(name,link)=>{const b=strokes.find(x=>x.name===name),t=b&&b.link&&b.link!==link&&strokes.find(x=>x.link===b.link&&x.side!==b.side);return t?t.name:name};
+// joined points stay joined: when the braid underneath moves, the joint moves with it
+function holdJoints(list){
+ if(!list.some(s=>s.joins))return list;const by=new Map(list.map(s=>[s.name,s]));
+ return list.map(s=>{
+  if(!s.joins)return s;let p=s.p,moved=false;const keep=[];
+  s.joins.forEach(c=>{
+   const b=by.get(c.to);if(!b||b===s)return;let{i,j}=c,d;
+   if(c.m!==b.p.length){if(c.n!==p.length)return;[j,d]=nearest(p[i],b.p);if(d>.12)return}
+   if(c.n!==p.length){[i,d]=nearest(b.p[j],p);if(d>.12)return}
+   const gap=b.p[j].clone().sub(p[i]);
+   if(gap.length()>1e-4&&!s.locked){const at=arc(p);p=p.map((v,x)=>v.clone().addScaledVector(gap,ease(1-Math.abs(at[x]-at[i])/.5)));moved=true}
+   keep.push({...c,i,n:p.length,j,m:b.p.length,h:.04*b.size})});
+  if(!moved&&JSON.stringify(keep)===JSON.stringify(s.joins))return s;
+  const q={...s,p,joins:keep.length?keep:undefined};if(moved)anchors.set(p,anchors.get(s.p)||[0,p.length-1]);
+  if(sel===s)sel=q;more=more.map(x=>x===s?q:x);by.set(s.name,q);return q});
+}
+// raise, sink or tuck the braid around each joint
+function shapeJoints(s,p,n){
+ const at=arc(p),w=.04*s.size,bump=x=>x>=1?0:(1+Math.cos(Math.PI*x))/2;
+ const by=s.joins.map(c=>c.k==='over'?[c.i,1.5*c.h+.35*w,2.6*(w+c.h)]:c.k==='under'?[c.i,-.95*c.h-.3*w,1.7*(w+c.h)]:c.k==='tuck'?[c.i,-.35*c.h,4*w]:null).filter(Boolean);
+ p.forEach((v,i)=>{let y=0;by.forEach(([k,h,r])=>y+=h*bump(Math.abs(at[i]-at[k])/r));if(y)v.addScaledVector(n[i],y)});
+}
+const bandMat=()=>new THREE.MeshStandardMaterial({color:0x222226,roughness:.5});
+function bands(g,s,p,n,w){
+ (s.joins||[]).forEach(c=>{if(c.k!=='tie')return;const t=p[Math.min(p.length-1,c.i+1)].clone().sub(p[Math.max(0,c.i-1)]).normalize(),m=new THREE.Mesh(new THREE.TorusGeometry(Math.max(w,c.h)*.8,Math.max(w,c.h)*.26,10,20),bandMat());
+  m.position.copy(p[c.i]).addScaledVector(n[c.i],w*.4);m.quaternion.setFromUnitVectors(new V(0,0,1),t);m.userData.s=s;g.add(m)});
+}
+// ---- continuing one braid with another path
+const turned=r=>({p:[...r.p].reverse(),n:[...r.n].reverse(),ids:r.ids.map(i=>r.p.length-1-i).reverse(),hang:0});
+const asPath=s=>({p:s.p,n:s.n,ids:anchors.get(s.p)||[0,s.p.length-1],hang:s.hang||0});
+// add runs away from the shared point; at the end of the braid it follows on, at the start it leads in
+function extend(b,atEnd,add){
+ const own=asPath(b);let p,n,ids,at,coil;
+ if(atEnd){at=own.p.length-1;p=[...own.p,...add.p.slice(1)];n=[...own.n,...add.n.slice(1)];ids=[...own.ids,...add.ids.filter(i=>i).map(i=>i+at)];coil=b.coil&&{...b.coil,len:b.coil.len||b.p.length}}
+ else{const r=turned(add);at=r.p.length-1;p=[...r.p.slice(0,-1),...own.p];n=[...r.n.slice(0,-1),...own.n];ids=[...r.ids.filter(i=>i<at),...own.ids.map(i=>i+at)]}
+ anchors.set(p,ids);return{at,s:{...b,p,n,coil,hang:atEnd?add.hang:b.hang||0}};
+}
+function fuse(a,i,b,j){
+ const way=i===0?asPath(a):turned(asPath(a)),r=extend(b,j!==0,way);
+ if(j===0&&i!==0&&a.coil)r.s.coil={...a.coil,len:a.coil.len||a.p.length};
+ const joins=[...(b.joins||[]),...(a.joins||[])].filter(c=>c.to!==a.name&&c.to!==b.name).map(c=>({...c,n:-1}));r.s.joins=joins.length?joins:undefined;
+ if(a.link&&a.link===b.link){r.s.link=r.s.side=undefined;r.s.solo=true}
+ return r;
+}
+function fuseInto(q,i,t,old){
+ const r=fuse(q,i,t.s,t.j);strokes=strokes.flatMap(x=>x===old?[]:x===t.s?[r.s]:[x]);sel=r.s;popAt=r.at;picks.clear();
+ $('msg').textContent='Joined into '+t.s.name+' as one braid. Undo separates them.';
+}
+// ---- the Points panel
+const jointAt=()=>sel&&popAt!==null&&picks.size===1&&(sel.joins||[]).find(c=>c.i===popAt);
+let shown='';
+function showPoints(){
+ const on=!!sel&&tool==='select'&&strokes.includes(sel);$('tf').hidden=!on;if(!on){shown='';return}
+ const c=jointAt(),b=c&&strokes.find(x=>x.name===c.to),now=[sel.name,picks.size,popAt,c&&c.k,c&&c.to,multiOn].join();if(now===shown)return;shown=now;
+ $('tft').textContent=!picks.size?'Tap a point to select it, or drag one to reshape. Tap the braid between points to add one.':picks.size===1?'1 point selected. Drag it along the scalp, or use the arrows and rings.':picks.size+' points selected. They move, turn and scale together.';
+ $('pt').hidden=picks.size!==1;$('tfn').disabled=!picks.size;$('jtw').hidden=!c;if(!c)return;
+ const kinds=isEnd(sel,c.i)?['tuck','tie',...(b&&isEnd(b,c.j)&&fusable(sel,b)?['join']:[])]:['over','under'];if(!kinds.includes(c.k))kinds.push(c.k);
+ $('jtl').textContent='Joint with '+c.to;$('jt').replaceChildren(...kinds.map(k=>{const o=document.createElement('option');o.value=k;o.textContent=KINDS[k];return o}));$('jt').value=c.k;
+}
+function amend(q){const s=sel;sel=q;commit(strokes.map(x=>x===s?q:x))}
+$('jt').onchange=()=>{
+ const c=jointAt(),k=$('jt').value;if(!c)return;stopSim();
+ if(k==='join'){const s=sel,b=strokes.find(x=>x.name===c.to);before=strokes;fuseInto({...s},c.i,{s:b,j:c.j},s);endErase();return}
+ amend({...sel,joins:sel.joins.map(x=>x===c?{...c,k}:x)})};
+$('jtx').onclick=()=>{const c=jointAt();if(!c)return;stopSim();const joins=sel.joins.filter(x=>x!==c);amend({...sel,joins:joins.length?joins:undefined})};
+document.querySelectorAll('#tfm button').forEach(b=>b.onclick=()=>{tfMode=b.dataset.m;document.querySelectorAll('#tfm button').forEach(x=>x.classList.toggle('on',x===b));
+ if(sel&&popAt===null)$('msg').textContent='Select one or more points first.';placeGizmo()});
+$('tfa').onclick=()=>{if(!sel)return;const ids=path(sel).ids;ids.forEach(i=>picks.add(i));popAt=ids[ids.length-1];showHandles()};
+$('tfn').onclick=()=>{popAt=null;showHandles()};
 function placePop(){
  $('ec').hidden=!(sel&&sel.coil&&tool==='select');$('multi').hidden=tool!=='select';
- const on=!!(sel&&tool==='select'&&strokes.includes(sel)&&mode!=='handle');$('pop').hidden=$('cp').hidden=!on;
- const m=on&&handles.children.find(h=>h.userData.i===popAt),el=$('pt');el.hidden=!m;if(!m)return;
- const v=m.position.clone().project(cam);
- el.style.left=Math.max(130,Math.min(innerWidth-130,(v.x+1)/2*cv.clientWidth))+'px';el.style.top=Math.max(30,(1-v.y)/2*cv.clientHeight-52)+'px';
+ const on=!!(sel&&tool==='select'&&strokes.includes(sel)&&mode!=='handle'&&mode!=='gizmo');$('pop').hidden=$('cp').hidden=!on;
+ showPoints();
+ const el=$('ring');el.hidden=!ringAt;if(!ringAt)return;const v=ringAt.p.clone().project(cam);
+ el.style.left=(v.x+1)/2*cv.clientWidth+'px';el.style.top=(1-v.y)/2*cv.clientHeight+'px';$('ringt').textContent=ringAt.text;
 }
 $('cp').onclick=()=>group().forEach(copyBraid);
 $('pop').onclick=()=>{const g=group();if(!g.length)return;stopSim();sel=null;more=[];popAt=null;commit(strokes.filter(x=>!g.includes(x)))};
@@ -346,7 +600,7 @@ $('pd').onclick=()=>{
   np=[...p.slice(0,a+1),...mid,...p.slice(b)];nn=[...n.slice(0,a+1),...mn,...n.slice(b)];
   const shift=a+mid.length+1-b;ni=[...ids.slice(0,k),...ids.slice(k+1).map(i=>i+shift)]}
  if(np.length<3)return change(null);
- anchors.set(np,ni);change({...s,hang:bake?0:s.hang,p:np,n:nn});
+ anchors.set(np,ni);change({...s,hang:bake?0:s.hang,p:np,n:nn,joins:s.joins&&s.joins.filter(c=>c.i!==popAt),coil:s.coil&&s.coil.len&&popAt<s.coil.len?undefined:s.coil});
 };
 $('ph').onclick=()=>{
  const s=sel,i=popAt;if(!s||i===null)return;stopSim();
@@ -389,7 +643,7 @@ const COPY='<svg viewBox="0 0 24 24"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></sv
 function renderTree(){
  const used=new Set();$('tl').replaceChildren();
  strokes.forEach(s=>{
-  if(!s.name||used.has(s.name))s.name=(s.baby?'Baby hair ':s.coil?'Coil ':'Braid ')+String(++serial).padStart(3,'0');used.add(s.name);
+  if(!s.name||used.has(s.name)){const kind=s.baby?'Baby hair ':s.coil?'Coil ':'Braid ';do s.name=kind+String(++serial).padStart(3,'0');while(strokes.some(x=>x!==s&&x.name===s.name))}used.add(s.name);
   const row=document.createElement('div');row.className='node'+(s===sel||more.includes(s)?' sel':'')+(s.baby?' baby':'');
   const btn=(html,label,f)=>{const b=document.createElement('button');b.innerHTML=html;b.title=label;b.setAttribute('aria-label',label+' '+s.name);b.onclick=f;row.append(b);return b};
   const name=btn('<span></span><i></i>','Select',()=>{if(s.locked||s.hidden){$('msg').textContent='Unlock and show this path to edit it.';return}choose(s)});name.onclick=e=>{if(s.locked||s.hidden)return;if(sel&&(multiOn||e.shiftKey||e.ctrlKey||e.metaKey)){toggle(s);redraw()}else{more=[];choose(s)}};
@@ -410,7 +664,7 @@ function copyBraid(s){
  const box3=new THREE.Box3().setFromPoints(s.p),diag=box3.getSize(new V).length();let len=0;s.p.forEach((v,i)=>{if(i)len+=v.distanceTo(s.p[i-1])});
  const gap=!s.box&&len>3*diag?diag*.9:(s.box?.2:.12)*s.size;
  const lift=v=>{const q=v.clone(),r=polar(q).r;return r-polar(stick(q,0)).r};
- const p=s.p.map(v=>stick(v.clone().addScaledVector(side,gap),lift(v))),q={...s,p,n:s.n.map(v=>v.clone()),name:undefined,hidden:false,locked:false,link:undefined};
+ const p=s.p.map(v=>stick(v.clone().addScaledVector(side,gap),lift(v))),q={...s,p,n:s.n.map(v=>v.clone()),name:undefined,hidden:false,locked:false,link:undefined,joins:undefined};
  if(anchors.has(s.p))anchors.set(p,[...anchors.get(s.p)]);
  commit([...strokes,q]);choose(q);$('msg').textContent='Copied. Drag its points to move it.';
 }
@@ -447,16 +701,19 @@ function shine(camera,renderer){
  const L=typeof lamp!=='undefined'&&lamp.visible?lamp.position.clone().normalize():new V(-.4,.8,.5).applyQuaternion(camera.quaternion).normalize();
  sheenU.value.copy(L).transformDirection(camera.matrixWorldInverse);
 }
-function build(s){const g=make(s);g.visible=!s.hidden;return g}
+// what each built braid depended on, so a redraw only rebuilds braids that changed
+const made=new WeakMap(),rooted=()=>strokes.filter(x=>!x.baby&&!x.hidden),groupOf=s=>braidGroup.children.find(g=>g.children[0].userData.s===s);
+function build(s){const g=make(s);g.visible=!s.hidden;made.set(g,{tail:tails.get(s.p),moving:!!sim,near:s.baby&&s.snap?rooted():null});return g}
+function current(g,s){const m=made.get(g);if(!m||m.tail!==tails.get(s.p)||m.moving!==!!sim)return false;if(!m.near)return true;const now=rooted();return now.length===m.near.length&&now.every((x,i)=>x===m.near[i])}
 function make(s){
  const g=new THREE.Group(),mat=hairMat(s.color);mat.map=mat.bumpMap=tex;mat.bumpScale=.004;
  // smooth the drawn path and its surface normals
  const tl=tail(s);let p=[...s.p,...tl.p].map(v=>v.clone()),n=[...s.n,...tl.n].map(v=>v.clone());
  for(let k=0;k<4;k++)for(let i=1;i<p.length-1;i++){p[i].add(p[i-1]).add(p[i+1]).divideScalar(3);n[i].add(n[i-1]).add(n[i+1]).normalize()}
- p.forEach(v=>collide(v,0));
+ p.forEach(v=>collide(v,0));if(s.joins)shapeJoints(s,p,n);
  const curve=new THREE.CatmullRomCurve3(p),len=curve.getLength(),w=.04*s.size,N=Math.min(sim?260:700,Math.ceil(len/w*(sim?3:5))),pitch=w*4.6;
  if(s.baby)return hairs(s,curve,n,len);
- if(s.style>1)return bend(s,curve,n,len,w,mat);
+ if(s.style>1){const g=bend(s,curve,n,len,w,mat);bands(g,s,p,n,w);return g}
  let scalp=0;for(let i=1;i<s.p.length;i++)scalp+=s.p[i].distanceTo(s.p[i-1]);
  const strands=[[],[],[]];
  for(let i=0;i<=N;i++){
@@ -473,21 +730,32 @@ function make(s){
    for(let j=0;j<=6;j++){const x=i*7+j;v.fromBufferAttribute(pos,x).sub(c).multiplyScalar(k).add(c);pos.setXYZ(x,v.x,v.y,v.z)}}
   geo.computeVertexNormals();const tg=new Float32Array(pos.count*3);for(let i=0;i<pos.count;i++)geo.tangents[Math.floor(i/7)].toArray(tg,i*3);geo.setAttribute('tg',new THREE.BufferAttribute(tg,3));
   const m=new THREE.Mesh(geo,mat);m.userData.s=s;g.add(m)});
- if(s.box)boxExtras(g,s,curve,w);
+ if(s.box)boxExtras(g,s,curve,w);bands(g,s,p,n,w);
  return g;
 }
-function drop(g){braidGroup.remove(g);g.children.forEach(m=>m.geometry.dispose());if(g.children[0])g.children[0].material.dispose()}
-function redraw(){renderTree();showHandles();[...braidGroup.children].forEach(drop);strokes.forEach(s=>braidGroup.add(build(s)));$('undo').disabled=!past.length;$('redo').disabled=!future.length}
+function drop(g){if(!g)return;braidGroup.remove(g);g.children.forEach(m=>m.geometry.dispose());if(g.children[0])g.children[0].material.dispose()}
+let waiting=[],onBuilt=null;
+function redraw(){
+ renderTree();showHandles();const have=new Set(),all=new Set(strokes);
+ [...braidGroup.children].forEach(g=>{const s=g.children[0].userData.s;if(all.has(s)&&!have.has(s)&&current(g,s)){have.add(s);g.visible=!s.hidden}else drop(g)});
+ waiting=strokes.filter(s=>!have.has(s));if(waiting.length<9)buildWaiting(Infinity);
+ $('undo').disabled=!past.length;$('redo').disabled=!future.length;
+}
+// a big project is built a few braids per frame, so the page keeps responding
+function buildWaiting(ms){
+ if(waiting.length){const end=performance.now()+ms;do{const s=waiting.shift();if(strokes.includes(s)&&!groupOf(s))braidGroup.add(build(s))}while(waiting.length&&performance.now()<end)}
+ if(!waiting.length&&onBuilt){const f=onBuilt;onBuilt=null;f()}
+}
 let symmetry=false,loading=false,midline=null;
 const mx=v=>new V(-v.x,v.y,v.z);
 function mirrored(a,old){
- const p=a.p.map(mx),q={...a,p,n:a.n.map(mx),side:1-a.side,mir:!a.mir,name:old&&old.name,hidden:old?old.hidden:a.hidden,locked:old?old.locked:a.locked};
+ const p=a.p.map(mx),q={...a,p,joins:a.joins&&a.joins.map(c=>{const to=twinName(c.to,a.link);return{...c,to,m:to===c.to?-1:c.m}}),n:a.n.map(mx),side:1-a.side,mir:!a.mir,name:old&&old.name,hidden:old?old.hidden:a.hidden,locked:old?old.locked:a.locked};
  if(anchors.has(a.p))anchors.set(p,[...anchors.get(a.p)]);const t=tails.get(a.p);if(t)tails.set(p,{...t,p:t.p.map(mx),n:t.n.map(mx)});return q;
 }
 // while symmetry is on, whatever happens to one side of a pair happens to the other
 function sync(prev,next){
  if(!symmetry||loading)return next;
- next.forEach(s=>{if(!s.link&&!prev.includes(s)&&s.p.some(v=>Math.abs(v.x)>.04)){s.link=Date.now().toString(36)+Math.random().toString(36).slice(2,7);s.side=0}});
+ next.forEach(s=>{if(!s.link&&!s.solo&&!prev.includes(s)&&s.p.some(v=>Math.abs(v.x)>.04)){s.link=Date.now().toString(36)+Math.random().toString(36).slice(2,7);s.side=0}});
  let out=next;
  new Set([...prev,...next].map(s=>s.link).filter(Boolean)).forEach(link=>{
   const of=(list,side)=>list.filter(s=>s.link===link&&s.side===side),changed=(a,b)=>a.length!==b.length||a.some((s,i)=>s!==b[i]);
@@ -498,7 +766,7 @@ function sync(prev,next){
  });
  return out;
 }
-function commit(next){past.push(strokes);future=[];strokes=sync(strokes,next);redraw()}
+function commit(next){past.push(strokes);future=[];strokes=holdJoints(sync(strokes,next));redraw()}
 $('undo').onclick=()=>{if(past.length){future.push(strokes);strokes=past.pop();sel=null;redraw()}};
 $('redo').onclick=()=>{if(future.length){past.push(strokes);strokes=future.pop();sel=null;redraw()}};
 let more=[],multiOn=false;
@@ -519,37 +787,38 @@ let base=null,before=null;
 function erase(e){
  const h=castB(e);if(!h||cast(e,head)?.distance<h.distance-.1)return;
  const s=h.object.userData.s;
- if(eraseBy==='stroke'){strokes=strokes.filter(x=>x!==s);drop(braidGroup.children.find(g=>g.children[0].userData.s===s));return}
+ if(eraseBy==='stroke'){strokes=strokes.filter(x=>x!==s);drop(groupOf(s));return}
  const dd=s.p.map(v=>v.distanceTo(h.point)),min=Math.min(...dd),r=Math.max(.09,min+.001);
  const td=tail(s).p.map(v=>v.distanceTo(h.point)),tm=Math.min(...td);
- if(tm<min){const q={...s,hang:td.indexOf(tm)*STEP/2.4};strokes=strokes.map(x=>x===s?q:x);drop(braidGroup.children.find(g=>g.children[0].userData.s===s));braidGroup.add(build(q));return}
+ if(tm<min){const q={...s,hang:td.indexOf(tm)*STEP/2.4};strokes=strokes.map(x=>x===s?q:x);drop(groupOf(s));braidGroup.add(build(q));return}
  const parts=[];let part=null,run=s.off||0;
  s.p.forEach((v,i)=>{if(i)run+=v.distanceTo(s.p[i-1]);if(dd[i]<=r){part=null;return}if(!part)parts.push(part={...s,p:[],n:[],off:run});part.p.push(v);part.n.push(s.n[i])});
- const keep=parts.filter(q=>q.p.length>2);keep.forEach(q=>{if(q.p[q.p.length-1]!==s.p[s.p.length-1])q.hang=0});
+ const keep=parts.filter(q=>q.p.length>2);keep.forEach(q=>{if(q.coil&&q.coil.len&&(q.p[0]!==s.p[0]||q.p.length<q.coil.len))q.coil=undefined});keep.forEach(q=>{if(q.p[q.p.length-1]!==s.p[s.p.length-1])q.hang=0});
  strokes=strokes.flatMap(x=>x===s?keep:[x]);
- drop(braidGroup.children.find(g=>g.children[0].userData.s===s));keep.forEach(q=>braidGroup.add(build(q)));
+ drop(groupOf(s));keep.forEach(q=>braidGroup.add(build(q)));
 }
-function endErase(){if(before&&before!==strokes){strokes=sync(before,strokes);past.push(before);future=[];redraw()}before=null}
+function endErase(){if(before&&before!==strokes){strokes=holdJoints(sync(before,strokes));past.push(before);future=[];redraw()}before=null}
 // a braid whose tip is close to where the pen lands gets continued
 function nearTip(pt){let best=null,bd=Infinity;strokes.forEach(s=>{if(!s.baby!==!baby||s.hidden||s.locked||s.box)return;const d=s.p[s.p.length-1].distanceTo(pt);if(d<.1+.05*s.size&&d<bd){best=s;bd=d}});return best}
 function cancel(){if(live)drop(live);live=cur=null;if(base){base=null;redraw()}}
 cv.onpointerdown=e=>{
  cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,e);moved=0;
- if(ptr.size>1){cancel();endErase();mode='pinch';pinch=0;mid=null;return}
+ if(ptr.size>1){cancel();if(mode==='gizmo')dropGizmo();endErase();ringAt=null;mode='pinch';pinch=0;mid=null;return}
  if(e.button===2){mode='pan';return}
+ if(grabGizmo(e)){mode='gizmo';return}
  const h=cast(e,head);
  const hi=tool==='select'?pickHandle(e):null;
  if(hi!==null){startDrag(hi);mode='handle'}
  else if(tool==='points'||(tool==='pen'&&box&&h))mode='orbit';
  else if(tool==='pen'&&h){mode='draw';base=nearTip(h.point);
-  if(base){cur={...base,p:[...base.p],n:[...base.n]};drop(braidGroup.children.find(g=>g.children[0].userData.s===base));cur.hang=0;live=build(cur);braidGroup.add(live)}
+  if(base){cur={...base,p:[...base.p],n:[...base.n]};drop(groupOf(base));cur.hang=0;live=build(cur);braidGroup.add(live)}
   else cur={p:[],n:[],size:$('sz').value/100,color,style,hang:0,baby,dens:+$('dn').value,curl:$('cl').value/100,dir:$('di').value*Math.PI/180,weave:$('wv').value/100,snap:$('sn').checked,both:$('bo').checked};
   addPoint(h)}
  else if(tool==='erase'&&(h||cast(e,braidGroup))){mode='erase';before=strokes;erase(e)}
  else mode='orbit';
 };
 cv.onpointermove=e=>{
- const o=ptr.get(e.pointerId);if(!o)return;ptr.set(e.pointerId,e);const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ const o=ptr.get(e.pointerId);if(!o){if(tool==='points')hoverSnap(e);return}ptr.set(e.pointerId,e);const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;moved+=Math.abs(dx)+Math.abs(dy);
  if(mode==='pinch'){const[a,b]=[...ptr.values()];if(b){const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)zoom(pinch/d);pinch=d;const m=[(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2];if(mid)slide(m[0]-mid[0],m[1]-mid[1]);mid=m}}
  else if(mode==='pan')slide(dx,dy);
  else if(mode==='orbit'){th-=dx*.008;ph=Math.max(.15,Math.min(2.9,ph-dy*.008))}
@@ -558,14 +827,15 @@ cv.onpointermove=e=>{
  else if(mode==='handle'){if(moved>=8)dragHandle(e)}
 };
 cv.onpointerup=cv.onpointercancel=e=>{
- ptr.delete(e.pointerId);
+ ptr.delete(e.pointerId);if(tc)tc.enabled=true;
+ if(mode==='gizmo'&&e.type==='pointercancel')dropGizmo();
  if(mode==='orbit'&&moved<8&&e.type==='pointerup'&&(tool==='points'||(tool==='pen'&&box)))tap(e);
  if(mode==='draw'&&cur){const s=cur,old=base;if(s.p.length>(old?old.p.length:2)){s.hang=s.baby?0:old?old.hang:$('hg').value/100;base=null;cancel();commit(old?strokes.map(x=>x===old?s:x):[...strokes,s])}else cancel()}
- else if(mode==='erase'||mode==='handle'){if(mode==='handle')popAt=moved<8?drag.i:null;endErase();showHandles()}
- else if(tool==='select'&&mode==='orbit'&&moved<8){const h=castB(e);if(h&&sel&&(multiOn||e.shiftKey||e.ctrlKey||e.metaKey)){toggle(h.object.userData.s)}else{more=[];const same=h&&h.object.userData.s===sel;if(same)insertPoint(h.point);else popAt=null;sel=h?h.object.userData.s:null;}if(sel){$('sz').value=sel.size*100;$('hg').value=(sel.hang||0)*100;if(sel.baby){$('dn').value=sel.dens;$('cl').value=sel.curl*100;$('di').value=Math.round(sel.dir*180/Math.PI);$('wv').value=sel.weave*100;$('sn').checked=sel.snap;$('bo').checked=sel.both}}redraw()}
+ else if(mode==='erase'||mode==='handle'){if(mode==='handle'){if(moved<8)tapPoint(drag.i,multiOn||e.shiftKey||e.ctrlKey||e.metaKey);else endDrag()}endErase();showHandles()}
+ else if(tool==='select'&&mode==='orbit'&&moved<8){const h=castB(e);if(h&&sel&&(multiOn||e.shiftKey||e.ctrlKey||e.metaKey)){toggle(h.object.userData.s)}else{more=[];const same=h&&h.object.userData.s===sel;ringAt=null;if(same)insertPoint(h.point);else popAt=null;sel=h?h.object.userData.s:null;}if(sel){$('sz').value=sel.size*100;$('hg').value=(sel.hang||0)*100;if(sel.baby){$('dn').value=sel.dens;$('cl').value=sel.curl*100;$('di').value=Math.round(sel.dir*180/Math.PI);$('wv').value=sel.weave*100;$('sn').checked=sel.snap;$('bo').checked=sel.both}}redraw()}
  if(!ptr.size)mode=null;
 };
-const shift=new V();let mid=null,roll=0;
+const shift=new V();let mid=null,roll=0,pose=null;
 function slide(dx,dy){const k=dist*.0006;shift.addScaledVector(new V().setFromMatrixColumn(cam.matrixWorld,0),-dx*k).addScaledVector(new V().setFromMatrixColumn(cam.matrixWorld,1),dy*k)}
 cv.oncontextmenu=e=>e.preventDefault();
 const zoom=f=>dist=Math.max(2,Math.min(10,dist*f));
@@ -574,9 +844,9 @@ $('zin').onclick=()=>zoom(.85);$('zout').onclick=()=>zoom(1.18);
 $('giz').onclick=()=>{shift.set(0,0,0);th=-1.35;ph=1.5;dist=5.6};
 
 document.querySelectorAll('#tools button').forEach(b=>b.onclick=()=>{
- if(b.dataset.t!=='points'){if(editing){pend=null;endEdit();showPending()}else finishPoints()}tool=b.dataset.t;$('em').hidden=tool!=='erase';$('pm').hidden=tool!=='points';document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x===b));
+ if(b.dataset.t!=='points'){if(editing){pend=null;endEdit();showPending()}else finishPoints()}tool=b.dataset.t;$('em').hidden=tool!=='erase';$('pm').hidden=tool!=='points';ringAt=null;if(tool==='select')loadGizmo();document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x===b));
  if(sel&&tool!=='select'){sel=null;redraw()}
- $('msg').textContent={pen:'Draw on the head. Drag the background to rotate.',select:'Tap a braid. Tap a point for its options, or drag it.',erase:'Rub over a braid to erase that section.',points:'Drag the background or head to rotate.'}[tool]});
+ $('msg').textContent={pen:'Draw on the head. Drag the background to rotate.',select:'Tap a braid, then tap or drag its points.',erase:'Rub over a braid to erase that section.',points:'Drag the background or head to rotate.'}[tool]});
 const cols=['#1c1a1b','#4a2a1a','#8a5a30','#c9a05a','#7a2e1e','#2a35a8','#5b2585'],names=['Natural black','Chestnut brown','Light brown','Blonde','Auburn','Blue','Purple'];
 function pickColor(c){color=c;document.querySelectorAll('#cols button,#recent button').forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
 cols.forEach((c,i)=>{const b=document.createElement('button');b.style.backgroundColor=c;b.dataset.c=c;b.title=names[i];b.setAttribute('aria-label',names[i]);b.onclick=()=>{pickColor(c);if(sel)edit({color:c});else $('msg').textContent='Colour set for new braids. Select a braid to recolour it.'};$('cols').append(b)});
@@ -611,21 +881,22 @@ $('bfile').onchange=async e=>{
 };
 function reset(){strokes=[];past=[];future=[];sel=null;redraw()}
 $('new').onclick=()=>{sel=null;if(strokes.length){commit([]);$('msg').textContent='New project started. Undo brings the braids back.'}};
-$('imp').onclick=()=>$('im').hidden=!$('im').hidden;
+$('imp').onclick=()=>{$('im').hidden=!$('im').hidden;$('ex').hidden=true};
 $('imf').onclick=()=>{$('im').hidden=true;$('file').click()};
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;$('msg').textContent='Loading '+f.name+'…';
- try{if(/\.json$/i.test(f.name)){openProject(await f.text());$('msg').textContent='Project opened.';e.target.value='';return}setHead(await loadModel(f));if(midline){scene.remove(midline);midline=null;symmetry=false;$('sym').classList.remove('on')}reset();$('msg').textContent='Head loaded. Draw on it.'}
+ try{if(/\.json$/i.test(f.name)){openProject(await f.text());e.target.value='';return}setHead(await loadModel(f));if(midline){scene.remove(midline);midline=null;symmetry=false;$('sym').classList.remove('on')}reset();$('msg').textContent='Head loaded. Draw on it.'}
  catch{$('msg').textContent='That file has no readable mesh. Choose an .obj or uncompressed .glb file.'}
  e.target.value='';
 };
 function frame(){
  const w=innerWidth,h=innerHeight;if(cv.width!==Math.floor(w*R.getPixelRatio())||cv.height!==Math.floor(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
- const d=dist*(w<640?1.35:1);cam.up.set(Math.sin(roll),Math.cos(roll),0);
- cam.position.set(d*Math.sin(ph)*Math.sin(th),d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.position.add(shift);cam.lookAt(shift.x,(w<640?-.35:0)+shift.y,shift.z);
+ const d=dist*(w<640?1.35:1);
+ cam.position.set(d*Math.sin(ph)*Math.sin(th),d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.position.add(shift);cam.lookAt(shift.x,(w<640?-.35:0)+shift.y,shift.z);if(roll)cam.rotateZ(-roll);
+ if(pose){cam.position.copy(pose.p);cam.quaternion.copy(pose.q)}
  const q=cam.quaternion.clone().invert();
  [['gx',new V(1,0,0)],['gy',new V(0,1,0)],['gz',new V(0,0,1)]].forEach(([id,a])=>{a.applyQuaternion(q);$(id).setAttribute('d',`M0 0L${a.x*34} ${-a.y*34}m-3 0a3 3 0 106 0a3 3 0 10-6 0`)});
- simStep();fill();shine(cam,R);R.render(scene,cam);placePop();pvFrame();requestAnimationFrame(frame);
+ buildWaiting(24);simStep();fill();shine(cam,R);R.render(scene,cam);placePop();pvFrame();requestAnimationFrame(frame);
 }
 // simulation: hanging parts are chains with inertia, bending resistance and contact friction
 let sim=null,tick=0,shakeT=-1,shakeP=0,yaw=0;
@@ -633,6 +904,7 @@ function turn(a){yaw=a;[head,braidGroup,handles].forEach(o=>o.rotation.y=a)}
 function stopSim(){if(!sim)return;sim=null;shakeT=-1;turn(0);$('play').textContent='Play';redraw()}
 $('simb').onclick=()=>{const open=$('sim').hidden;$('sim').hidden=!open;['braids','size','cols'].forEach(i=>$(i).style.display=open?'none':'');$('simb').classList.toggle('on',open);if(!open)stopSim()};
 function startSim(){
+ buildWaiting(Infinity);
  const list=strokes.filter(s=>s.hang&&!s.baby).map(s=>{const t=tail(s),p=t.p.map(v=>v.clone());return{s,t,p,old:p.map(v=>v.clone())}});
  if(!list.length){$('msg').textContent='Nothing hangs yet. Select a braid and raise Hang length.';return false}
  sim=list;$('play').textContent='Stop';return true;
@@ -669,7 +941,7 @@ function simStep(){
  }
  if(tick%4)return;
  sim.forEach(({s,t,p})=>{tails.set(s.p,{len:t.len,size:t.size,p:p.map(q=>q.clone()),n:p.map(q=>outward(q))});
-  const old=braidGroup.children.find(g=>g.children[0].userData.s===s);if(old)drop(old);braidGroup.add(build(s))});
+  drop(groupOf(s));braidGroup.add(build(s))});
 }
 const ranges=[...document.querySelectorAll('#side input[type=range],#lp input[type=range],#pm input[type=range]')];
 ranges.forEach(r=>{const box=document.createElement('div');box.className='pill';r.before(box);
@@ -689,15 +961,16 @@ function insertPoint(pt){
  if(td<d){$('msg').textContent='Add points on the scalp part, above the blue point.';return}
  let at=ids.find(j=>sel.p[j].distanceTo(sel.p[i])<.05);
  if(at===undefined){ids.push(i);ids.sort((a,b)=>a-b);at=i;$('msg').textContent='Point added. Drag it to reshape.'}
- popAt=at;
+ popAt=at;picks.clear();
 }
 // save, open and export
 const downloads=window.claude&&claude.use?claude.use('downloads'):null;
-function give(filename,data){
+// now: start the download at once, instead of waiting for a second tap
+function give(filename,data,now){
  const box=$('dl'),say=t=>$('dls').textContent=t,blob=new Blob([data],{type:'application/octet-stream'});
  box.hidden=false;$('dln').textContent=filename+' ('+Math.max(1,Math.round(blob.size/1024))+' KB)';say('Ready.');
  const go=$('dlgo').onclick=async()=>{
-  if(!downloads){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();say('Download started.');return}
+  if(!downloads){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say('Download started.');return}
   say('Saving\u2026');
   try{const d=await downloads;if(!d)throw{code:'unavailable'};await d.save({filename,data:blob});say('Saved.')}
   catch(e){say('Not saved ('+((e&&e.code)||'error')+'). Try Share, or open the app in a browser.')}
@@ -706,24 +979,61 @@ function give(filename,data){
  $('dlsh').hidden=!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
  $('dlsh').onclick=()=>navigator.share({files:[file]}).then(()=>say('Shared.'),e=>say('Share failed ('+e.name+').'));
  const img=$('dlimg');img.hidden=!filename.endsWith('png');if(!img.hidden){const r=new FileReader();r.onload=()=>img.src=r.result;r.readAsDataURL(new Blob([data],{type:'image/png'}));say('Or touch and hold the picture to save it.')}
- if(downloads)go();
+ if(downloads||now)go();
 }
 function attempt(fn){return()=>{try{fn()}catch(e){$('dl').hidden=false;$('dln').textContent='Could not prepare the file';$('dls').textContent=String(e.message||e).slice(0,160);$('dlgo').onclick=null}}}
 $('dlx').onclick=()=>$('dl').hidden=true;
 const flat=a=>a.flatMap(v=>[+v.x.toFixed(4),+v.y.toFixed(4),+v.z.toFixed(4)]),vecs=a=>{const o=[];for(let i=0;i<a.length;i+=3)o.push(new V(a[i],a[i+1],a[i+2]));return o};
-$('save').onclick=attempt(()=>give('braid-project.json',JSON.stringify({app:'braid-studio',customs:customs.map(c=>({...c,pos:[...c.pos]})),
- strokes:strokes.map(s=>{const t=tails.get(s.p);return{...s,p:flat(s.p),n:flat(s.n),ids:anchors.get(s.p),tail:t&&{len:t.len,size:t.size,p:flat(t.p),n:flat(t.n)}}})})));
+$('save').onclick=attempt(()=>{const text=JSON.stringify({app:'braid-studio',customs:customs.map(c=>({...c,pos:c.pos.map(v=>+v.toFixed(5))})),
+ strokes:strokes.map(s=>{const t=tails.get(s.p);return{...s,p:flat(s.p),n:flat(s.n),ids:anchors.get(s.p),tail:t&&{len:t.len,size:t.size,p:flat(t.p),n:flat(t.n)}}})});give('braid-project.json',text,true);if(!downloads){$('dl').hidden=true;$('msg').textContent='Project saved to your downloads.'}});
 function openProject(text){
  const d=JSON.parse(text);if(d.app!=='braid-studio')throw 0;stopSim();
  const base=customs.length;(d.customs||[]).forEach((c,i)=>{customs.push(c);const id=base+i+2,b=document.createElement('button');b.textContent='Braid '+(base+i+1);b.onclick=()=>{style=id;[...$('braids').children].forEach(y=>y.classList.toggle('on',y===b))};$('braids').insertBefore(b,add)});
  const list=d.strokes.map(({ids,tail:t,...s})=>{const o={...s,style:s.style>1?s.style+base:s.style,p:vecs(s.p),n:vecs(s.n)};if(ids)anchors.set(o.p,ids);if(t)tails.set(o.p,{...t,p:vecs(t.p),n:vecs(t.n)});return o});
- serial=list.length;sel=null;loading=true;commit(list);loading=false;
+ serial=list.length;sel=null;loading=true;onBuilt=()=>$('msg').textContent='Project opened.';commit(list);loading=false;
 }
-$('exp').onclick=attempt(()=>{
- const g=new THREE.Group();g.add(head.clone());braidGroup.children.forEach(b=>{if(b.visible)g.add(b.clone())});g.updateMatrixWorld(true);
- if(downloads)give('braid-model.stl',new THREE.STLExporter().parse(g,{binary:true}).buffer);
- else give('braid-model.obj',new THREE.OBJExporter().parse(g));
-});
+// ---- 3D export: written straight from the meshes in short bursts, so the page never locks up
+function visibleMeshes(){
+ buildWaiting(Infinity);const out=[];
+ [head,...braidGroup.children.filter(g=>g.visible)].forEach(g=>{g.updateMatrixWorld(true);g.traverse(m=>{if(m.isMesh)out.push([m,g===head?'Head':(g.children[0].userData.s.name||'Braid')])})});return out;
+}
+async function objFile(step){
+ const list=visibleMeshes(),parts=[],v=new V;let base=1,t=performance.now();
+ for(let k=0;k<list.length;k++){
+  const[m,name]=list[k],p=m.geometry.attributes.position,ix=m.geometry.index,n=ix?ix.count:p.count,out=['o '+name.replace(/\s+/g,'_')+'_'+k];
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);out.push('v '+Math.round(v.x*1e4)/1e4+' '+Math.round(v.y*1e4)/1e4+' '+Math.round(v.z*1e4)/1e4)}
+  for(let i=0;i<n;i+=3)out.push('f '+((ix?ix.getX(i):i)+base)+' '+((ix?ix.getX(i+1):i+1)+base)+' '+((ix?ix.getX(i+2):i+2)+base));
+  parts.push(out.join('\n')+'\n');base+=p.count;if(performance.now()-t>30){step((k+1)/list.length);await pause();t=performance.now()}
+ }
+ return new Blob(parts);
+}
+async function glbFile(step){
+ const list=visibleMeshes(),bin=[],g={asset:{version:'2.0',generator:'Braid Studio'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[]},mats=new Map(),v=new V,nm=new THREE.Matrix3();let size=0,t=performance.now();
+ const store=(a,target,extra)=>{const pad=(4-a.byteLength%4)%4;bin.push(a);if(pad)bin.push(new Uint8Array(pad));g.bufferViews.push({buffer:0,byteOffset:size,byteLength:a.byteLength,target});size+=a.byteLength+pad;return g.accessors.push({bufferView:g.bufferViews.length-1,...extra})-1};
+ for(let k=0;k<list.length;k++){
+  const[m,name]=list[k],{position:p,normal:n}=m.geometry.attributes,ix=m.geometry.index,P=new Float32Array(p.count*3),N=new Float32Array(p.count*3),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];nm.getNormalMatrix(m.matrixWorld);
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).toArray(P,i*3);for(let a=0;a<3;a++){const x=P[i*3+a];if(x<lo[a])lo[a]=x;if(x>hi[a])hi[a]=x}v.fromBufferAttribute(n,i).applyNormalMatrix(nm);if(!v.lengthSq())v.set(0,1,0);v.toArray(N,i*3)}
+  const c=m.material.color,key=c.getHexString();if(!mats.has(key))mats.set(key,g.materials.push({name:'#'+key,doubleSided:true,pbrMetallicRoughness:{baseColorFactor:[c.r**2.2,c.g**2.2,c.b**2.2,1],metallicFactor:0,roughnessFactor:.7}})-1);
+  const prim={attributes:{POSITION:store(P,34962,{componentType:5126,count:p.count,type:'VEC3',min:lo,max:hi}),NORMAL:store(N,34962,{componentType:5126,count:p.count,type:'VEC3'})},material:mats.get(key)};
+  if(ix){const small=p.count<65535;prim.indices=store((small?Uint16Array:Uint32Array).from(ix.array),34963,{componentType:small?5123:5125,count:ix.count,type:'SCALAR'})}
+  g.scenes[0].nodes.push(g.nodes.push({name,mesh:g.meshes.push({primitives:[prim]})-1})-1);
+  if(performance.now()-t>30){step((k+1)/list.length);await pause();t=performance.now()}
+ }
+ g.buffers.push({byteLength:size});let json=new TextEncoder().encode(JSON.stringify(g));const fill4=new Uint8Array((4-json.length%4)%4).fill(32),len=json.length+fill4.length;
+ return new Blob([new Uint32Array([0x46546C67,2,28+len+size,len,0x4E4F534A]),json,fill4,new Uint32Array([size,0x004E4942]),...bin]);
+}
+async function exportAs(name,make){
+ $('ex').hidden=true;const box=$('dl');box.hidden=false;$('dlimg').hidden=true;$('dln').textContent=name;$('dls').textContent='Preparing\u2026';$('dlgo').disabled=true;await pause();
+ try{const b=await make(f=>$('dls').textContent='Preparing '+Math.round(f*100)+'%');give(name,b,true)}
+ catch(e){$('dls').textContent='Could not prepare the file. '+String(e.message||e).slice(0,160)}
+ finally{$('dlgo').disabled=false}
+}
+$('exg').onclick=()=>exportAs('braid-model.glb',glbFile);
+$('exo').onclick=()=>exportAs('braid-model.obj',objFile);
+$('exp').onclick=()=>{
+ if(!downloads){$('ex').hidden=!$('ex').hidden;$('im').hidden=true;return}
+ exportAs('braid-model.stl',async()=>{await need(LIB+'exporters/STLExporter.js');const g=new THREE.Group();g.children=visibleMeshes().map(([m])=>m);return new THREE.STLExporter().parse(g,{binary:true}).buffer});
+};
 $('sh').onclick=()=>{const off=document.body.classList.toggle('closed');$('sh').textContent=off?'Show panel':'Hide panel'};
 $('bo').onchange=()=>{if(sel?.baby)edit({both:$('bo').checked})};
 // every panel moves by the dots in its top right corner, and by nothing else
@@ -742,7 +1052,7 @@ function dragger(p){
  const fit=()=>{if(!p.style.top)return;if(side&&innerWidth<=640)p.removeAttribute('style');else if(p.offsetWidth)move(p.offsetLeft,p.offsetTop)};
  addEventListener('resize',fit);new ResizeObserver(fit).observe(p);
 }
-['side','tree','pv','lp','pm','cam'].forEach(i=>dragger($(i)));
+['side','tree','pv','lp','pm','tf','cam'].forEach(i=>dragger($(i)));
 // studio preview: same scene, own renderer, studio lights and soft shadows
 let pr=null,pt=0;
 const studio=new THREE.Group(),key=new THREE.DirectionalLight(),fillL=new THREE.DirectionalLight(),rim=new THREE.DirectionalLight(),amb=new THREE.HemisphereLight(0xffffff,0x554a44),pcam=new THREE.PerspectiveCamera(28,.8,.1,50);
@@ -750,24 +1060,25 @@ studio.add(key,fillL,rim,amb);studio.visible=false;scene.add(studio);
 key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0005;key.shadow.normalBias=.015;key.shadow.radius=4;
 Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2});
 const LOOKS={'Soft studio':[0xfff4ea,.75,0xdde6ff,.35,.35,.55],'Sunlight':[0xffe0b0,1.35,0xbfd4ff,.2,.3,.45],'Dramatic':[0xffffff,1.2,0x6677aa,.08,1,.12]};
+function hideTools(){const on=[handles,dots,midline,tc].filter(o=>o&&o.visible);on.forEach(o=>o.visible=false);return()=>on.forEach(o=>o.visible=true)}
 function shoot(w,h){
  if(!pr){pr=new THREE.WebGLRenderer({canvas:$('pvc'),antialias:true,preserveDrawingBuffer:true});pr.shadowMap.enabled=true;pr.shadowMap.type=THREE.PCFSoftShadowMap;pr.toneMapping=THREE.ACESFilmicToneMapping;pr.toneMappingExposure=1.15}
  const[kc,ki,fc,fi,ri,ai]=LOOKS[$('pvl').value];
  key.color.set(kc);key.intensity=ki*(lamp.visible?.25:1);fillL.color.set(fc);fillL.intensity=fi;rim.intensity=ri;amb.intensity=ai;
  const at=(o,a,y)=>o.position.set(Math.sin(th+a)*4,y,Math.cos(th+a)*4);at(key,.8,3);at(fillL,-1.1,.8);at(rim,2.6,2.5);
  pcam.aspect=w/h;pcam.updateProjectionMatrix();pcam.position.set(5.2*Math.sin(ph)*Math.sin(th),5.2*Math.cos(ph),5.2*Math.sin(ph)*Math.cos(th));pcam.lookAt(0,0,0);
- const off=[],undo=[];scene.traverse(o=>{if(o.isLight&&o.parent!==studio&&o!==lamp&&o.visible){o.visible=false;off.push(o)}if(o.isMesh){o.castShadow=o.receiveShadow=true}});
+ const off=[],undo=[],unhide=hideTools();scene.traverse(o=>{if(o.isLight&&o.parent!==studio&&o!==lamp&&o.visible){o.visible=false;off.push(o)}if(o.isMesh){o.castShadow=o.receiveShadow=true}});
  const meshes=[],added=[],was=[skin.color.getHex(),skin.roughness];braidGroup.traverse(o=>{if(o.isMesh)meshes.push(o)});
  skin.roughness=.62;const look=$('pvm').value,swaps=[],extra=[];
  const L=(lamp.visible?lamp:key).position.clone().normalize();
  lineMat.color.set(0xffffff);if(lamp.visible)lineMat.color.lerp(lamp.color,.6);const lit=bulb.visible;bulb.visible=false;
- if(look!=='real')scene.traverse(o=>{if(!o.isMesh||o===bulb||!o.visible)return;const old=o.material,c=old.color.clone();
+ if(look!=='real')[head,braidGroup].forEach(root=>root.traverse(o=>{if(!o.isMesh||!o.visible)return;const old=o.material,c=old.color.clone();
   const m=look==='toon'?new THREE.MeshToonMaterial({color:c}):look==='low'?new THREE.MeshStandardMaterial({color:c,flatShading:true,roughness:.8}):new THREE.MeshBasicMaterial({color:look==='hand'?c.lerp(new THREE.Color(0xf4efe4),.82):c});
-  m.side=old.side;swaps.push([o,old]);o.material=m;if(look==='hand'||look==='toon'){const l=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,look==='hand'?18:40),new THREE.LineBasicMaterial({color:0x241c18}));o.add(l);extra.push([o,l])}});
+  m.side=old.side;swaps.push([o,old]);o.material=m;if(look==='hand'||look==='toon'){const l=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,look==='hand'?18:40),new THREE.LineBasicMaterial({color:0x241c18}));o.add(l);extra.push([o,l])}}));
  if(look==='real')meshes.forEach(o=>{const lines=fibres(o,L,pcam.position.clone().normalize(),ki);if(lines){o.add(lines);added.push([o,lines])}});
- studio.visible=true;const dots=handles.visible,mp=midline&&midline.visible;handles.visible=false;if(midline)midline.visible=false;
+ studio.visible=true;
  pr.setSize(w,h,false);pr.setClearColor($('pvg').value);shine(pcam,pr);pr.render(scene,pcam);bulb.visible=lit;
- studio.visible=false;handles.visible=dots;if(midline)midline.visible=mp;off.forEach(o=>o.visible=true);undo.forEach(([m,r,e,c])=>{m.roughness=r;m.emissive.set(e);m.color.setHex(c)});added.forEach(([o,l])=>o.remove(l));extra.forEach(([o,l])=>{o.remove(l);l.geometry.dispose()});swaps.forEach(([o,old])=>{o.material.dispose();o.material=old});skin.color.setHex(was[0]);skin.roughness=was[1];
+ studio.visible=false;unhide();off.forEach(o=>o.visible=true);undo.forEach(([m,r,e,c])=>{m.roughness=r;m.emissive.set(e);m.color.setHex(c)});added.forEach(([o,l])=>o.remove(l));extra.forEach(([o,l])=>{o.remove(l);l.geometry.dispose()});swaps.forEach(([o,old])=>{o.material.dispose();o.material=old});skin.color.setHex(was[0]);skin.roughness=was[1];
 }
 // fine fibres over each braid strand, shaded along the hair direction, plus a few flyaways
 const lineMat=new THREE.LineBasicMaterial({vertexColors:true});
@@ -851,9 +1162,9 @@ $('braids').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 // find the scalp under a point by looking back along its normal
 function snap(p,n){
  ray.set(p.clone().addScaledVector(n,.3),n.clone().negate());
- const h=ray.intersectObject(head,true).sort((a,b)=>a.point.distanceTo(p)-b.point.distanceTo(p))[0];
- if(!h||h.point.distanceTo(p)>.5)return{p:p.clone(),n:n.clone()};
- const m=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(m.dot(n)<0)m.negate();return{p:h.point.clone(),n:m};
+ ray.far=.8;const h=ray.intersectObject(head,true).sort((a,b)=>a.point.distanceTo(p)-b.point.distanceTo(p))[0];ray.far=Infinity;
+ if(!h||h.point.distanceTo(p)>.5)return{p:p.clone(),n:n.clone(),hit:false};
+ const m=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(m.dot(n)<0)m.negate();return{p:h.point.clone(),n:m,hit:true};
 }
 function basis(n){const u=new V(0,1,0).addScaledVector(n,-n.y);if(u.lengthSq()<.01)u.set(0,0,-1).addScaledVector(n,n.z);u.normalize();return[u,new V().crossVectors(n,u).normalize()]}
 const roots=new WeakMap();
@@ -885,40 +1196,78 @@ function boxExtras(g,s,curve,w){
  mesh(pos,tg);
 }
 const settings=()=>({size:$('sz').value/100,color,style,hang:$('hg').value/100,baby:false});
+// starting on the end of a braid, or on the tip of a cone, carries that braid on
+function continuing(){const t=pmode==='path'&&pend&&pend[0].snap;return t&&t.end!==null&&!t.s.locked&&strokes.includes(t.s)?t:null}
+const penLook=()=>{const c=continuing();return c?{size:c.s.size,color:c.s.color,style:c.s.style,baby:false}:settings()};
+// where a raised point, such as the tip of a cone, stands on the scalp, and how high it is
+function footing(c){
+ const t=c.snap,n=t&&inCoil(t.s,t.j)?new V().copy(t.s.coil.n):c.n.clone();ray.set(c.p.clone().addScaledVector(n,.3),n.clone().negate());
+ const h=ray.intersectObject(head,true).sort((a,b)=>a.distance-b.distance)[0];return h?{p:h.point.clone(),n,up:Math.max(0,c.p.clone().sub(h.point).dot(n))}:{p:c.p.clone(),n,up:0};
+}
 // point brush: smooth curve through tapped points, lifted where it crosses braid already there
 function weavePath(ctrl){
  if(ctrl.length<2)return null;
- const cu=new THREE.CatmullRomCurve3(ctrl.map(c=>c.p),false,'centripetal'),p=[],n=[],ids=[],w=.04*$('sz').value/100,under=[];
- strokes.forEach(s=>{if(!s.hidden&&!s.baby)s.p.forEach((v,i)=>under.push([v,s.n[i]]))});
- for(let k=0;k<ctrl.length-1;k++){const m=Math.max(2,Math.ceil(ctrl[k].p.distanceTo(ctrl[k+1].p)/.035));ids.push(p.length);
-  for(let i=k?1:0;i<=m;i++){const f=i/m,a=snap(cu.getPoint((k+f)/(ctrl.length-1)),ctrl[k].n.clone().lerp(ctrl[k+1].n,f).normalize());p.push(a.p);n.push(a.n)}}
+ const feet=ctrl.map(footing),cu=new THREE.CatmullRomCurve3(feet.map(c=>c.p),false,'centripetal'),p=[],n=[],ids=[],w=.04*penLook().size,under=[];
+ strokes.forEach(s=>{if(!s.hidden&&!s.baby)s.p.forEach(v=>under.push(v))});
+ for(let k=0;k<feet.length-1;k++){const m=Math.max(2,Math.ceil(feet[k].p.distanceTo(feet[k+1].p)/.035));ids.push(p.length);
+  for(let i=k?1:0;i<=m;i++){const f=i/m,a=snap(cu.getPoint((k+f)/(feet.length-1)),feet[k].n.clone().lerp(feet[k+1].n,f).normalize());p.push(a.p);n.push(a.n)}}
  ids.forEach((v,k)=>{if(k)ids[k]=v-1});ids.push(p.length-1);
- const flat=p.map(v=>v.clone());let gap=0;const far=Math.ceil(w*5/.035);
- p.forEach((v,i)=>{let lift=0;const test=(q,qn)=>{const d=v.clone().sub(q),h=d.dot(n[i]);if(d.addScaledVector(n[i],-h).length()<w*1.5)lift=Math.max(lift,Math.min(.8,-h+w*1.15))};
-  under.forEach(([q,qn])=>test(q,qn));for(let j=0;j<i-far;j++)test(p[j],n[j]);
-  v.addScaledVector(n[i],Math.max(0,lift))});
+ // next to a snapped end, the braid it meets is not an obstacle
+ const at=arc(p),end=p.length-1,far=Math.ceil(w*5/.035),ends=[[ctrl[0],feet[0].up,0],[ctrl[ctrl.length-1],feet[feet.length-1].up,at[end]]].map(([c,up,from])=>{
+  const t=c.snap,skip=new Set();if(t){const run=arc(t.s.p);t.s.p.forEach((v,j)=>{if(Math.abs(run[j]-run[t.j])<w*6)skip.add(v)})}return{t,up,from,skip,reach:Math.max(w*6,up*1.1)}});
+ const lift=p.map((v,i)=>{let y=0;const near=ends.filter(e=>e.t&&Math.abs(at[i]-e.from)<w*7);
+  const test=q=>{const d=v.clone().sub(q),h=d.dot(n[i]);if(d.addScaledVector(n[i],-h).length()<w*1.5)y=Math.max(y,Math.min(3,-h+w*1.15))};
+  under.forEach(q=>{if(!near.some(e=>e.skip.has(q)))test(q)});for(let j=0;j<i-far;j++)test(p[j]);
+  // come down gently from a raised end
+  ends.forEach(e=>{if(e.t)y=Math.max(y,e.up*ease(1-Math.abs(at[i]-e.from)/e.reach))});return y});
+ for(let k=0;k<3;k++)for(let i=1;i<end;i++)lift[i]=Math.max(lift[i],(lift[i-1]+lift[i+1])/2);
+ p.forEach((v,i)=>v.addScaledVector(n[i],lift[i]));
+ if(ends[0].t){p[0].copy(ctrl[0].p);n[0].copy(ctrl[0].n)}if(ends[1].t){p[end].copy(ctrl[ctrl.length-1].p);n[end].copy(ctrl[ctrl.length-1].n)}
  return{p,n,ids};
 }
 const dots=new THREE.Group();scene.add(dots);let ghost=null;
 function showPending(){
  if(ghost){drop(ghost);ghost=null}dots.clear();panel();if(!pend)return;
- pend.forEach((c,i)=>{const m=new THREE.Mesh(dot,i?yellow:blue);m.position.copy(c.p).addScaledVector(c.n,.08);m.renderOrder=2;dots.add(m)});
- const r=pendingPath();if(r){ghost=build({...settings(),hang:0,p:r.p,n:r.n});braidGroup.add(ghost)}
+ pend.forEach((c,i)=>{const m=new THREE.Mesh(dot,c.snap?orange:i?yellow:blue);m.position.copy(c.p).addScaledVector(c.n,.08);m.renderOrder=2;dots.add(m)});
+ const r=pendingPath();if(r){ghost=build({...penLook(),hang:0,p:r.p,n:r.n});braidGroup.add(ghost)}
 }
 function finishPoints(){
- if(!pend)return;const r=pendingPath();const coilInfo=pmode==='path'?undefined:{p:pend[pend.length-1].p.clone(),n:pend[pend.length-1].n.clone(),mode:pmode,cw:$('cw').value,ch:$('ch').value,ct:$('ct').value,spin};
- if(ghost){drop(ghost);ghost=null}dots.clear();pend=null;panel();
- if(r){anchors.set(r.p,r.ids);const old=editing;editing=null;
-  const q={...settings(),hang:0,p:r.p,n:r.n,coil:coilInfo};if(old){old.hidden=false;Object.assign(q,{name:old.name,link:old.link,side:old.side,mir:old.mir})}
-  commit(old?strokes.map(x=>x===old?q:x):[...strokes,q])}
+ if(!pend)return;const r=pendingPath(),c=continuing(),look=penLook(),first=pend[0].snap,t=pend.length>1&&pend[pend.length-1].snap,flat=pmode==='path';
+ const coilInfo=flat?undefined:{p:pend[pend.length-1].p.clone(),n:pend[pend.length-1].n.clone(),mode:pmode,cw:$('cw').value,ch:$('ch').value,ct:$('ct').value,spin};
+ if(ghost){drop(ghost);ghost=null}dots.clear();pend=null;ringAt=null;panel();
+ if(!r)return;const old=editing;editing=null;
+ if(!flat){
+  anchors.set(r.p,r.ids);let q={...settings(),hang:0,p:r.p,n:r.n,coil:coilInfo};
+  if(old){old.hidden=false;const k=old.coil&&old.coil.len;Object.assign(q,{name:old.name,link:old.link,side:old.side,mir:old.mir,solo:old.solo});
+   // a braid that was carried on from this coil keeps its run, moved to the new tip
+   if(k&&k<old.p.length){const from=old.p.slice(k-1),gap=r.p[r.p.length-1].clone().sub(from[0]),at=arc(from);
+    q=extend(q,true,{p:from.map((v,i)=>v.clone().addScaledVector(gap,ease(1-at[i]/.5))),n:old.n.slice(k-1),ids:[0,...anchors.get(old.p).filter(i=>i>=k).map(i=>i-k+1)],hang:old.hang||0}).s}
+   if(old.joins)q.joins=old.joins.map(j=>({...j,n:-1}))}
+  commit(old?strokes.map(x=>x===old?q:x):[...strokes,q]);return}
+ let q,i;
+ if(c){const e=extend(c.s,c.end===1,{...r,hang:c.s.hang||0});q=e.s;i=c.end?q.p.length-1:0;if(q.joins)q.joins=q.joins.map(j=>({...j,n:-1}));$('msg').textContent=c.s.name+' carries on.'}
+ else{anchors.set(r.p,r.ids);q={...look,hang:0,p:r.p,n:r.n};i=r.p.length-1;if(first)q.joins=[jointTo(q,0,'tuck',first)]}
+ let list=c?strokes.map(x=>x===c.s?q:x):[...strokes,q];
+ if(t&&strokes.includes(t.s)&&!(c&&t.s===c.s)){const k=defineJoint(q,i,t);
+  if(k==='join'){const f=fuse(q,i,t.s,t.j).s;list=list.flatMap(x=>x===q?[]:x===t.s?[f]:[x]);$('msg').textContent='Joined into '+t.s.name+' as one braid.'}
+  else{q.joins=[...(q.joins||[]),jointTo(q,i,k,t)];$('msg').textContent=KINDS[k]+': '+t.s.name+'.'}}
+ commit(list);
+}
+// say what a tap here would do before it happens
+function hoverSnap(e){
+ const t=$('psn').checked?snapTarget(e.clientX,e.clientY,null,null):null;ringAt=null;if(!t)return;
+ const own=pend&&continuing(),flat=pmode==='path';
+ ringAt={p:t.p,text:!flat?'Centre here':!pend?(t.end!==null&&!t.s.locked?'Continue '+t.s.name:'Start underneath '+t.s.name):own&&own.s===t.s?'Cross over':t.end!==null?(fusable(penLook(),t.s)?'Join to ':'Tie to ')+t.s.name:'Cross over, or finish underneath'};
 }
 function tap(e){
- const h=cast(e,head);if(!h)return;
- const n=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(n.dot(ray.ray.direction)>0)n.negate();
- if(tool==='points'){let at={p:h.point.clone(),n};const b=castB(e);
-  if(b&&b.distance<h.distance){const q=b.object.userData.s,i=q.p.reduce((m,v,j)=>v.distanceTo(b.point)<q.p[m].distanceTo(b.point)?j:m,0);at={p:q.p[i].clone(),n:q.n[i].clone()}}
-  if($('psn').checked){let bd=28;const w=new V();strokes.forEach(s=>{if(s.hidden||s.baby)return;(anchors.get(s.p)||[0,s.p.length-1]).forEach(i=>{if(!s.p[i])return;w.copy(s.p[i]).project(cam);const d=Math.hypot((w.x+1)/2*cv.clientWidth-e.clientX,(1-w.y)/2*cv.clientHeight-e.clientY);if(d<bd){bd=d;at={p:s.p[i].clone(),n:s.n[i].clone()}}})})}
-  if(pmode==='path')(pend=pend||[]).push(at);else pend=[at];showPending();return}
+ const h=cast(e,head),brush=tool==='points';let n=null;
+ if(h){n=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(n.dot(ray.ray.direction)>0)n.negate()}
+ if(brush){
+  const b=castB(e),on=$('psn').checked;let t=on?snapTarget(e.clientX,e.clientY,null,null):null,at=h&&{p:h.point.clone(),n};
+  if(b&&(!h||b.distance<h.distance)){const s=b.object.userData.s,[j]=nearest(b.point,s.p);if(s!==ghost?.children[0].userData.s&&s.p[j]){at={p:s.p[j].clone(),n:s.n[j].clone()};if(on&&!t&&!s.baby&&!s.box)t={s,j,...at,end:null}}}
+  if(t)at={p:t.p.clone(),n:t.n.clone(),snap:t};if(!at)return;
+  if(pmode==='path')(pend=pend||[]).push(at);else pend=[at];ringAt=null;showPending();return}
+ if(!h)return;
  commit([...strokes,{...settings(),box:true,hang:Math.max(.15,$('hg').value/100),...boxShape(h.point.clone(),n,$('rd').value*Math.PI/180),rs:$('rs').value/100}]);
 }
 let pmode='path',spin=1;
@@ -933,8 +1282,9 @@ function coil(c){
 }
 const pendingPath=()=>pmode==='path'?weavePath(pend):coil(pend[pend.length-1]);
 function panel(){
- $('pmt').textContent={path:'Tap the scalp, or a braid, to drop points. Then create.',flat:'Tap where the centre goes. Adjust, then create.',cone:'Tap where the centre goes. Adjust, then create.'}[pmode];
+ $('pmt').textContent={path:continuing()?'Carries on '+continuing().s.name+'. Tap where the braid goes next, then create.':pend?'Tap the next points, then create.':'Tap the scalp to drop points, or tap the end of a braid or the tip of a cone to carry it on.',flat:'Tap where the centre goes. Adjust, then create.',cone:'Tap where the centre goes. Adjust, then create.'}[pmode];
  $('cww').hidden=$('chw').hidden=pmode!=='cone';$('ctw').hidden=$('cdw').hidden=pmode==='path';$('pmu').hidden=pmode!=='path';
+ $('pmf').textContent=continuing()?'Continue braid':'Create braid';
  $('pmf').disabled=!pend||(pmode==='path'&&pend.length<2);
 }
 const pick=(sel_,fn)=>document.querySelectorAll(sel_+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(sel_+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset)});
@@ -965,7 +1315,9 @@ function boxShape(p,n,turn){const d=new V(0,-.04,0).applyAxisAngle(n,turn),p1=p.
 function toggle(s){if(s===sel){sel=more.shift()||null}else if(more.includes(s))more=more.filter(x=>x!==s);else more.push(s)}
 let editing=null;
 function endEdit(){if(editing){editing.hidden=false;editing=null;redraw()}}
-$('multi').onclick=()=>{multiOn=!multiOn;$('multi').classList.toggle('on',multiOn);$('msg').textContent=multiOn?'Tap braids to add or remove them.':'Multi-select off.'};
+const setMulti=on=>{multiOn=on;$('multi').classList.toggle('on',on);$('tfp').checked=on;$('msg').textContent=on?'Tap points or braids to add or remove them.':'Multi-select off.'};
+$('multi').onclick=()=>setMulti(!multiOn);$('tfp').onchange=()=>setMulti($('tfp').checked);
+$('tfs2').onchange=()=>$('psn').checked=$('tfs2').checked;$('psn').addEventListener('change',()=>$('tfs2').checked=$('psn').checked);
 $('ec').onclick=()=>{const s=sel,c=s&&s.coil;if(!c)return;document.querySelector('[data-t=points]').click();document.querySelector('[data-m='+c.mode+']').click();
  $('cw').value=c.cw;$('ch').value=c.ch;$('ct').value=c.ct;$('sz').value=s.size*100;pickColor(s.color);spin=c.spin;document.querySelectorAll('#cd button').forEach(b=>b.classList.toggle('on',+b.dataset.d===spin));
  editing=s;s.hidden=true;sel=null;pend=[{p:new V().copy(c.p),n:new V().copy(c.n)}];redraw();showPending();$('msg').textContent='Adjust the coil, then Create braid.'};
@@ -995,14 +1347,17 @@ function place(r){
  say('Tracking.');
  const vw=video.videoWidth,vh=video.videoHeight,W=innerWidth,H=innerHeight,k=Math.max(W/vw,H/vh),flip=facing==='user'?-1:1;
  const P=i=>new V(flip*(f[i].x-.5)*vw*k,-(f[i].y-.5)*vh*k,-f[i].z*vw*k);
- let a=P(234),b=P(454);if(a.x>b.x)[a,b]=[b,a];const top=P(10),chin=P(152);
- const across=b.clone().sub(a),up=top.clone().sub(chin),yaw=Math.atan2(-across.z,across.x),pitch=Math.atan2(up.z,up.y),tilt=Math.atan2(across.y,across.x);
- const ease=(x,y)=>x+(y-x)*.5,small=W<640?1.35:1;
- th=ease(th,-yaw);ph=ease(ph,Math.max(.6,Math.min(2.5,Math.PI/2+pitch)));roll=ease(roll,-tilt);
- const d=H*1.22*($('cfs').value/100)/(across.length()*2*Math.tan(Math.PI/12));dist=ease(dist,d/small);
- const c=top.clone().add(chin).multiplyScalar(.5),ppu=H/(2*d*Math.tan(Math.PI/12));
- const at=new V(0,-.12+$('cfy').value/100,.72),right=new V().setFromMatrixColumn(cam.matrixWorld,0),upc=new V().setFromMatrixColumn(cam.matrixWorld,1);
- const target=at.addScaledVector(right,-c.x/ppu).addScaledVector(upc,-c.y/ppu);target.y-=W<640?-.35:0;shift.lerp(target,.5);
+ // the head's own axes as seen on screen: across the cheeks, up the face, and out of the nose
+ const[a,b]=flip<0?[P(454),P(234)]:[P(234),P(454)],top=P(10),chin=P(152),across=b.clone().sub(a),wide=across.length();if(wide<1)return;
+ const X=across.divideScalar(wide),Y=top.clone().sub(chin);Y.addScaledVector(X,-Y.dot(X)).normalize();const Z=new V().crossVectors(X,Y);
+ // moving the camera the opposite way around a still head looks the same as the head turning
+ const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z)).invert(),lens=2*Math.tan(Math.PI/12);
+ const d=Math.max(1,Math.min(20,H*1.22*($('cfs').value/100)/(wide*lens))),ppu=H/(d*lens),c=top.add(chin).multiplyScalar(.5);
+ const face=new V(0,-.12+$('cfy').value/100,.72),p=face.sub(new V(c.x/ppu,c.y/ppu,-d).applyQuaternion(q));
+ if(!pose)pose={p,q};else{pose.p.lerp(p,.5);pose.q.slerp(q,.5)}
+ // keep the ordinary view in step, so nothing jumps when following is switched off
+ const out=new V(0,0,1).applyQuaternion(pose.q),small=W<640;th=Math.atan2(out.x,out.z);ph=Math.max(.15,Math.min(2.9,Math.acos(Math.max(-1,Math.min(1,out.y)))));dist=d/(small?1.35:1);
+ shift.copy(pose.p).addScaledVector(out,-d);if(small)shift.y+=.35;roll=Math.atan2(X.y,X.x);
 }
 let watching=false;
 async function watch(){if(!stream){watching=false;return}if(mesh&&!busy&&!shots&&$('ctr').checked&&video.videoWidth){busy=true;try{await mesh.send({image:video})}catch{}busy=false}requestAnimationFrame(watch)}
@@ -1017,11 +1372,12 @@ async function openCamera(angles,next){
  if(angles){braidGroup.visible=head.visible=false;zipReady()}else{say('Line up your face, or let it follow.');if(!watching){watching=true;watch()}tracker()}
 }
 function closeCamera(){
- stopStream();video.hidden=true;$('cam').hidden=true;document.body.classList.remove('camon');braidGroup.visible=head.visible=true;roll=0;shots=null;
+ stopStream();video.hidden=true;$('cam').hidden=true;document.body.classList.remove('camon');braidGroup.visible=head.visible=true;roll=0;pose=null;const taken=shots&&shots.length;shots=null;
  skin.colorWrite=true;skin.transparent=false;skin.opacity=1;skin.needsUpdate=true;
  if(saved){({th,ph,dist}=saved);shift.copy(saved.shift);saved=null}
+ if(taken){if($('pv').hidden)$('pvb').click();choosePhoto(photos[photos.length-taken])}
 }
-function zipReady(){$('cazip').hidden=!shots.length;say(shots.length<5?'Photo '+(shots.length+1)+' of 5: '+ANGLES[shots.length]+'.':'All five taken. Save them.')}
+function zipReady(){$('cazip').hidden=!shots.length;say(shots.length<5?(shots.length?'Kept under the studio preview. ':'')+'Photo '+(shots.length+1)+' of 5: '+ANGLES[shots.length]+'.':'All five are under the studio preview. Close the camera to use them.')}
 $('imc').onclick=()=>openCamera(false);$('ima').onclick=()=>openCamera(true);$('cax').onclick=closeCamera;
 $('caflip').onclick=async()=>{
  const other=facing==='user'?'environment':'user';
@@ -1036,17 +1392,56 @@ async function camFeed(next){
  if(!next)return get({facingMode:facing});
  try{return await get({facingMode:{exact:facing}})}catch{return get({deviceId:{exact:next}})}
 }
-$('chd').onchange=headLook;
+$('chd').onchange=headLook;$('ctr').onchange=()=>{if(!$('ctr').checked)pose=null};
 $('casnap').onclick=()=>{
  if(!stream){if(shots)$('pick').click();return}
  const c=document.createElement('canvas'),x=c.getContext('2d');
- if(shots){c.width=video.videoWidth;c.height=video.videoHeight;x.drawImage(video,0,0);c.toBlob(b=>{shots.push(b);zipReady()},'image/jpeg',.92);return}
+ if(shots){c.width=video.videoWidth;c.height=video.videoHeight;x.drawImage(video,0,0);c.toBlob(b=>keepShot(b),'image/jpeg',.92);return}
  c.width=cv.width;c.height=cv.height;const k=Math.max(c.width/video.videoWidth,c.height/video.videoHeight),w=video.videoWidth*k,h=video.videoHeight*k;
  x.save();if(facing==='user'){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(video,(c.width-w)/2,(c.height-h)/2,w,h);x.restore();
- const dots=handles.visible;handles.visible=false;R.render(scene,cam);x.drawImage(cv,0,0);handles.visible=dots;
+ const unhide=hideTools();R.render(scene,cam);x.drawImage(cv,0,0);unhide();
  c.toBlob(b=>give('braid-tryon.png',b),'image/png');
 };
-$('pick').onchange=e=>{if(shots){shots.push(...e.target.files);zipReady()}e.target.value=''};
-$('cazip').onclick=async()=>{const z=new JSZip();shots.forEach((b,i)=>z.file((i+1)+'-'+(ANGLES[i]||'extra').replace(' ','-')+'.jpg',b));give('angle-photos.zip',await z.generateAsync({type:'blob'}))};
+const keepShot=b=>{if(!shots||!b)return;const label=ANGLES[shots.length]||'extra';shots.push(b);zipReady();addPhoto(b,label,'angle')};
+$('pick').onchange=e=>{[...e.target.files].forEach(keepShot);e.target.value=''};
+$('cazip').onclick=()=>{const n=shots.length;zipPhotos(photos.slice(-n),'angle-photos.zip')};
+// ---- photos: preview captures and camera angle photos, kept under the preview in this browser only
+const VIEWS={front:[0,1.5],'left side':[Math.PI/2,1.5],'right side':[-Math.PI/2,1.5],back:[Math.PI,1.5],top:[0,.15]};
+let photos=[],chosen=null,shelf=null;
+const shelve=(mode,fn)=>(shelf=shelf||new Promise((ok,no)=>{const r=indexedDB.open('braid-studio',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))
+ .then(db=>new Promise((ok,no)=>{const t=db.transaction('photos',mode),q=fn(t.objectStore('photos'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)}));
+const title=t=>t[0].toUpperCase()+t.slice(1);
+function viewName(){
+ if(ph<.6)return'top';const a=Math.atan2(Math.sin(th),Math.cos(th)),side=a>0?'left':'right',k=Math.abs(a);
+ return k<.35?'front':k<1.2?'front '+side:k<1.95?side+' side':k<2.8?'back '+side:'back';
+}
+async function addPhoto(blob,label,kind,view=VIEWS[label]||[th,ph]){
+ const shot={id:Date.now()+Math.random(),label,kind,blob,th:view[0],ph:view[1]};const record={...shot};photos.push(shot);showPhotos();
+ try{await shelve('readwrite',s=>s.put(record))}catch{$('pvn').textContent='This browser is not storing photos. Save them to files before you close the page.'}
+ return shot;
+}
+function showPhotos(){
+ const strip=$('pvt');$('pvp').hidden=!photos.length;
+ strip.replaceChildren(...photos.map(s=>{const b=document.createElement('button'),i=new Image(),t=document.createElement('span');s.url=s.url||URL.createObjectURL(s.blob);i.src=s.url;i.alt='';t.textContent=title(s.label);b.append(i,t);
+  b.className=s===chosen?'on':'';b.setAttribute('aria-pressed',s===chosen);b.setAttribute('aria-label',title(s.label)+(s.kind==='angle'?' camera photo':' preview photo'));b.onclick=()=>choosePhoto(s===chosen?null:s);return b}));
+ $('pva').hidden=!chosen;$('pvr').hidden=!chosen;if(chosen){$('pvr').src=chosen.url;$('pvr').style.opacity=$('pvo').value/100}
+}
+// choosing a photo turns the head to the angle it was taken from and lays the photo over the preview
+function choosePhoto(s){
+ chosen=s;if(s){th=s.th;ph=s.ph;$('pvo').value=s.kind==='angle'?55:100;$('pvn').textContent=s.kind==='angle'?'Head turned to match. Fade the photo to compare.':'Head turned to the angle of this photo.'}
+ else $('pvn').textContent=NOTE;showPhotos();
+}
+const NOTE='Tap a photo to turn the head to its angle. Photos stay in this browser.';$('pvn').textContent=NOTE;
+$('pvo').oninput=()=>$('pvr').style.opacity=$('pvo').value/100;
+$('pvq').onclick=()=>{buildWaiting(Infinity);choosePhoto(null);const view=[th,ph],label=viewName();shoot(1200,1500);$('pvc').toBlob(async b=>{pt=0;sig='';await addPhoto(b,label,'render',view);$('pvt').scrollLeft=1e5},'image/jpeg',.92)};
+$('pvd').onclick=()=>{const s=chosen;if(!s)return;photos=photos.filter(x=>x!==s);URL.revokeObjectURL(s.url);choosePhoto(null);shelve('readwrite',o=>o.delete(s.id)).catch(()=>{})};
+const photoFile=(s,i)=>(i+1)+'-'+s.label.replace(/ /g,'-')+'.jpg';
+$('pvf').onclick=()=>{if(chosen)give('braid-'+photoFile(chosen,photos.indexOf(chosen)),chosen.blob,true)};
+$('pvz').onclick=()=>zipPhotos(photos,'braid-photos.zip');
+async function zipPhotos(list,name){
+ try{await need(ZIP);const z=new JSZip();list.forEach((s,i)=>z.file(photoFile(s,i),s.blob));give(name,await z.generateAsync({type:'blob'}),true)}
+ catch(e){$('msg').textContent='Could not pack the photos. '+(e.message||'')}
+}
+shelve('readonly',s=>s.getAll()).then(list=>{photos=[...(list||[]).sort((a,b)=>a.id-b.id),...photos];showPhotos()}).catch(()=>{});
 defaultHead();redraw();frame();
 </script></body></html>
