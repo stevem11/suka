@@ -55,22 +55,17 @@ label{display:flex;align-items:center;gap:6px;margin:0 0 7px}
 #tree{font-family:system-ui,sans-serif}#th{font-weight:600}
 #msg{top:auto;left:50%;right:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:60%;padding:8px 14px;border-radius:18px;background:#000b;text-align:center;opacity:0}
 #msg.show{animation:toast 4s}@keyframes toast{0%,80%{opacity:1}100%{opacity:0}}
-#side #grip{width:100%;height:28px;min-height:28px;border-radius:14px;background:var(--bar);font-size:12px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:2}
-@media(max-width:640px){#side #grip{display:none}}
-#tg{position:absolute;top:4px;right:6px;touch-action:none;cursor:grab}#th{margin-right:36px;touch-action:none}
 #pv{position:fixed;left:150px;top:calc(76px + env(safe-area-inset-top,0px));width:250px;background:var(--bar);color:var(--ink);border-radius:16px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;z-index:3;box-shadow:0 4px 16px #0007}#pv[hidden]{display:none}
-#pvh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:grab;touch-action:none}#pvh button{width:28px;height:28px}
+#pvh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:600}#pvh button{width:28px;height:28px}
 #pvc{grid-column:1/-1;width:100%;aspect-ratio:4/5;border-radius:10px;touch-action:none}#pv select{height:30px;border-radius:8px}#pvs{grid-column:1/-1;width:auto;height:32px;border-radius:16px;background:#fff}
 @media(max-width:640px){#pv{left:60px;width:200px}}
 /* refined chrome */
 .bar,#tree,#pv{background:#d9d9d9ee;box-shadow:0 2px 10px #0004;backdrop-filter:blur(8px)}
-#tg{width:22px;height:22px;top:9px;right:8px;opacity:.6}#tg svg{width:13px;height:13px}#th{margin-right:26px}
 #tree{border-radius:14px;font-size:12px}
-#side #grip{height:16px;min-height:16px;font-size:9px;letter-spacing:.08em;opacity:.7}
 #pv{border-radius:18px;padding:10px}#pvh{font-size:12px}#pvh button{width:22px;height:22px}#pv select{border:0;background:#fff;color:#111;padding:0 6px;font-size:12px}#pvk{grid-column:1/-1}#pvs{background:var(--on);color:#fff;font-weight:600}
 #zoom{display:grid;grid-template-columns:40px 40px;border-radius:24px}#giz{right:120px}
 #lp{position:fixed;right:130px;bottom:calc(116px + env(safe-area-inset-bottom,0px));width:216px;max-height:60%;overflow-y:auto;background:#222c;backdrop-filter:blur(8px);color:#eee;border-radius:18px;padding:10px;font-size:11px;z-index:4}#lp[hidden]{display:none}
-#lph{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;cursor:grab;touch-action:none;margin-bottom:6px}#lph button{width:22px;height:22px;color:#eee}#lc{width:56px;height:26px;border:0;background:none}
+#lph{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;margin-bottom:6px}#lph button{width:22px;height:22px;color:#eee}#lc{width:56px;height:26px;border:0;background:none}
 #sh{display:none}
 /* phones: the panel becomes a bottom sheet */
 @media(max-width:640px){
@@ -87,7 +82,7 @@ label{display:flex;align-items:center;gap:6px;margin:0 0 7px}
 }
 @media(max-width:640px){#zoom{display:flex;right:8px;bottom:calc(36% + 52px)}#zin,#zout{display:none}.closed #zoom{bottom:48px}#lp{right:8px;top:calc(60px + env(safe-area-inset-top,0px));bottom:auto;width:200px;max-height:46%}}
 /* even corners */
-#side{border-radius:0}#side #grip{height:20px;min-height:20px;border-radius:10px}
+#side{border-radius:0}
 #lp label:has(#lc){justify-content:space-between}
 #lc{-webkit-appearance:none;appearance:none;width:30px;height:30px;padding:0;border:2px solid #fff;border-radius:50%;overflow:hidden;cursor:pointer}
 #lc::-webkit-color-swatch-wrapper{padding:0}#lc::-webkit-color-swatch{border:0;border-radius:50%}#lc::-moz-color-swatch{border:0;border-radius:50%}
@@ -99,11 +94,10 @@ label{display:flex;align-items:center;gap:6px;margin:0 0 7px}
 #lp label:has(#pvg){justify-content:space-between}#bgr{width:100%;height:28px;border-radius:14px;background:#fff2;color:#eee;margin-bottom:8px}#pvl{grid-column:1/-1}
 #cols{flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:0;padding:8px 6px;overflow:visible}
 #cols button{width:25px;height:25px;flex:none;border-width:2px}#cols button.arrow{width:16px;border:0;font-size:20px;color:#111}#addc{width:25px;height:25px;flex:none}
-#side #grip{background:#d9d9d9}
 #pm{left:68px;top:calc(232px + env(safe-area-inset-top,0px));flex-direction:column}#pm[hidden]{display:none}#pm button{width:auto;padding:0 14px;border-radius:20px;height:34px}
 @media(max-width:640px){#pm{left:60px;top:calc(200px + env(safe-area-inset-top,0px))}}
 #pm{position:fixed;left:68px;top:calc(76px + env(safe-area-inset-top,0px));flex-direction:column;display:flex;gap:6px;width:220px;max-height:calc(100% - 90px);overflow-y:auto;padding:10px;border-radius:18px;background:#d9d9d9f2;color:#111;font-size:12px;z-index:5;box-shadow:0 4px 16px #0006}
-#pm[hidden],#pm [hidden]{display:none}#pm>*{flex:none}#pmh{font-weight:600;cursor:grab;touch-action:none}#pmt{line-height:1.35}
+#pm[hidden],#pm [hidden]{display:none}#pm>*{flex:none}#pmh{font-weight:600}#pmt{line-height:1.35}
 .seg{display:flex;gap:4px}#pm .seg button{flex:1;width:auto;height:32px;border-radius:16px;background:#fff;font-size:11px}#pm .seg button.on{background:var(--on);color:#fff}
 #pm #pmf{width:100%;height:36px;border-radius:18px;background:var(--on);color:#fff;font-weight:600}#pm #pmf:disabled{opacity:.35}#pm .pill{margin-bottom:0}
 @media(max-width:640px){#pm{left:60px;top:calc(60px + env(safe-area-inset-top,0px));width:200px;max-height:48%}}
@@ -123,18 +117,16 @@ html,body,button,select{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',
 #tree .node button.name{flex:1;min-width:0;display:flex;align-items:center;gap:5px;background:none;margin-right:5px;padding:0 4px;white-space:nowrap}
 .name i{flex:1;border-bottom:1px dotted #777;margin-top:6px}
 #tree .node.sel button.name{background:var(--on);color:#fff}#tree .node svg{width:13px;height:13px}
-#tg{top:auto;bottom:1px;right:1px;width:18px;height:18px;opacity:.6}#tg svg{width:11px;height:11px;stroke:none}
 #cp{position:fixed;left:calc(50% - 144px);bottom:calc(44px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;display:flex;gap:6px;padding:0 16px;border-radius:20px;background:#fff;color:#111;box-shadow:0 2px 8px #0008}#cp[hidden]{display:none}
 @media(max-width:640px){#cp{left:8px;transform:none;bottom:calc(36% + 14px)}#tree{width:230px}.closed #cp{bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
 /* one theme: same surface, radius, button and icon size everywhere */
 :root{--surf:#e2e2e2f2;--rad:16px;--line:#b4b4b4}
-.bar,#tree,#pv,#pm,#lp,#braids,#cols,#recent,#side #size,#side #sim,#dl,#side #grip{background:var(--surf)!important;color:#111;box-shadow:0 2px 10px #0004}
+.bar,#tree,#pv,#pm,#lp,#braids,#cols,#recent,#side #size,#side #sim,#dl{background:var(--surf)!important;color:#111;box-shadow:0 2px 10px #0004}
 #braids,#cols,#size,#sim,#lp,#pm,#pv,#tree,#dl{border-radius:var(--rad)!important}
 .bar{border-radius:24px;padding:4px;gap:4px}.bar>button{width:40px;height:40px}.bar>button svg{width:20px;height:20px}
 #pm .seg button,#bgr,#pv select{background:#fff;color:#111}#pm .seg button.on{background:var(--on);color:#fff}#lph button{color:#111}
 .pill{background:linear-gradient(90deg,#a8a8a8 var(--f,50%),#fff var(--f,50%))}
 #braids button{border:1px solid var(--line)}#pm,#lp{border:0}
-#side #grip{border-radius:10px;box-shadow:none}
 #view{right:172px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #zoom{display:flex;flex-direction:column;grid-template-columns:none;right:12px;border-radius:24px}
 #giz{right:72px}
@@ -150,6 +142,14 @@ html,body,button,select{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',
 body.camon{background:transparent!important}
 .camon #side,.camon #tree{opacity:.92}
 @media(max-width:640px){#cam{left:8px;top:calc(56px + env(safe-area-inset-top,0px));width:190px;max-height:50%}}
+/* drag handle: the one way to move a panel, always in its top right corner */
+.drag{position:absolute;top:0;right:0;width:32px;height:32px;padding:8px 8px 0 0;display:flex;justify-content:flex-end;align-items:flex-start;color:#777;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:3}
+.drag:hover,.drag.held{color:#222}.drag.held{cursor:grabbing}.drag svg{width:12px;height:12px;fill:currentColor;stroke:none;flex:none}
+#pvh,#lph{padding-right:22px}#pvh,#lph,#pmh{user-select:none;-webkit-user-select:none}
+/* in panels that scroll, the handle takes no space and stays in the corner */
+#side>.drag,#lp>.drag,#pm>.drag,#cam>.drag{position:sticky;right:auto;margin-left:auto;border-radius:0 var(--rad)}.drag.over{background:var(--surf)}
+#side>.drag{margin-bottom:-32px}#lp>.drag{top:-10px;margin:-10px -10px -22px auto}#pm>.drag{top:-10px;margin:-10px -10px -28px auto}#cam{grid-template-columns:minmax(0,1fr)}#cam>.drag{top:-12px;margin:-12px -12px -20px auto}#cat{margin-top:-8px}#side #braids{margin-top:-10px;padding-top:28px}
+@media(max-width:640px){#side>.drag{display:none}#side #braids{margin-top:0;padding-top:8px}}
 </style></head><body>
 <video id="vid" playsinline muted autoplay hidden></video><canvas id="c"></canvas>
 <div class="bar" id="top">
@@ -166,7 +166,7 @@ body.camon{background:transparent!important}
 <button data-t="pen" class="on" title="Draw" aria-label="Draw"><svg viewBox="0 0 24 24"><path d="M4 20v-4L16 4l4 4L8 20z"/></svg></button>
 <button data-t="erase" title="Erase" aria-label="Erase"><svg viewBox="0 0 24 24"><path d="m4 15 10-10 6 6-9 9H8zM9 10l6 6M11 20h10"/></svg></button>
 <button data-t="points" title="Point brush" aria-label="Point brush"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="19" cy="15" r="2.5"/><path d="M6.5 16 11 8M14 8l4 5"/></svg></button></div>
-<div id="pm" hidden><div id="pmh">⠇ Point brush</div>
+<div id="pm" hidden><div id="pmh">Point brush</div>
 <div class="seg" id="pmm"><button data-m="path" class="on">Path</button><button data-m="flat">Flat coil</button><button data-m="cone">Cone</button></div>
 <p id="pmt"></p><div class="ctl" id="cww">Width<input id="cw" type="range" min="40" max="220" value="100" aria-label="Width"></div><div class="ctl" id="chw">Height<input id="ch" type="range" min="20" max="260" value="100" aria-label="Height"></div><div class="ctl" id="ctw">Turns (coil rate)<input id="ct" type="range" min="2" max="10" value="5" aria-label="Turns (coil rate)"></div><div class="ctl" id="cdw">Direction<div class="seg" id="cd"><button data-d="1" class="on">Clockwise</button><button data-d="-1">Anti-clockwise</button></div></div>
 <label><input id="psn" type="checkbox" checked> Snap to braid points</label><button id="pmf">Create braid</button><div class="seg"><button id="pmu">Undo point</button><button id="pmx">Clear</button></div></div>
@@ -181,9 +181,9 @@ body.camon{background:transparent!important}
 <div id="giz" title="Tap to reset view"><svg viewBox="-50 -50 100 100"><path id="gx" stroke="#6d5"/><path id="gy" stroke="#f44"/><path id="gz" stroke="#56c"/></svg></div>
 <div class="bar" id="view"><button id="pvb" title="Studio preview" aria-label="Studio preview"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="lb" title="Lighting" aria-label="Lighting"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 117 0c-.8.7-1 1.5-1 3.500h-5c0-2-.2-2.8-1-3.500z"/></svg></button><button id="sym" title="Symmetry" aria-label="Symmetry" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 10v4M12 18v3M9 7v10H3zM15 7v10h6z"/></svg></button></div>
 <div class="bar" id="zoom"><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
-<div id="tree"><button id="tg" title="Drag panel" aria-label="Move paths panel"><svg viewBox="0 0 12 12"><g fill="currentColor" stroke="none"><circle cx="10" cy="2" r="1.1"/><circle cx="6" cy="6" r="1.1"/><circle cx="10" cy="6" r="1.1"/><circle cx="2" cy="10" r="1.1"/><circle cx="6" cy="10" r="1.1"/><circle cx="10" cy="10" r="1.1"/></g></svg></button><button id="th">Paths ▴</button><div id="tl"></div></div>
-<div id="pv" hidden><div id="pvh">⠇ Studio preview<button id="pvx" aria-label="Close preview">✕</button></div><canvas id="pvc"></canvas><select id="pvl" aria-label="Lighting"><option>Soft studio</option><option>Sunlight</option><option>Dramatic</option></select><select id="pvk" aria-label="Head finish"><option value="#8d5a3c">Brown skin</option><option value="#5e382a">Deep skin</option><option value="#b5815c">Tan skin</option><option value="#d9a98a">Light skin</option><option value="#aaa6a2" selected>Clay</option></select><select id="pvm" aria-label="Preview style"><option value="real">Realistic</option><option value="toon">Toon</option><option value="low">Low poly</option><option value="hand">Hand drawn</option><option value="flat">Flat vector</option></select><button id="pvs">Save image</button></div>
-<div id="lp" hidden><div id="lph">⠇ Light<button id="lx" aria-label="Close lighting">✕</button></div><label><input id="lo" type="checkbox"> Light on</label>Intensity<input id="li" type="range" min="0" max="150" value="70" aria-label="Intensity"><label>Light colour <input id="lc" type="color" value="#ffd9a8"></label><label>Background <input id="pvg" type="color" value="#8d8a87"></label><button id="bgr">Reset background</button><label>Skin colour <input id="sk" type="color" value="#aaa6a2"></label>Skin bumps<input id="sbu" type="range" min="0" max="100" value="0" aria-label="Skin bumps">Skin glow<input id="sem" type="range" min="0" max="100" value="0" aria-label="Skin glow">Left to right<input id="px" type="range" min="-100" max="100" value="50" aria-label="Left to right">Height<input id="py" type="range" min="-100" max="100" value="40" aria-label="Height">Back to front<input id="pz" type="range" min="-100" max="100" value="60" aria-label="Back to front"></div>
+<div id="tree"><button id="th">Paths ▴</button><div id="tl"></div></div>
+<div id="pv" hidden><div id="pvh">Studio preview<button id="pvx" aria-label="Close preview">✕</button></div><canvas id="pvc"></canvas><select id="pvl" aria-label="Lighting"><option>Soft studio</option><option>Sunlight</option><option>Dramatic</option></select><select id="pvk" aria-label="Head finish"><option value="#8d5a3c">Brown skin</option><option value="#5e382a">Deep skin</option><option value="#b5815c">Tan skin</option><option value="#d9a98a">Light skin</option><option value="#aaa6a2" selected>Clay</option></select><select id="pvm" aria-label="Preview style"><option value="real">Realistic</option><option value="toon">Toon</option><option value="low">Low poly</option><option value="hand">Hand drawn</option><option value="flat">Flat vector</option></select><button id="pvs">Save image</button></div>
+<div id="lp" hidden><div id="lph">Light<button id="lx" aria-label="Close lighting">✕</button></div><label><input id="lo" type="checkbox"> Light on</label>Intensity<input id="li" type="range" min="0" max="150" value="70" aria-label="Intensity"><label>Light colour <input id="lc" type="color" value="#ffd9a8"></label><label>Background <input id="pvg" type="color" value="#8d8a87"></label><button id="bgr">Reset background</button><label>Skin colour <input id="sk" type="color" value="#aaa6a2"></label>Skin bumps<input id="sbu" type="range" min="0" max="100" value="0" aria-label="Skin bumps">Skin glow<input id="sem" type="range" min="0" max="100" value="0" aria-label="Skin glow">Left to right<input id="px" type="range" min="-100" max="100" value="50" aria-label="Left to right">Height<input id="py" type="range" min="-100" max="100" value="40" aria-label="Height">Back to front<input id="pz" type="range" min="-100" max="100" value="60" aria-label="Back to front"></div>
 <div id="dl" hidden><b id="dln"></b><span id="dls" role="status"></span><img id="dlimg" alt="Preview to save" hidden><div class="row"><button id="dlgo">Save file</button><button id="dlsh">Share</button><button id="dlx">Close</button></div></div>
 <div class="sheet" id="im" hidden><button id="imf">Model or project file</button><button id="imc">Live camera try-on</button><button id="ima">Capture angle photos</button></div>
 <div class="sheet" id="cam" hidden><b id="cat">Camera</b><span id="cas" role="status"></span>
@@ -415,12 +415,7 @@ function copyBraid(s){
  commit([...strokes,q]);choose(q);$('msg').textContent='Copied. Drag its points to move it.';
 }
 const BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>';
-let grab=null;
-function moveTree(x,y){const t=$('tree');t.style.left=Math.max(0,Math.min(innerWidth-t.offsetWidth,x))+'px';t.style.top=Math.max(0,Math.min(innerHeight-40,y))+'px';t.style.bottom='auto'}
-$('th').onpointerdown=e=>{const r=$('tree').getBoundingClientRect();grab={x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};$('th').setPointerCapture(e.pointerId)};
-$('th').onpointermove=e=>{if(!grab)return;if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)>6)grab.moved=true;if(grab.moved)moveTree(e.clientX-grab.dx,e.clientY-grab.dy)};
-$('th').onpointerup=$('th').onpointercancel=()=>{if(grab&&!grab.moved){const l=$('tl');l.hidden=!l.hidden;$('th').textContent='Paths '+(l.hidden?'\u25be':'\u25b4')}grab=null};
-addEventListener('resize',()=>{const t=$('tree');if(t.style.top)moveTree(t.offsetLeft,t.offsetTop)});
+$('th').onclick=()=>{const l=$('tl');l.hidden=!l.hidden;$('th').textContent='Paths '+(l.hidden?'\u25be':'\u25b4')};
 function castB(e){ray.setFromCamera({x:e.clientX/cv.clientWidth*2-1,y:1-e.clientY/cv.clientHeight*2},cam);return ray.intersectObjects(braidGroup.children.filter(g=>{const s=g.children[0].userData.s;return!s.hidden&&!s.locked}),true)[0]}
 const sheenU={value:new V(0,1,0)};
 function hairMat(color){
@@ -731,20 +726,23 @@ $('exp').onclick=attempt(()=>{
 });
 $('sh').onclick=()=>{const off=document.body.classList.toggle('closed');$('sh').textContent=off?'Show panel':'Hide panel'};
 $('bo').onchange=()=>{if(sel?.baby)edit({both:$('bo').checked})};
-const grip=document.createElement('button');grip.id='grip';grip.textContent='⠇ Drag panel';$('side').prepend(grip);
-let held=null;
-function moveSide(x,y){const p=$('side'),left=Math.max(0,Math.min(innerWidth-p.offsetWidth,x)),top=Math.max(0,Math.min(innerHeight-120,y));Object.assign(p.style,{left:left+'px',top:top+'px',right:'auto',maxHeight:(innerHeight-top-12)+'px'})}
-grip.onpointerdown=e=>{const r=$('side').getBoundingClientRect();held={x:e.clientX-r.left,y:e.clientY-r.top};grip.setPointerCapture(e.pointerId)};
-grip.onpointermove=e=>{if(held)moveSide(e.clientX-held.x,e.clientY-held.y)};
-grip.onpointerup=grip.onpointercancel=()=>held=null;
-addEventListener('resize',()=>{const p=$('side');if(!p.style.top)return;if(innerWidth<=640)p.removeAttribute('style');else moveSide(p.offsetLeft,p.offsetTop)});
-// drag any floating panel by its handle
-function dragger(h,p){let g=null;
- h.onpointerdown=e=>{if(e.target.closest('button')&&e.target.closest('button')!==h)return;const r=p.getBoundingClientRect();g={x:e.clientX-r.left,y:e.clientY-r.top};h.setPointerCapture(e.pointerId)};
- h.onpointermove=e=>{if(g)Object.assign(p.style,{left:Math.max(0,Math.min(innerWidth-p.offsetWidth,e.clientX-g.x))+'px',top:Math.max(0,Math.min(innerHeight-60,e.clientY-g.y))+'px',right:'auto',bottom:'auto'})};
- h.onpointerup=h.onpointercancel=()=>g=null;
+// every panel moves by the dots in its top right corner, and by nothing else
+function dragger(p){
+ const h=document.createElement('div'),side=p.id==='side';let g=null;
+ h.className='drag';h.title='Drag panel';h.innerHTML='<svg viewBox="0 0 12 12"><circle cx="2" cy="2" r="1.4"/><circle cx="6" cy="2" r="1.4"/><circle cx="10" cy="2" r="1.4"/><circle cx="6" cy="6" r="1.4"/><circle cx="10" cy="6" r="1.4"/><circle cx="10" cy="10" r="1.4"/></svg>';
+ p.prepend(h);
+ const move=(x,y)=>{
+  const left=Math.max(0,Math.min(innerWidth-p.offsetWidth,x)),top=Math.max(0,Math.min(innerHeight-(side?120:60),y));
+  Object.assign(p.style,{left:left+'px',top:top+'px',right:'auto',bottom:'auto'});if(side)p.style.maxHeight=innerHeight-top-12+'px'};
+ h.onpointerdown=e=>{if(e.button)return;const r=p.getBoundingClientRect();g={x:e.clientX-r.left,y:e.clientY-r.top};h.setPointerCapture(e.pointerId);h.classList.add('held')};
+ h.onpointermove=e=>{if(g)move(e.clientX-g.x,e.clientY-g.y)};
+ h.onpointerup=h.onpointercancel=()=>{g=null;h.classList.remove('held')};
+ p.addEventListener('scroll',()=>h.classList.toggle('over',p.scrollTop>0));
+ // keep a moved panel on screen; on phones the side panel goes back to being a bottom sheet
+ const fit=()=>{if(!p.style.top)return;if(side&&innerWidth<=640)p.removeAttribute('style');else if(p.offsetWidth)move(p.offsetLeft,p.offsetTop)};
+ addEventListener('resize',fit);new ResizeObserver(fit).observe(p);
 }
-dragger($('tg'),$('tree'));dragger($('pvh'),$('pv'));
+['side','tree','pv','lp','pm','cam'].forEach(i=>dragger($(i)));
 // studio preview: same scene, own renderer, studio lights and soft shadows
 let pr=null,pt=0;
 const studio=new THREE.Group(),key=new THREE.DirectionalLight(),fillL=new THREE.DirectionalLight(),rim=new THREE.DirectionalLight(),amb=new THREE.HemisphereLight(0xffffff,0x554a44),pcam=new THREE.PerspectiveCamera(28,.8,.1,50);
@@ -818,7 +816,7 @@ function setLamp(){
 ['li','lc','px','py','pz','lo'].forEach(i=>['input','change'].forEach(e=>$(i).addEventListener(e,()=>{if(i!=='lo')$('lo').checked=true;setLamp()})));
 $('lb').onclick=()=>{const open=$('lp').hidden;$('lp').hidden=!open;$('lb').classList.toggle('on',open);if(open)$('lo').checked=true;setLamp()};
 $('lx').onclick=()=>$('lb').click();
-dragger($('lph'),$('lp'));setLamp();
+setLamp();
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k))||[];localStorage.setItem(k,JSON.stringify(v))}catch{return[]}};
 const isHex=c=>/^#[0-9a-f]{6}$/i.test(c);
 function swatch(c){const b=document.createElement('button');b.style.backgroundColor=c;b.dataset.c=c;b.title=c;b.setAttribute('aria-label','Colour '+c);b.onclick=()=>useColor(c);return b}
@@ -948,7 +946,7 @@ document.querySelectorAll('#cols').forEach(el=>el.addEventListener('click',later
 $('pmf').onclick=finishPoints;
 $('pmu').onclick=()=>{if(pend){pend.pop();if(!pend.length)pend=null;showPending()}};
 $('pmx').onclick=()=>{pend=null;endEdit();showPending()};
-dragger($('pmh'),$('pm'));panel();
+panel();
 // the built-in head
 const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
 function defaultHead(){
