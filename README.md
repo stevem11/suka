@@ -1,14 +1,23 @@
 # suka
 paint braids on scalp model
+<a href="https://sukabraid.netlify.app">Braid Playground</a>
 
-<a href="https://sukabraid.netlify.app"/>Braid Playboard</a>
 
-## Layout
+## About Braid Studio
 
-- `index.html`: page structure
-- `css/styles.css`: styling
-- `js/app.js`: logic
-- `js/config.js`: public settings (library addresses)
-- `js/assets.js`: built-in head and menu pictures
+A browser-based 3D tool for designing and previewing braids on a head model.
 
-There is no build step, so there is no `.env` file. Do not put secrets in this repo.
+### Features
+- Draw, style, color, reshape, group, copy, and erase braids; use symmetry, undo, and redo.
+- Create box braids, baby hairs, and point-brush shapes.
+- Adjust lighting, skin appearance, and preview style; simulate hanging braids with wind and movement.
+- Try on designs with a camera, or capture photos from multiple angles.
+
+### Files and technology
+- Import head models and braid segments: OBJ or uncompressed GLB.
+- Save and reopen projects: `.braid` or JSON.
+- Export models: GLB or OBJ; STL may depend on the host app.
+- Built with HTML, CSS, JavaScript, and Three.js. Uses browser storage for palette colors and photos.
+
+### Credits and licensing
+GitHub lists stevem11 and netlify-bot as contributors. No project license is published, so reuse and redistribution terms are unspecified.
