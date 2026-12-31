@@ -9,11 +9,20 @@ let foldWait=0,picking=false,hovering=false;
 function drawMini(){
  const on=$('braids').querySelector('.on')||$('braids').firstElementChild,img=on.querySelector('img');
  const key=img?img.src:on.textContent;if(thumb.dataset.key!==key){thumb.dataset.key=key;thumb.replaceChildren(img?el('img',{src:img.src,alt:on.title||''}):el('span',{textContent:on.textContent}))}
- if(document.activeElement!==msz)msz.value=$('sz').value;mdot.style.background=color;
+ msz.max=$('sz').max;if(document.activeElement!==msz)msz.value=$('sz').value;mdot.style.background=color;
 }
-function fold(){if(hovering||picking||!$('sim').hidden)return later_();drawMini();side.classList.add('mini')}
+let classic=false;
+function morph(toMini){
+ if(side.classList.contains('mini')===toMini)return;
+ const from=side.offsetHeight;side.classList.toggle('mini',toMini);if(toMini)drawMini();placeGrip();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const ease={duration:320,easing:'cubic-bezier(.22,.8,.24,1)'};
+ side.animate([{height:from+'px',overflow:'hidden'},{height:side.offsetHeight+'px',overflow:'hidden'}],ease);
+ [...side.children].forEach(c=>{if(c.offsetParent)c.animate([{opacity:0,transform:'translateY(-6px) scale(.97)'},{opacity:1,transform:'none'}],ease)});
+}
+function fold(){if(classic||hovering||picking||!$('sim').hidden||document.activeElement?.className==='typed')return later_();morph(true)}
 function later_(){clearTimeout(foldWait);foldWait=setTimeout(fold,3500)}
-function unfold(){side.classList.remove('mini');later_()}
+function unfold(){morph(false);later_()}
 side.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;unfold()}});
 side.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovering=false;later_()}});
 ['pointerdown','input'].forEach(t=>side.addEventListener(t,later_));
@@ -36,6 +45,38 @@ function context(){
  if(side.classList.contains('mini'))drawMini();
 }
 setInterval(context,250);
+
+// ---- drag dots: bottom right corner of the visible card (the Paths list keeps them in its title strip)
+const grip=side.querySelector('.drag');
+function placeGrip(){const host=side.classList.contains('mini')?mini:$('sim').hidden?$('braids'):$('sim');if(grip.parentNode!==host)host.append(grip)}
+['pv','lp','pm','tf','cam'].forEach(i=>{const g=$(i).querySelector(':scope>.drag');if(g)$(i).append(g)});
+placeGrip();$('simb').addEventListener('click',placeGrip);
+
+// ---- sliders: type a value, or push past the end of the track
+const MORE={sz:600,hg:300,rs:600,dn:900,ct:30,cw:600,ch:900,clf:150,sw:250,sv:300,sq:600,li:500,px:250,py:250,pz:250};
+const native=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+ranges.forEach((r,i)=>{
+ const limit=MORE[r.id],max=+r.max||100,min=+r.min||0,out=outs[i],plus=r.parentNode.querySelectorAll('button')[1];
+ const widen=v=>{if(!limit)return;r.max=Math.max(max,Math.min(limit,v));if(min<0)r.min=Math.min(min,Math.max(-limit,v))};
+ // a selected braid can carry a value beyond the usual range
+ Object.defineProperty(r,'value',{get(){return native.get.call(this)},set(v){widen(+v);native.set.call(this,v)}});
+ plus.addEventListener('click',()=>{if(limit&&+r.value>=+r.max)widen(+r.value+25)},true);
+ r.parentNode.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>r.dispatchEvent(new Event('input'))));
+ out.title=limit?'Tap to type a value, up to '+limit+(r.id==='sq'?' (100 = 1×)':''):'Tap to type a value';
+ out.onclick=()=>{
+  if(r.disabled)return;
+  const t=el('input',{type:'number',className:'typed',value:r.value,ariaLabel:r.getAttribute('aria-label')});r.parentNode.append(t);t.focus();t.select();
+  let done=false;const close=apply=>{if(done)return;done=true;const v=parseFloat(t.value);t.remove();if(!apply||!isFinite(v))return;r.value=v;['input','change'].forEach(e=>r.dispatchEvent(new Event(e)))};
+  t.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')close(true);if(e.key==='Escape')close(false)};t.onblur=()=>close(true);
+ };
+});
+
+// ---- theme switch, kept under Lighting
+const skinLink=document.querySelector('link[href="css/theme.css"]'),classicBox=el('input',{type:'checkbox',id:'classic'});
+$('lph').after(el('label',{id:'classicl'},classicBox,' Classic theme'));
+function setTheme(on){classic=on;classicBox.checked=on;skinLink.disabled=on;document.body.classList.toggle('classic',on);if(on)morph(false)}
+classicBox.onchange=()=>{setTheme(classicBox.checked);try{localStorage.setItem('braid-classic',classicBox.checked?'1':'')}catch{}};
+try{setTheme(!!localStorage.getItem('braid-classic'))}catch{}
 
 // ---- autosave and snapshots, kept in this browser
 const db=new Promise((ok,no)=>{const r=indexedDB.open('braid-studio-history',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=no});

@@ -1,0 +1,25 @@
+/* layout shared by both themes */
+#mini{display:none}
+/* sliders: the buttons sit outside the track, so the whole track can be dragged end to end */
+.pill,#size .pill{background:none!important;box-shadow:none!important;overflow:visible;gap:5px;position:relative;margin:3px 0 9px}
+.pill button{width:26px;height:26px;flex:none;border-radius:50%;background:#fff;font-size:16px}
+.pill input{height:24px;border-radius:12px;background:linear-gradient(90deg,#999 var(--f,50%),#fff var(--f,50%));min-width:0;flex:1}
+.pill input::-webkit-slider-thumb{width:10px;height:24px;opacity:0}
+/* the value sits on the label line; tap it to type */
+.pill output{left:auto;right:0;top:-16px;transform:none;pointer-events:auto;cursor:text;background:none;padding:0 4px;color:inherit;border-bottom:1px dotted currentColor}
+.typed{position:absolute!important;right:0;top:-20px;width:64px;flex:none!important;height:20px!important;font:11px system-ui;border:1px solid #777;border-radius:5px;background:#fff;box-shadow:none;padding:0 4px;z-index:3}
+/* drag dots: one place, bottom right */
+#braids>.drag,#sim>.drag,#mini>.drag,#pv>.drag,#lp>.drag,#pm>.drag,#tf>.drag,#cam>.drag{position:sticky!important;inset:auto 0 0 auto!important;align-self:end;justify-self:end;order:99;grid-column:1/-1;width:22px!important;height:14px!important;margin:-6px -6px -8px auto!important;padding:0 2px 0 0!important;background:none!important;border-radius:0!important;flex:none}
+#mini>.drag{margin:-16px -6px -16px auto!important}
+.drag svg{transform:scaleY(-1)}#tree>.drag svg{transform:none}#tree>.drag{top:4px;right:4px;width:24px;height:24px;padding:6px 6px 0 0}#tg{display:none}
+@media(max-width:640px){#braids>.drag{display:none!important}}
+#braids,#sim{position:relative}#side #braids{margin-top:0;padding-top:8px}#side #sim{margin-top:0;padding-top:10px!important}
+#lph{display:flex;justify-content:space-between;align-items:center}#lph #lx{position:static}
+#classicl{margin-bottom:6px}
+/* history and GIF */
+#hist{position:fixed;left:12px;top:calc(68px + env(safe-area-inset-top,0px));width:250px;max-height:60%;overflow-y:auto;display:grid;gap:8px;padding:10px;border-radius:14px;z-index:9;font-size:11px;background:#e2e2e2f2;color:#111}#hist[hidden]{display:none}#hist button{height:30px;width:auto;padding:0 10px;border-radius:8px;background:#fff}
+.snap{display:flex;gap:6px;align-items:center}.snap span{flex:1}#hlist{display:grid;gap:6px}
+#gifrow{grid-column:1/-1;display:flex;gap:6px}#gifrow button{flex:1;width:auto;height:30px;font-size:11px;border-radius:8px;background:#fff}
+/* room for the corner dots, and context rules for both themes */
+#pv,#lp,#pm,#tf,#cam{padding-bottom:18px!important}
+#boxc.dim,#bx.dim{display:none}.pill.off,#cols.off{opacity:.3}#cols.off{pointer-events:none}
