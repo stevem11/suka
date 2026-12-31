@@ -1,4 +1,4 @@
 # suka
 paint braids on scalp model
 
-<a href="https://suka-g0ue.netlify.app/"/>Braid Playboard</a>
+<a href="https://sukabraid.netlify.app"/>Braid Playboard</a>

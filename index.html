@@ -150,9 +150,6 @@ body.camon{background:transparent!important}
 #side>.drag,#lp>.drag,#pm>.drag,#cam>.drag{position:sticky;right:auto;margin-left:auto;border-radius:0 var(--rad)}.drag.over{background:var(--surf)}
 #side>.drag{margin-bottom:-32px}#lp>.drag{top:-10px;margin:-10px -10px -22px auto}#pm>.drag{top:-10px;margin:-10px -10px -28px auto}#cam{grid-template-columns:minmax(0,1fr)}#cam>.drag{top:-12px;margin:-12px -12px -20px auto}#cat{margin-top:-8px}#side #braids{margin-top:-10px;padding-top:28px}
 @media(max-width:640px){#side>.drag{display:none}#side #braids{margin-top:0;padding-top:8px}}
-/* the simulation panel takes the braid picker's place, so it meets the dots the same way */
-#side #sim:not([hidden]){margin-top:-10px;padding-top:28px!important}
-@media(max-width:640px){#side #sim:not([hidden]){margin-top:0;padding-top:10px!important}}
 /* points panel shares the point brush look */
 #tf{position:fixed;left:68px;top:calc(76px + env(safe-area-inset-top,0px));width:220px;max-height:calc(100% - 90px);overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:var(--rad);background:var(--surf);color:#111;font-size:10.5px;letter-spacing:.01em;z-index:5;box-shadow:0 2px 10px #0004}
 #tf[hidden],#tf [hidden],#pv [hidden],#ring[hidden]{display:none}#tf>*{flex:none}#tf label{margin:0}#tfh{font-weight:600;user-select:none;-webkit-user-select:none}#tft{line-height:1.35}
@@ -194,7 +191,6 @@ body.camon{background:transparent!important}
 <div id="tf" hidden><div id="tfh">Points</div>
 <div class="seg" id="tfm"><button data-m="translate" class="on">Move</button><button data-m="rotate">Rotate</button><button data-m="scale">Scale</button></div>
 <p id="tft"></p>
-<div class="seg" id="tfw" hidden><button id="tfc" aria-pressed="false">Whole coil</button></div>
 <div class="seg"><button id="tfa">Select all</button><button id="tfn">Select none</button></div>
 <div class="seg" id="pt" hidden><button id="pd">Delete point</button><button id="ph">Hang from here</button></div>
 <div id="jtw" hidden><span id="jtl"></span><select id="jt" aria-label="Joint type"></select><button id="jtx">Release</button></div>
@@ -364,7 +360,7 @@ function path(s){
  return{p,n,ids:[...anchors.get(s.p),...(t.p.length?spaced(p,s.p.length-1).filter(i=>i>=s.p.length):[])]};
 }
 function showHandles(){
- handles.clear();if(!sel||!strokes.includes(sel))popAt=null;if(!sel||tool!=='select'||sel.name!==coilName)coilName=null;if(coilOn())popAt=null;if(popAt===null)picks.clear();else picks.add(popAt);
+ handles.clear();if(!sel||!strokes.includes(sel))popAt=null;if(popAt===null)picks.clear();else picks.add(popAt);
  if(!sel||tool!=='select'||!strokes.includes(sel)){placeGizmo();return}
  more.forEach(s=>{if(!strokes.includes(s))return;const i=s.p.length>>1,m=new THREE.Mesh(dot,blue);m.position.copy(s.p[i]).addScaledVector(s.n[i],.08);m.userData.i=-1;m.renderOrder=2;handles.add(m)});
  if(coilOn()){const m=new THREE.Mesh(dot,blue);m.position.copy(sel.coil.p).addScaledVector(new V().copy(sel.coil.n),.07*sel.size);m.scale.setScalar(2);m.renderOrder=3;m.userData.i='c';handles.add(m);placeGizmo();return}
@@ -426,7 +422,7 @@ const snapping=e=>drag.solo&&!sel.baby&&$('psn').checked&&!(e&&e.altKey);
 function dragHandle(e){
  const h=cast(e,head),on=snapping(e);
  if(on&&(drag.snap=snapTarget(e.clientX,e.clientY,sel,drag.snap)))return land(drag.snap);
- drag.snap=ringAt=null;
+ drag.snap=ringAt=null;.
  // points of a coil move in the air, everything else follows the scalp
  const air=!h||inCoil(sel,drag.i),to=air?ray.ray.intersectPlane(drag.plane,new V):h.point.clone();if(!to)return;
  let hn=null;if(!air){hn=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(hn.dot(ray.ray.direction)>0)hn.negate()}
@@ -459,28 +455,20 @@ async function loadGizmo(){
  if(tc)return;try{await need(LIB+'controls/TransformControls.js')}catch{$('msg').textContent='The move, rotate and scale gizmo could not load. Dragging points still works.';return}
  if(tc)return;tc=new THREE.TransformControls(cam,cv);tc.setSize(.62);tc.setSpace('local');scene.add(tc);
  tc.addEventListener('mouseDown',()=>{
-  giz={};
-  if(coilOn()){startCoil();giz={coil:true,at:pivot.position.clone(),qi:pivot.quaternion.clone().invert()};return}
-  stopSim();startDrag(popAt);
+  giz={};stopSim();startDrag(popAt);
   const c=new V;drag.set.forEach(i=>c.add(drag.p[i]));c.divideScalar(drag.set.length);
   giz={c,at:pivot.position.clone(),q:pivot.quaternion.clone(),qi:pivot.quaternion.clone().invert(),up:new V(0,0,1).applyQuaternion(pivot.quaternion)}});
  tc.addEventListener('objectChange',()=>{
-  if(giz&&giz.coil)return turnCoil();
   if(!giz||!giz.c)return;const d=pivot.position.clone().sub(giz.at),turned=pivot.quaternion.clone().multiply(giz.qi),k=pivot.scale;
   if(tfMode==='translate'&&snapping()){const[x,y]=onScreen(drag.p[drag.i].clone().add(d));if(drag.snap=snapTarget(x,y,sel,drag.snap))return land(drag.snap);ringAt=null}
   reshape((q,m,w)=>{const r=new THREE.Quaternion().slerp(turned,w);
    q.sub(giz.c).applyQuaternion(giz.qi);['x','y','z'].forEach(a=>q[a]*=1+(Math.max(.05,k[a])-1)*w);
    q.applyQuaternion(giz.q).applyQuaternion(r).add(giz.c).addScaledVector(d,w);m.applyQuaternion(r)},d.dot(giz.up))});
- tc.addEventListener('mouseUp',()=>{if(!giz)return;const whole=giz.coil;giz=null;if(whole)endCoil();else{endDrag();endErase();showHandles()}});
+ tc.addEventListener('mouseUp',()=>{if(!giz)return;giz=null;endDrag();endErase();showHandles()});
  placeGizmo();
 }
 function placeGizmo(){
  if(!tc||giz)return;
- tc.showX=tc.showY=tc.showZ=true;
- if(coilOn()&&tool==='select'&&strokes.includes(sel)){
-  // on the coil: move and scale across the scalp, rotate about the line through its centre
-  const c=sel.coil,n=new V().copy(c.n),u=basis(n)[0].applyAxisAngle(n,c.rot||0),spinOnly=tfMode==='rotate';tc.showX=tc.showY=!spinOnly;tc.showZ=spinOnly;
-  pivot.position.copy(c.p).addScaledVector(n,.07*sel.size);pivot.scale.set(1,1,1);pivot.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u,new V().crossVectors(n,u),n));tc.setMode(tfMode);tc.attach(pivot);return}
  if(!sel||tool!=='select'||!picks.size||!strokes.includes(sel)||sel.locked){if(tc.object)tc.detach();return}
  const{p,n}=path(sel),set=[...picks].filter(i=>p[i]),c=new V,up=new V;set.forEach(i=>{c.add(p[i]);up.add(n[i])});c.divideScalar(set.length);up.normalize();
  const i=set[0],y=p[Math.min(p.length-1,i+2)].clone().sub(p[Math.max(0,i-2)]);y.addScaledVector(up,-y.dot(up));if(y.lengthSq()<1e-6)y.copy(basis(up)[0]);y.normalize();
@@ -501,7 +489,6 @@ function snapTarget(x,y,self,held){
  let best=null,score=1;const eye=new V;
  strokes.forEach(s=>{
   if(s===self||s.hidden||s.baby||symmetry&&self&&s.link&&s.link===self.link)return;
-  if(self&&coilOn()&&s.joins&&s.joins.some(c=>c.to===self.name))return;
   const marks=new Set(anchors.get(s.p)||[]),last=s.p.length-1;let atEnd=false;
   const order=[last,0];for(let j=1;j<last;j++)order.push(j);
   order.forEach(j=>{if(s.box&&j||atEnd&&j&&j!==last)return;const v=s.p[j];
@@ -509,51 +496,6 @@ function snapTarget(x,y,self,held){
    if(d>=reach||q[2]>1||s.n[j].dot(eye.copy(cam.position).sub(v).normalize())<-.15)return;
    if(end)atEnd=true;const k=d/reach*(end?.55:marks.has(j)?.85:1);if(k<score){score=k;best={s,j,p:v.clone(),n:s.n[j].clone(),end:end?(j?1:0):null}}})});
  return best;
-}
-// ---- a placed coil handled as one piece, from the centre it was wound around
-let coilName=null;
-const coilOn=()=>!!(sel&&sel.coil&&!sel.baby&&!sel.locked&&sel.name===coilName);
-const coilLen=s=>Math.min(s.coil.len||s.p.length,s.p.length);
-// carry the coil to a new centre, turned and scaled about it; the braid keeps its thickness
-function placeCoil(s,{p:centre,n:normal,turn=0,scale=1}){
- const c=s.coil,c0=new V().copy(c.p),n0=new V().copy(c.n).normalize(),c1=new V().copy(centre||c0),n1=new V().copy(normal||n0).normalize();
- const tilt=new THREE.Quaternion().setFromUnitVectors(n0,n1),carry=v=>v.applyQuaternion(tilt).applyAxisAngle(n1,turn);
- const k0=c.k||1,k=Math.max(.4,Math.min(2.5,k0*scale)),f=k/k0,len=coilLen(s),p=[],n=[];
- for(let i=0;i<len;i++){
-  const rel=s.p[i].clone().sub(c0);rel.addScaledVector(n0,-rel.dot(n0));
-  // height above the scalp is kept, and grows with a cone
-  const height=s.p[i].clone().sub(snap(c0.clone().add(rel),n0).p).dot(n0);
-  p.push(snap(carry(rel).multiplyScalar(f).add(c1),n1).p.addScaledVector(n1,height*f));n.push(carry(s.n[i].clone()));
- }
- // a braid carried on from the coil follows its end
- if(len<s.p.length){const from=s.p.slice(len-1),gap=p[len-1].clone().sub(from[0]),at=arc(from);
-  from.forEach((v,i)=>{if(i){p.push(v.clone().addScaledVector(gap,ease(1-at[i]/.5)));n.push(s.n[len-1+i])}})}
- const r=carry(basis(n0)[0].applyAxisAngle(n0,c.rot||0)),[u,v]=basis(n1);
- // the coil lets go of braids it has moved away from
- const joins=(s.joins||[]).filter(j=>j.i<p.length&&p[j.i].distanceTo(s.p[j.i])<1e-3);
- if(anchors.has(s.p))anchors.set(p,anchors.get(s.p));
- return{...s,p,n,joins:joins.length?joins:undefined,coil:{...c,p:c1,n:n1,k,rot:Math.atan2(r.dot(v),r.dot(u))}};
-}
-function startCoil(){stopSim();before=strokes;drag={s0:sel,snap:null}}
-// put the centre at a spot on the scalp, or on the braid it snaps to
-function coilTo(x,y,at,free){
- const t=drag.snap=!free&&$('psn').checked?snapTarget(x,y,sel,drag.snap):null;
- if(t)at={p:t.p,n:inCoil(t.s,t.j)?t.s.coil.n:t.n};
- ringAt=t?{p:t.p,text:'Centre on '+t.s.name}:null;
- if(at)swap(placeCoil(drag.s0,at));
-}
-function turnCoil(){
- const s=drag.s0,n=new V().copy(s.coil.n);
- if(tfMode==='rotate'){const q=pivot.quaternion.clone().multiply(giz.qi);return swap(placeCoil(s,{turn:2*Math.atan2(q.x*n.x+q.y*n.y+q.z*n.z,q.w)}))}
- if(tfMode==='scale'){const k=pivot.scale;return swap(placeCoil(s,{scale:Math.max(.05,Math.abs(k.x-1)>Math.abs(k.y-1)?k.x:k.y)}))}
- const to=pivot.position.clone().sub(giz.at).add(s.coil.p),[x,y]=onScreen(to);let at=snap(to,n);
- if(!at.hit){const e={clientX:x,clientY:y},h=cast(e,head);at=h&&{p:h.point.clone(),n:scalpNormal(h)}}
- coilTo(x,y,at,false);
-}
-const scalpNormal=h=>{const n=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(n.dot(ray.ray.direction)>0)n.negate();return n};
-function endCoil(){
- const had=drag.s0.joins?.length||0,now=sel.joins?.length||0,moved=strokes!==before;ringAt=null;endErase();showHandles();
- if(moved&&now<had)$('msg').textContent='Coil moved off the braid it was joined to. Undo restores the joint.';
 }
 // ---- joints. A joint is stored on the braid that joins: which of its points, onto which point of which path
 const KINDS={join:'Continues as one braid',tuck:'Feeds in underneath',tie:'Tied with a band',over:'Crosses over',under:'Crosses under'};
@@ -621,10 +563,9 @@ const jointAt=()=>sel&&popAt!==null&&picks.size===1&&(sel.joins||[]).find(c=>c.i
 let shown='';
 function showPoints(){
  const on=!!sel&&tool==='select'&&strokes.includes(sel);$('tf').hidden=!on;if(!on){shown='';return}
- const whole=coilOn();$('tfw').hidden=!(sel.coil&&!sel.baby&&!sel.locked);$('tfc').classList.toggle('on',whole);$('tfc').setAttribute('aria-pressed',whole);
- const c=jointAt(),b=c&&strokes.find(x=>x.name===c.to),now=[sel.name,picks.size,popAt,c&&c.k,c&&c.to,multiOn,whole].join();if(now===shown)return;shown=now;
- $('tft').textContent=whole?'Whole coil selected. Drag the centre dot to move it, or use the handles. It snaps from its centre.':!picks.size?'Tap a point to select it, or drag one to reshape. Tap the braid between points to add one.':picks.size===1?'1 point selected. Drag it along the scalp, or use the arrows and rings.':picks.size+' points selected. They move, turn and scale together.';
- $('pt').hidden=picks.size!==1;$('tfn').disabled=!picks.size&&!whole;$('jtw').hidden=!c;if(!c)return;
+ const c=jointAt(),b=c&&strokes.find(x=>x.name===c.to),now=[sel.name,picks.size,popAt,c&&c.k,c&&c.to,multiOn].join();if(now===shown)return;shown=now;
+ $('tft').textContent=!picks.size?'Tap a point to select it, or drag one to reshape. Tap the braid between points to add one.':picks.size===1?'1 point selected. Drag it along the scalp, or use the arrows and rings.':picks.size+' points selected. They move, turn and scale together.';
+ $('pt').hidden=picks.size!==1;$('tfn').disabled=!picks.size;$('jtw').hidden=!c;if(!c)return;
  const kinds=isEnd(sel,c.i)?['tuck','tie',...(b&&isEnd(b,c.j)&&fusable(sel,b)?['join']:[])]:['over','under'];if(!kinds.includes(c.k))kinds.push(c.k);
  $('jtl').textContent='Joint with '+c.to;$('jt').replaceChildren(...kinds.map(k=>{const o=document.createElement('option');o.value=k;o.textContent=KINDS[k];return o}));$('jt').value=c.k;
 }
@@ -635,14 +576,12 @@ $('jt').onchange=()=>{
  amend({...sel,joins:sel.joins.map(x=>x===c?{...c,k}:x)})};
 $('jtx').onclick=()=>{const c=jointAt();if(!c)return;stopSim();const joins=sel.joins.filter(x=>x!==c);amend({...sel,joins:joins.length?joins:undefined})};
 document.querySelectorAll('#tfm button').forEach(b=>b.onclick=()=>{tfMode=b.dataset.m;document.querySelectorAll('#tfm button').forEach(x=>x.classList.toggle('on',x===b));
- if(sel&&popAt===null&&!coilOn())$('msg').textContent='Select one or more points first.';placeGizmo()});
-$('tfc').onclick=()=>{if(!sel||!sel.coil)return;coilName=coilOn()?null:sel.name;popAt=null;showHandles()};
-// selecting all of a plain coil is selecting the coil
-$('tfa').onclick=()=>{if(!sel)return;if(sel.coil&&!sel.baby&&!sel.locked&&coilLen(sel)===sel.p.length){coilName=sel.name;popAt=null;showHandles();return}coilName=null;const ids=path(sel).ids;ids.forEach(i=>picks.add(i));popAt=ids[ids.length-1];showHandles()};
-$('tfn').onclick=()=>{popAt=null;coilName=null;showHandles()};
+ if(sel&&popAt===null)$('msg').textContent='Select one or more points first.';placeGizmo()});
+$('tfa').onclick=()=>{if(!sel)return;const ids=path(sel).ids;ids.forEach(i=>picks.add(i));popAt=ids[ids.length-1];showHandles()};
+$('tfn').onclick=()=>{popAt=null;showHandles()};
 function placePop(){
  $('ec').hidden=!(sel&&sel.coil&&tool==='select');$('multi').hidden=tool!=='select';
- const on=!!(sel&&tool==='select'&&strokes.includes(sel)&&mode!=='handle'&&mode!=='gizmo'&&mode!=='coil');$('pop').hidden=$('cp').hidden=!on;
+ const on=!!(sel&&tool==='select'&&strokes.includes(sel)&&mode!=='handle'&&mode!=='gizmo');$('pop').hidden=$('cp').hidden=!on;
  showPoints();
  const el=$('ring');el.hidden=!ringAt;if(!ringAt)return;const v=ringAt.p.clone().project(cam);
  el.style.left=(v.x+1)/2*cv.clientWidth+'px';el.style.top=(1-v.y)/2*cv.clientHeight+'px';$('ringt').textContent=ringAt.text;
@@ -814,7 +753,6 @@ let symmetry=false,loading=false,midline=null;
 const mx=v=>new V(-v.x,v.y,v.z);
 function mirrored(a,old){
  const p=a.p.map(mx),q={...a,p,joins:a.joins&&a.joins.map(c=>{const to=twinName(c.to,a.link);return{...c,to,m:to===c.to?-1:c.m}}),n:a.n.map(mx),side:1-a.side,mir:!a.mir,name:old&&old.name,hidden:old?old.hidden:a.hidden,locked:old?old.locked:a.locked};
- if(a.coil)q.coil={...a.coil,p:mx(a.coil.p),n:mx(a.coil.n),rot:-(a.coil.rot||0),spin:-a.coil.spin};
  if(anchors.has(a.p))anchors.set(p,[...anchors.get(a.p)]);const t=tails.get(a.p);if(t)tails.set(p,{...t,p:t.p.map(mx),n:t.n.map(mx)});return q;
 }
 // while symmetry is on, whatever happens to one side of a pair happens to the other
@@ -899,8 +837,7 @@ cv.onpointerup=cv.onpointercancel=e=>{
  if(mode==='orbit'&&moved<8&&e.type==='pointerup'&&(tool==='points'||(tool==='pen'&&box)))tap(e);
  if(mode==='draw'&&cur){const s=cur,old=base;if(s.p.length>(old?old.p.length:2)){s.hang=s.baby?0:old?old.hang:$('hg').value/100;base=null;cancel();commit(old?strokes.map(x=>x===old?s:x):[...strokes,s])}else cancel()}
  else if(mode==='erase'||mode==='handle'){if(mode==='handle'){if(moved<8)tapPoint(drag.i,multiOn||e.shiftKey||e.ctrlKey||e.metaKey);else endDrag()}endErase();showHandles()}
- else if(mode==='coil')endCoil();
- else if(tool==='select'&&mode==='orbit'&&moved<8){const h=castB(e);if(h&&sel&&(multiOn||e.shiftKey||e.ctrlKey||e.metaKey)){toggle(h.object.userData.s)}else{more=[];const same=h&&h.object.userData.s===sel;ringAt=null;if(same&&!coilOn())insertPoint(h.point);else popAt=null;sel=h?h.object.userData.s:null;}if(sel){$('sz').value=sel.size*100;$('hg').value=(sel.hang||0)*100;if(sel.baby){$('dn').value=sel.dens;$('cl').value=sel.curl*100;$('di').value=Math.round(sel.dir*180/Math.PI);$('wv').value=sel.weave*100;$('sn').checked=sel.snap;$('bo').checked=sel.both}}redraw()}
+ else if(tool==='select'&&mode==='orbit'&&moved<8){const h=castB(e);if(h&&sel&&(multiOn||e.shiftKey||e.ctrlKey||e.metaKey)){toggle(h.object.userData.s)}else{more=[];const same=h&&h.object.userData.s===sel;ringAt=null;if(same)insertPoint(h.point);else popAt=null;sel=h?h.object.userData.s:null;}if(sel){$('sz').value=sel.size*100;$('hg').value=(sel.hang||0)*100;if(sel.baby){$('dn').value=sel.dens;$('cl').value=sel.curl*100;$('di').value=Math.round(sel.dir*180/Math.PI);$('wv').value=sel.weave*100;$('sn').checked=sel.snap;$('bo').checked=sel.both}}redraw()}
  if(!ptr.size)mode=null;
 };
 const shift=new V();let mid=null,roll=0,pose=null;
@@ -1301,7 +1238,7 @@ function showPending(){
 }
 function finishPoints(){
  if(!pend)return;const r=pendingPath(),c=continuing(),look=penLook(),first=pend[0].snap,t=pend.length>1&&pend[pend.length-1].snap,flat=pmode==='path';
- const coilInfo=flat?undefined:{p:pend[pend.length-1].p.clone(),n:pend[pend.length-1].n.clone(),mode:pmode,cw:$('cw').value,ch:$('ch').value,ct:$('ct').value,spin,rot:pend[pend.length-1].rot,k:pend[pend.length-1].k};
+ const coilInfo=flat?undefined:{p:pend[pend.length-1].p.clone(),n:pend[pend.length-1].n.clone(),mode:pmode,cw:$('cw').value,ch:$('ch').value,ct:$('ct').value,spin};
  if(ghost){drop(ghost);ghost=null}dots.clear();pend=null;ringAt=null;panel();
  if(!r)return;const old=editing;editing=null;
  if(!flat){
@@ -1334,7 +1271,7 @@ function tap(e){
   const b=castB(e),on=$('psn').checked;let t=on?snapTarget(e.clientX,e.clientY,null,null):null,at=h&&{p:h.point.clone(),n};
   if(b&&(!h||b.distance<h.distance)){const s=b.object.userData.s,[j]=nearest(b.point,s.p);if(s!==ghost?.children[0].userData.s&&s.p[j]){at={p:s.p[j].clone(),n:s.n[j].clone()};if(on&&!t&&!s.baby&&!s.box)t={s,j,...at,end:null}}}
   if(t)at={p:t.p.clone(),n:t.n.clone(),snap:t};if(!at)return;
-  if(pmode==='path')(pend=pend||[]).push(at);else pend=[editing?{...at,rot:editing.coil.rot,k:editing.coil.k}:at];ringAt=null;showPending();return}
+  if(pmode==='path')(pend=pend||[]).push(at);else pend=[at];ringAt=null;showPending();return}
  if(!h)return;
  commit([...strokes,{...settings(),box:true,hang:Math.max(.15,$('hg').value/100),...boxShape(h.point.clone(),n,$('rd').value*Math.PI/180),rs:$('rs').value/100}]);
 }
