@@ -412,10 +412,13 @@ const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2
 const LOCK='<svg viewBox="0 0 24 24"><path d="M6 11h12v10H6zM9 11V7a3 3 0 016 0v4"/></svg>',OPEN='<svg viewBox="0 0 24 24"><path d="M6 11h12v10H6zM9 11V7a3 3 0 016-1"/></svg>';
 let serial=0;
 const COPY='<svg viewBox="0 0 24 24"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg>';
+const closed=new Set();
 function renderTree(){
  const used=new Set();$('tl').replaceChildren();
  strokes.forEach(s=>{
   if(!s.name||used.has(s.name)){const kind=s.baby?'Baby hair ':s.coil?'Coil ':'Braid ';do s.name=kind+String(++serial).padStart(3,'0');while(strokes.some(x=>x!==s&&x.name===s.name))}used.add(s.name);
+ });
+ const row_=s=>{
   const row=document.createElement('div');row.className='node'+(s===sel||more.includes(s)?' sel':'')+(s.baby?' baby':'')+(s.group?' grp':'');
   const btn=(html,label,f)=>{const b=document.createElement('button');b.innerHTML=html;b.title=label;b.setAttribute('aria-label',label+' '+s.name);b.onclick=f;row.append(b);return b};
   const name=btn('<span></span><i></i>','Select',()=>{if(s.locked||s.hidden){$('msg').textContent='Unlock and show this path to edit it.';return}choose(s)});name.onclick=e=>{if(s.locked||s.hidden){$('msg').textContent='Unlock and show this path to edit it.';return}
@@ -426,7 +429,24 @@ function renderTree(){
   btn(s.hidden?SHUT:EYE,s.hidden?'Show':'Hide',flip('hidden'));btn(s.locked?LOCK:OPEN,s.locked?'Unlock':'Lock',flip('locked'));
   btn(COPY,'Copy',()=>copyBraid(s));
   btn(BIN,'Delete',()=>{if(s.locked){$('msg').textContent='Unlock this path to delete it.';return}stopSim();if(sel===s)sel=null;commit(strokes.filter(x=>x!==s))});
-  $('tl').append(row);
+  return row;
+ };
+ const seen=new Set();
+ strokes.forEach(s=>{
+  if(!s.group){$('tl').append(row_(s));return}
+  if(seen.has(s.group))return;seen.add(s.group);
+  const id=s.group,all=strokes.filter(x=>x.group===id),shut=closed.has(id),hidden=all.every(x=>x.hidden),locked=all.every(x=>x.locked),title='Group '+seen.size;
+  const head_=document.createElement('div');head_.className='node folder'+(all.every(x=>x===sel||more.includes(x))?' sel':'');
+  const btn=(html,label,f)=>{const b=document.createElement('button');b.innerHTML=html;b.title=label;b.setAttribute('aria-label',label+' '+title);b.onclick=f;head_.append(b);return b};
+  btn(shut?'\u25b8':'\u25be',shut?'Expand':'Collapse',()=>{shut?closed.delete(id):closed.add(id);renderTree()}).className='fold';
+  const name=btn('<span></span><i></i>','Select',()=>{const free=all.filter(x=>!x.locked&&!x.hidden);if(!free.length){$('msg').textContent='Unlock and show the group to edit it.';return}more=[];choose(free[0])});
+  name.className='name';name.firstChild.textContent=title+' ('+all.length+')';
+  const set=(k,v)=>()=>{stopSim();all.forEach(x=>x[k]=v);sel=null;more=[];redraw()};
+  btn(hidden?SHUT:EYE,hidden?'Show':'Hide',set('hidden',!hidden));btn(locked?LOCK:OPEN,locked?'Unlock':'Lock',set('locked',!locked));
+  btn(COPY,'Copy',()=>{copyTag='+'+Date.now().toString(36);all.forEach(copyBraid)});
+  btn(BIN,'Delete',()=>{if(all.some(x=>x.locked)){$('msg').textContent='Unlock the group to delete it.';return}stopSim();sel=null;more=[];commit(strokes.filter(x=>x.group!==id))});
+  $('tl').append(head_);
+  if(!shut)all.forEach(x=>{const r=row_(x);r.classList.add('child');$('tl').append(r)});
  });
 }
 function choose(s){document.querySelector('[data-t=select]').click();sel=s;withGroup();$('tp').value=(s.tp||0)*100;popAt=null;$('sz').value=s.size*100;$('hg').value=(s.hang||0)*100;redraw()}
@@ -580,6 +600,7 @@ cv.onpointerdown=e=>{
  if(ptr.size>1){cancel();if(mode==='gizmo')dropGizmo();endErase();ringAt=null;mode='pinch';pinch=0;mid=null;return}
  if(e.button===2){mode='pan';return}
  if(grabGizmo(e)){mode='gizmo';return}
+ if(nearCentre(e)){mode='centre';$('msg').textContent='Drag to move the coil.';return}
  const h=cast(e,head);
  const hi=tool==='select'?pickHandle(e):null;
  if(hi!==null){startDrag(hi);mode='handle'}
@@ -598,6 +619,7 @@ cv.onpointermove=e=>{
  else if(mode==='orbit'){th-=dx*.008;ph=Math.max(.15,Math.min(2.9,ph-dy*.008))}
  else if(mode==='draw'){const h=cast(e,head);if(h&&cur)addPoint(h)}
  else if(mode==='erase')erase(e);
+ else if(mode==='centre')moveCentre(e);
  else if(mode==='handle'){if(moved>=8)dragHandle(e)}
 };
 cv.onpointerup=cv.onpointercancel=e=>{
@@ -675,13 +697,13 @@ function frame(){
 // simulation: hanging parts are chains with inertia, bending resistance and contact friction
 let sim=null,tick=0,shakeT=-1,shakeP=0,yaw=0;
 function turn(a){yaw=a;[head,braidGroup,handles].forEach(o=>o.rotation.y=a)}
-function stopSim(){if(!sim)return;sim=null;shakeT=-1;turn(0);$('play').textContent='Play';redraw()}
+function stopSim(){if(!sim)return;sim=null;shakeT=-1;turn(0);playIcon(false);redraw()}
 $('simb').onclick=()=>{const open=$('sim').hidden;$('sim').hidden=!open;['braids','size','cols'].forEach(i=>$(i).style.display=open?'none':'');$('simb').classList.toggle('on',open);if(!open)stopSim()};
 function startSim(){
  buildWaiting(Infinity);
  const list=strokes.filter(s=>s.hang&&!s.baby).map(s=>{const t=tail(s),p=t.p.map(v=>v.clone());return{s,t,p,old:p.map(v=>v.clone())}});
  if(!list.length){$('msg').textContent='Nothing hangs yet. Select a braid and raise Hang length.';return false}
- sim=list;$('play').textContent='Stop';return true;
+ sim=list;playIcon(true);return true;
 }
 $('play').onclick=()=>sim?stopSim():startSim();
 $('shake').onclick=()=>{if(sim||startSim())shakeT=shakeP=0};
@@ -1011,6 +1033,15 @@ function showPending(){
  pend.forEach((c,i)=>{const m=new THREE.Mesh(dot,c.snap?orange:i?yellow:blue);m.position.copy(c.p).addScaledVector(c.n,.08);m.renderOrder=2;dots.add(m)});
  const r=pendingPath();if(r){ghost=build({...penLook(),hang:0,p:r.p,n:r.n});braidGroup.add(ghost)}
 }
+function nearCentre(e){
+ if(tool!=='points'||pmode==='path'||!pend)return false;const c=pend[pend.length-1],v=c.p.clone().addScaledVector(c.n,.08).project(cam);
+ return Math.hypot((v.x+1)/2*cv.clientWidth-e.clientX,(1-v.y)/2*cv.clientHeight-e.clientY)<34;
+}
+let centreWait=0;
+function moveCentre(e){
+ const h=cast(e,head);if(!h||!pend)return;const n=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(n.dot(ray.ray.direction)>0)n.negate();
+ pend=[{p:h.point.clone(),n}];if(!centreWait)centreWait=setTimeout(()=>{centreWait=0;showPending()},50);
+}
 function finishPoints(){
  if(!pend)return;const r=pendingPath(),c=continuing(),look=penLook(),first=pend[0].snap,t=pend.length>1&&pend[pend.length-1].snap,flat=pmode==='path';
  const coilInfo=flat?undefined:{p:pend[pend.length-1].p.clone(),n:pend[pend.length-1].n.clone(),mode:pmode,cr:$('cr').value,ctl:$('ctl').value,clf:$('clf').value,cw:$('cw').value,ch:$('ch').value,ct:$('ct').value,spin};
@@ -1064,7 +1095,7 @@ function coil(c){
 }
 const pendingPath=()=>pmode==='path'?weavePath(pend):coil(pend[pend.length-1]);
 function panel(){
- $('pmt').textContent={path:continuing()?'Carries on '+continuing().s.name+'. Tap where the braid goes next, then create.':pend?'Tap the next points, then create.':'Tap the scalp to drop points, or tap the end of a braid or the tip of a cone to carry it on.',flat:'Tap where the centre goes. Adjust, then create.',cone:'Tap where the centre goes. Adjust, then create.'}[pmode];
+ $('pmt').textContent={path:continuing()?'Carries on '+continuing().s.name+'. Tap where the braid goes next, then create.':pend?'Tap the next points, then create.':'Tap the scalp to drop points, or tap the end of a braid or the tip of a cone to carry it on.',flat:'Tap to place the centre, or drag the blue point to move it.',cone:'Tap to place the centre, or drag the blue point to move it.'}[pmode];
  $('cww').hidden=$('chw').hidden=pmode!=='cone';$('ctw').hidden=$('cdw').hidden=$('crw').hidden=$('ctlw').hidden=$('clfw').hidden=pmode==='path';$('pmu').hidden=pmode!=='path';
  $('pmf').textContent=continuing()?'Continue braid':'Create braid';
  $('pmf').disabled=!pend||(pmode==='path'&&pend.length<2);
@@ -1226,3 +1257,19 @@ async function zipPhotos(list,name){
 }
 shelve('readonly',s=>s.getAll()).then(list=>{photos=[...(list||[]).sort((a,b)=>a.id-b.id),...photos];showPhotos()}).catch(()=>{});
 defaultHead();redraw();frame();
+
+// compact icon buttons on the point and simulation panels
+const svgI=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+function iconise(b,d,label,text){b.innerHTML=svgI(d)+(text?'<span>'+text+'</span>':'');b.title=label;b.setAttribute('aria-label',label);b.classList.add('ic')}
+function playIcon(on){iconise($('play'),on?'M7 7h10v10H7z':'M8 5l11 7-11 7z',on?'Stop':'Play')}
+playIcon(false);
+iconise($('shake'),'M8 6v12h8V6zM4 9l-2 3 2 3M20 9l2 3-2 3','Shake');
+iconise($('rest'),'M4 12a8 8 0 1 0 3-6M4 4v5h5','Reset');
+const [tMove,tRot,tScale]=document.querySelectorAll('#tfm button');
+iconise(tMove,'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3','Move');
+iconise(tRot,'M20 12a8 8 0 1 1-3-6M20 4v5h-5','Rotate');
+iconise(tScale,'M4 14v6h6M20 10V4h-6M4 20l16-16','Scale');
+iconise($('tfa'),'M4 4h16v16H4zM8 12l3 3 5-6','Select all','All');
+iconise($('tfn'),'M4 4h16v16H4zM9 9l6 6M15 9l-6 6','Select none','None');
+iconise($('pd'),'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14','Delete point','Delete');
+iconise($('ph'),'M12 3v13m-5-5 5 5 5-5M6 21h12','Hang from here','Hang');

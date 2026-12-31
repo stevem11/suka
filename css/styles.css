@@ -168,3 +168,12 @@ body.camon{background:transparent!important}
 #grp{position:fixed;left:50%;transform:translateX(-50%);height:32px;width:auto;padding:0 14px;border-radius:16px;background:var(--surf);color:#111;bottom:calc(166px + env(safe-area-inset-bottom,0px))}#grp[hidden]{display:none}
 #msg{bottom:calc(208px + env(safe-area-inset-bottom,0px))}#ex label{margin:0}
 @media(max-width:640px){#grp{bottom:calc(36% + 176px)}}
+
+/* compact icon buttons */
+#sim .row{justify-content:center;gap:10px}#sim .row button.ic,#tfm button.ic{flex:none;width:34px;height:34px;border-radius:50%;padding:0;display:grid;place-items:center}
+#tfm{justify-content:center;gap:10px}#tf .seg button.ic:not(#tfm button){height:28px;display:flex;align-items:center;justify-content:center;gap:5px}
+.ic svg{width:16px;height:16px}
+/* light panel: close sits at the far right, under the drag dots */
+#lph{position:relative;padding-right:0}#lph #lx{position:absolute;right:-4px;top:12px}
+/* grouped paths */
+#tree .node.folder button.fold{background:none;width:16px}.node.folder:before,.node.folder:after{display:none}.node.folder{padding-left:4px}.node.child{padding-left:34px}.node.child:before{left:22px}.node.child:after{left:25px}
