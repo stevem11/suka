@@ -363,6 +363,7 @@ function showHandles(){
  handles.clear();if(!sel||!strokes.includes(sel))popAt=null;if(popAt===null)picks.clear();else picks.add(popAt);
  if(!sel||tool!=='select'||!strokes.includes(sel)){placeGizmo();return}
  more.forEach(s=>{if(!strokes.includes(s))return;const i=s.p.length>>1,m=new THREE.Mesh(dot,blue);m.position.copy(s.p[i]).addScaledVector(s.n[i],.08);m.userData.i=-1;m.renderOrder=2;handles.add(m)});
+ if(coilOn()){const m=new THREE.Mesh(dot,blue);m.position.copy(sel.coil.p).addScaledVector(new V().copy(sel.coil.n),.07*sel.size);m.scale.setScalar(2);m.renderOrder=3;m.userData.i='c';handles.add(m);placeGizmo();return}
  const{p,n,ids}=path(sel);
  ids.forEach(i=>{const start=sel.hang&&!sel.baby&&i===sel.p.length-1,m=new THREE.Mesh(dot,picks.has(i)?orange:start?blue:i<sel.p.length?yellow:white);
   if(start)m.scale.setScalar(1.8);if(picks.has(i))m.scale.multiplyScalar(1.4);
@@ -421,7 +422,7 @@ const snapping=e=>drag.solo&&!sel.baby&&$('psn').checked&&!(e&&e.altKey);
 function dragHandle(e){
  const h=cast(e,head),on=snapping(e);
  if(on&&(drag.snap=snapTarget(e.clientX,e.clientY,sel,drag.snap)))return land(drag.snap);
- drag.snap=ringAt=null;
+ drag.snap=ringAt=null;.
  // points of a coil move in the air, everything else follows the scalp
  const air=!h||inCoil(sel,drag.i),to=air?ray.ray.intersectPlane(drag.plane,new V):h.point.clone();if(!to)return;
  let hn=null;if(!air){hn=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(hn.dot(ray.ray.direction)>0)hn.negate()}
@@ -666,6 +667,8 @@ function copyBraid(s){
  const lift=v=>{const q=v.clone(),r=polar(q).r;return r-polar(stick(q,0)).r};
  const p=s.p.map(v=>stick(v.clone().addScaledVector(side,gap),lift(v))),q={...s,p,n:s.n.map(v=>v.clone()),name:undefined,hidden:false,locked:false,link:undefined,joins:undefined};
  if(anchors.has(s.p))anchors.set(p,[...anchors.get(s.p)]);
+ if(s.coil){const c0=new V().copy(s.coil.p),n0=new V().copy(s.coil.n),c1=stick(c0.clone().addScaledVector(side,gap),lift(c0)),n1=snap(c1,n0).n;
+  const r=basis(n0)[0].applyAxisAngle(n0,s.coil.rot||0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(n0,n1)),[u,v]=basis(n1);q.coil={...s.coil,p:c1,n:n1,rot:Math.atan2(r.dot(v),r.dot(u))}}
  commit([...strokes,q]);choose(q);$('msg').textContent='Copied. Drag its points to move it.';
 }
 const BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>';
@@ -808,7 +811,8 @@ cv.onpointerdown=e=>{
  if(grabGizmo(e)){mode='gizmo';return}
  const h=cast(e,head);
  const hi=tool==='select'?pickHandle(e):null;
- if(hi!==null){startDrag(hi);mode='handle'}
+ if(hi==='c'){startCoil();mode='coil'}
+ else if(hi!==null){startDrag(hi);mode='handle'}
  else if(tool==='points'||(tool==='pen'&&box&&h))mode='orbit';
  else if(tool==='pen'&&h){mode='draw';base=nearTip(h.point);
   if(base){cur={...base,p:[...base.p],n:[...base.n]};drop(groupOf(base));cur.hang=0;live=build(cur);braidGroup.add(live)}
@@ -825,6 +829,7 @@ cv.onpointermove=e=>{
  else if(mode==='draw'){const h=cast(e,head);if(h&&cur)addPoint(h)}
  else if(mode==='erase')erase(e);
  else if(mode==='handle'){if(moved>=8)dragHandle(e)}
+ else if(mode==='coil'){if(moved>=8){const h=cast(e,head);coilTo(e.clientX,e.clientY,h&&{p:h.point.clone(),n:scalpNormal(h)},e.altKey)}}
 };
 cv.onpointerup=cv.onpointercancel=e=>{
  ptr.delete(e.pointerId);if(tc)tc.enabled=true;
@@ -1273,10 +1278,10 @@ function tap(e){
 let pmode='path',spin=1;
 // a coil wound from the outside in; a cone also climbs as it goes
 function coil(c){
- const[u,v]=basis(c.n),size=$('sz').value/100,turns=+$('ct').value,cone=pmode==='cone',p=[],n=[],end=turns*Math.PI*2;
+ const[u,v]=basis(c.n).map(a=>a.applyAxisAngle(c.n,c.rot||0)),k=c.k||1,size=$('sz').value/100,turns=+$('ct').value,cone=pmode==='cone',p=[],n=[],end=turns*Math.PI*2;
  const R=cone?.21*size*$('cw').value/100:turns*.085*size,H=cone?.34*size*$('ch').value/100:0;
- for(let a=0;a<end;){const t=a/end,r=R*(1-t)+.025*size,out=u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v,Math.sin(a)*spin);
-  p.push(snap(c.p.clone().addScaledVector(out,r),c.n).p.addScaledVector(c.n,t*H));
+ for(let a=0;a<end;){const t=a/end,r=(R*(1-t)+.025*size)*k,out=u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v,Math.sin(a)*spin);
+  p.push(snap(c.p.clone().addScaledVector(out,r),c.n).p.addScaledVector(c.n,t*H*k));
   n.push(cone?out.multiplyScalar(.75).addScaledVector(c.n,.66).normalize():c.n.clone());a+=Math.min(.6,.045/r)}
  return{p,n,ids:[...p.keys()].filter(i=>i%10===0||i===p.length-1)};
 }
@@ -1320,7 +1325,7 @@ $('multi').onclick=()=>setMulti(!multiOn);$('tfp').onchange=()=>setMulti($('tfp'
 $('tfs2').onchange=()=>$('psn').checked=$('tfs2').checked;$('psn').addEventListener('change',()=>$('tfs2').checked=$('psn').checked);
 $('ec').onclick=()=>{const s=sel,c=s&&s.coil;if(!c)return;document.querySelector('[data-t=points]').click();document.querySelector('[data-m='+c.mode+']').click();
  $('cw').value=c.cw;$('ch').value=c.ch;$('ct').value=c.ct;$('sz').value=s.size*100;pickColor(s.color);spin=c.spin;document.querySelectorAll('#cd button').forEach(b=>b.classList.toggle('on',+b.dataset.d===spin));
- editing=s;s.hidden=true;sel=null;pend=[{p:new V().copy(c.p),n:new V().copy(c.n)}];redraw();showPending();$('msg').textContent='Adjust the coil, then Create braid.'};
+ editing=s;s.hidden=true;sel=null;pend=[{p:new V().copy(c.p),n:new V().copy(c.n),rot:c.rot,k:c.k}];redraw();showPending();$('msg').textContent='Adjust the coil, then Create braid.'};
 ['rs','rd'].forEach(i=>$(i).addEventListener('change',()=>{if(sel?.box)edit(i==='rs'?{rs:$(i).value/100}:{rd:$(i).value*Math.PI/180})}));
 $('braids').addEventListener('click',()=>$('boxc').hidden=!box);
 const bumpU={value:0};
