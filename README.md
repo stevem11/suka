@@ -8,6 +8,8 @@ paint braids on scalp model
 - `index.html`: page structure
 - `css/styles.css`: styling
 - `js/app.js`: logic
+- `js/ui.js`: braid card, history, GIF capture
+- `css/theme.css`: dark theme
 - `js/config.js`: public settings (library addresses)
 - `js/assets.js`: built-in head and menu pictures
 
