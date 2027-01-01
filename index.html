@@ -21,7 +21,7 @@
 <button data-t="select" title="Select" aria-label="Select"><svg viewBox="0 0 24 24"><path d="m4 4 17 7-8 2-3 8z"/></svg></button>
 <button data-t="pen" class="on" title="Draw" aria-label="Draw"><svg viewBox="0 0 24 24"><path d="M4 20v-4L16 4l4 4L8 20z"/></svg></button>
 <button data-t="erase" title="Erase" aria-label="Erase"><svg viewBox="0 0 24 24"><path d="m4 15 10-10 6 6-9 9H8zM9 10l6 6M11 20h10"/></svg></button>
-<button data-t="points" title="Point brush" aria-label="Point brush"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="19" cy="15" r="2.5"/><path d="M6.5 16 11 8M14 8l4 5"/></svg></button></div>
+<button data-t="points" title="Point brush" aria-label="Point brush"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="6" r="2.5"/><circle cx="19" cy="15" r="2.5"/><path d="M6.5 16 11 8M14 8l4 5"/></svg></button><button data-t="patch" title="Hair patch" aria-label="Hair patch"><svg viewBox="0 0 24 24"><path d="M4 20l2-8 7-3 7 4-3 7zM9 9V4M13 9l2-6M17 11l4-4"/></svg></button></div>
 <div id="pm" hidden><div id="pmh">Point brush</div>
 <div class="seg" id="pmm"><button data-m="path" class="on">Path</button><button data-m="flat">Flat coil</button><button data-m="cone">Cone</button></div>
 <p id="pmt"></p><div class="ctl" id="cww">Width<input id="cw" type="range" min="40" max="220" value="100" aria-label="Width"></div><div class="ctl" id="chw">Height<input id="ch" type="range" min="20" max="260" value="100" aria-label="Height"></div><div class="ctl" id="ctw">Turns (coil rate)<input id="ct" type="range" min="2" max="10" value="5" aria-label="Turns (coil rate)"></div><div class="ctl" id="crw">Rotate<input id="cr" type="range" min="-180" max="180" value="0" aria-label="Rotate"></div><div class="ctl" id="ctlw">Tilt<input id="ctl" type="range" min="-60" max="60" value="0" aria-label="Tilt"></div><div class="ctl" id="clfw">Lift<input id="clf" type="range" min="-30" max="60" value="0" aria-label="Lift"></div><div class="ctl" id="cdw">Direction<div class="seg" id="cd"><button data-d="1" class="on">Clockwise</button><button data-d="-1">Anti-clockwise</button></div></div>
@@ -56,6 +56,7 @@
 <div id="live"><select id="chd" aria-label="Head display"><option value="hide">Braids only</option><option value="ghost">Ghost head</option><option value="solid">Solid head</option></select><label><input id="ctr" type="checkbox" checked> Follow my face</label><label>Fit size<input id="cfs" type="range" min="60" max="160" value="100"></label><label>Fit height<input id="cfy" type="range" min="-60" max="60" value="0"></label></div>
 <button id="casnap">Take photo</button><button id="cazip" hidden>Save all photos</button><button id="caflip">Switch camera</button><button id="cax">Close camera</button></div>
 <input type="file" id="pick" accept="image/*" multiple hidden>
+<div id="hp" hidden><div id="hph">Hair patch</div>Amount<input id="pa" type="range" min="10" max="300" value="100" aria-label="Amount">Length<input id="pl" type="range" min="10" max="300" value="100" aria-label="Length">Lean<input id="pf" type="range" min="0" max="90" value="25" aria-label="Lean">Direction<input id="pr" type="range" min="-180" max="180" value="0" aria-label="Direction">Edge taper<input id="pe" type="range" min="0" max="100" value="60" aria-label="Edge taper"><label><input id="ps" type="checkbox" checked> Short behind ears and nape</label><div id="hpb"><button id="hpc">Create patch</button><button id="hpu">Undo point</button><button id="hpx">Clear</button></div></div>
 <div id="msg" role="status">Draw on the head. Drag the background to rotate.</div>
 <button id="pop" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>Delete braid</button>
 <button id="multi">Multi-select</button><button id="grp" hidden>Group</button><button id="ec" hidden>Edit coil</button>
@@ -67,4 +68,5 @@
 <script src="js/config.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/app.js"></script>
-<script src="js/ui.js"></script></body></html>
+<script src="js/ui.js"></script>
+<script src="js/extras.js"></script></body></html>
