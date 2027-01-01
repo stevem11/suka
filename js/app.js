@@ -385,7 +385,7 @@ $('ph').onclick=()=>{
 // baby hairs: fine curved wisps laid on the skin, to one side of the stroke
 const rnd=i=>{const x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
 function hairs(s,curve,n,len){
- const count=Math.min(800,Math.max(3,Math.round(len*s.dens))),pos=[],tg=[],braids=s.snap?strokes.filter(x=>!x.baby&&!x.hidden):[];
+ const count=Math.min(1200,Math.max(3,Math.round(len*s.dens*1.5))),pos=[],tg=[],braids=s.snap?strokes.filter(x=>!x.baby&&!x.hidden):[];
  for(let h=0;h<count;h++){
   const u=(h+rnd(h))/count,t=curve.getTangentAt(Math.min(1,u)),j=curve.getUtoTmapping(Math.min(1,u))*(n.length-1),up=n[Math.round(j)].clone(),
   side=new V().crossVectors(up,t).normalize(),L=.14*s.size*(.55+rnd(h+7)*.9),a0=s.dir+(rnd(h+3)-.5)*.6,bendBy=s.curl*(2.2+rnd(h+5)*1.6);
@@ -394,14 +394,15 @@ function hairs(s,curve,n,len){
   let near=null,ni=0,nd=.45;braids.forEach(b=>b.p.forEach((v,i)=>{const d=v.distanceTo(q);if(d<nd){nd=d;near=b;ni=i}}));
   if(near){const bp=near.p[ni];flow=near.p[Math.min(ni+1,near.p.length-1)].clone().sub(near.p[Math.max(ni-1,0)]).normalize();
    const up0=outward(bp),across0=new V().crossVectors(up0,flow).normalize(),sign=s.both?(h%2?1:-1):(q.clone().sub(bp).dot(across0)<0?-1:1);
-   out=across0.multiplyScalar(sign);q=bp.clone().addScaledVector(out,.042*near.size);lean=.6}
-  stick(q,.006);
+   out=across0.multiplyScalar(sign);q=bp.clone().addScaledVector(out,.014*near.size);lean=.6}
+  const rise=f=>near?near.size*.045*Math.pow(1-f,2.2):rnd(h+9)*.004;
+  stick(q,.004+rise(0));
   for(let k=0;k<=16;k++){const f=k/16,a=a0+lean+bendBy*f**1.4,d=out.clone().multiplyScalar(Math.cos(a)).addScaledVector(flow,Math.sin(a)),nm=outward(q);
-   d.addScaledVector(nm,-d.dot(nm)).normalize();if(k)q.addScaledVector(d,L/16);stick(q,.006);
+   d.addScaledVector(nm,-d.dot(nm)).normalize();if(k)q.addScaledVector(d,L/16);stick(q,.004+rise(f));
    const across=new V().crossVectors(d,nm).normalize(),ph=f*Math.PI*4+((h>>1)%2)*Math.PI;
    // weave: neighbouring hairs cross side to side, passing over and under
-   const c=q.clone().addScaledVector(across,Math.sin(ph)*s.weave*.022*Math.min(1,f*4));stick(c,.006+Math.max(0,Math.cos(ph))*s.weave*.008);
-   const w=across.multiplyScalar(.0028*(1-f*.9));pts.push([c.clone().add(w),c.clone().sub(w)])}
+   const c=q.clone().addScaledVector(across,Math.sin(ph)*s.weave*.022*Math.min(1,f*4));stick(c,.004+rise(f)+Math.max(0,Math.cos(ph))*s.weave*.008);
+   const w=across.multiplyScalar(.0019*(1-f*.92));pts.push([c.clone().add(w),c.clone().sub(w)])}
   for(let k=0;k<16;k++){const[a,b]=pts[k],[c,d]=pts[k+1];const dv=c.clone().sub(a).normalize();[a,b,c,b,d,c].forEach(v=>{pos.push(v.x,v.y,v.z);tg.push(dv.x,dv.y,dv.z)})}
  }
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
@@ -416,7 +417,8 @@ const closed=new Set();
 function renderTree(){
  const used=new Set();$('tl').replaceChildren();
  strokes.forEach(s=>{
-  if(!s.name||used.has(s.name)){const kind=s.baby?'Baby hair ':s.coil?'Coil ':'Braid ';do s.name=kind+String(++serial).padStart(3,'0');while(strokes.some(x=>x!==s&&x.name===s.name))}used.add(s.name);
+  if(s.box&&/^Braid /.test(s.name||''))s.name=s.name.replace('Braid','Root_Braid');
+  if(!s.name||used.has(s.name)){const kind=s.box?'Root_Braid ':s.baby?'Baby hair ':s.coil?'Coil ':'Braid ';do s.name=kind+String(++serial).padStart(3,'0');while(strokes.some(x=>x!==s&&x.name===s.name))}used.add(s.name);
  });
  const row_=s=>{
   const row=document.createElement('div');row.className='node'+(s===sel||more.includes(s)?' sel':'')+(s.baby?' baby':'')+(s.group?' grp':'');
@@ -780,11 +782,12 @@ function give(filename,data,now){
 function attempt(fn){return()=>{try{fn()}catch(e){$('dl').hidden=false;$('dln').textContent='Could not prepare the file';$('dls').textContent=String(e.message||e).slice(0,160);$('dlgo').onclick=null}}}
 $('dlx').onclick=()=>$('dl').hidden=true;
 const flat=a=>a.flatMap(v=>[+v.x.toFixed(4),+v.y.toFixed(4),+v.z.toFixed(4)]),vecs=a=>{const o=[];for(let i=0;i<a.length;i+=3)o.push(new V(a[i],a[i+1],a[i+2]));return o};
-$('save').onclick=attempt(()=>{const text=JSON.stringify({app:'braid-studio',customs:customs.map(c=>({...c,pos:c.pos.map(v=>+v.toFixed(5))})),
- strokes:strokes.map(s=>{const t=tails.get(s.p);return{...s,p:flat(s.p),n:flat(s.n),ids:anchors.get(s.p),tail:t&&{len:t.len,size:t.size,p:flat(t.p),n:flat(t.n)}}})});give(downloads?'braid-project.json':'braid-project.braid',text,true);if(!downloads){$('dl').hidden=true;$('msg').textContent='Project saved to your downloads.'}});
+const projectText=()=>JSON.stringify({app:'braid-studio',customs:customs.map(c=>({...c,pos:c.pos.map(v=>+v.toFixed(5))})),
+ strokes:strokes.map(s=>{const t=tails.get(s.p);return{...s,p:flat(s.p),n:flat(s.n),ids:anchors.get(s.p),tail:t&&{len:t.len,size:t.size,p:flat(t.p),n:flat(t.n)}}})});
+$('save').onclick=attempt(()=>{const text=projectText();give(downloads?'braid-project.json':'braid-project.braid',text,true);if(!downloads){$('dl').hidden=true;$('msg').textContent='Project saved to your downloads.'}});
 function openProject(text){
  const d=JSON.parse(text);if(d.app!=='braid-studio')throw 0;stopSim();
- const base=customs.length;(d.customs||[]).forEach((c,i)=>{customs.push(c);const id=base+i+2,b=document.createElement('button');b.textContent='Braid '+(base+i+1);b.onclick=()=>{style=id;[...$('braids').children].forEach(y=>y.classList.toggle('on',y===b))};$('braids').insertBefore(b,add)});
+ const base=0;(customs.length?[]:d.customs||[]).forEach((c,i)=>{customs.push(c);const id=base+i+2,b=document.createElement('button');b.textContent='Braid '+(base+i+1);b.onclick=()=>{style=id;[...$('braids').children].forEach(y=>y.classList.toggle('on',y===b))};$('braids').insertBefore(b,add)});
  const list=d.strokes.map(({ids,tail:t,...s})=>{const o={...s,style:s.style>1?s.style+base:s.style,p:vecs(s.p),n:vecs(s.n)};if(ids)anchors.set(o.p,ids);if(t)tails.set(o.p,{...t,p:vecs(t.p),n:vecs(t.n)});return o});
  serial=list.length;sel=null;loading=true;onBuilt=()=>$('msg').textContent='Project opened.';commit(list);loading=false;
 }
@@ -911,7 +914,7 @@ let sig='';
 function pvFrame(){
  if($('pv').hidden||pt++%10)return;
  const now=[th.toFixed(2),ph.toFixed(2),head.uuid,yaw.toFixed(2),lamp.visible,lamp.intensity,lamp.color.getHex(),lamp.position.toArray(),$('pvl').value,$('pvg').value,$('pvm').value,skin.color.getHex(),skin.emissiveIntensity,bumpU.value,...braidGroup.children.map(g=>g.visible+g.children[0].geometry.uuid+g.children[0].material.color.getHex())].join();
- if(now!==sig){sig=now;shoot(468,585)}
+ if(now!==sig){sig=now;shoot(702,878)}
 }
 $('pvb').onclick=()=>{$('pv').hidden=!$('pv').hidden;$('pvb').classList.toggle('on',!$('pv').hidden);pt=0;sig=''};
 $('pvx').onclick=()=>$('pvb').click();
@@ -939,7 +942,8 @@ const addc=document.createElement('input');addc.type='color';addc.id='addc';addc
 function showColors(){
  const all=[...new Set([...added,...cols])],pages=Math.ceil(all.length/6);page=(page+pages)%pages;
  const arrow=(t,label,d)=>{const b=document.createElement('button');b.className='arrow';b.textContent=t;b.setAttribute('aria-label',label);b.onclick=()=>{page+=d;showColors()};return b};
- $('cols').replaceChildren(arrow('\u2039','Previous colours',-1),...all.slice(page*6,page*6+6).map(swatch),arrow('\u203a','More colours',1),addc);
+ const box=$('cols');if(addc.parentNode!==box)box.append(addc);[...box.children].forEach(x=>{if(x!==addc)x.remove()});
+ [arrow('\u2039','Previous colours',-1),...all.slice(page*6,page*6+6).map(swatch),arrow('\u203a','More colours',1)].forEach(x=>box.insertBefore(x,addc));
  pickColor(color);
 }
 function useColor(c){color=c;pickColor(c);if(sel)edit({color:c})}
