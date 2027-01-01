@@ -30,10 +30,12 @@ input[type=checkbox]:checked:after{content:'✓';color:#eee;font:700 14px/1 syst
 /* folded braid card */
 #mini{display:none}
 #side.mini>:not(#mini):not(.drag){display:none!important}
-/* proportions from the guide: picture 116:100, slider about half the card, button under a fifth */
-#side.mini #mini{display:grid;gap:11px;background:#353535;border-radius:14px;padding:11px 11px 20px;box-shadow:var(--tray)}
-#mthumb{width:100%;height:auto;aspect-ratio:548/474;border:0;border-radius:10px;overflow:hidden;background:#f3f3f3;padding:0;color:#222}#mthumb img{width:100%;height:100%;object-fit:cover}
-#mrow{display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 7px}
-#msz{flex:0 0 112px;height:26px;-webkit-appearance:none;appearance:none;border-radius:13px;background:#1b1b1b;box-shadow:inset 0 2px 4px #000,inset 0 -1px 1px #ffffff4d}
-#msz::-webkit-slider-thumb{-webkit-appearance:none;width:62px;height:22px;border-radius:11px;background:#575757;box-shadow:var(--raise)}
-#mdot{width:42px;height:42px;flex:none;border-radius:50%;border:3px solid #ddd;box-shadow:inset 0 3px 6px #fff5,inset 0 -4px 7px #0007,0 2px 4px #000a}
+/* folded card at half size, same proportions: picture 116:100, slider about half, button under a fifth */
+#side.mini{width:140px;grid-template-columns:minmax(0,1fr)}
+#side.mini #mini{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:6px;background:#353535;border-radius:8px;padding:6px 6px 11px;box-shadow:var(--tray)}
+#mthumb{width:100%;height:auto;aspect-ratio:548/474;border:0;border-radius:5px;overflow:hidden;background:#f3f3f3;padding:0;color:#222;font-size:10px}#mthumb img{width:100%;height:100%;object-fit:cover;display:block}
+#mrow{display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 3px}
+#msz{flex:0 0 56px;width:56px!important;min-width:0;height:13px;margin:0;-webkit-appearance:none;appearance:none;border-radius:7px;background:#1b1b1b;box-shadow:inset 0 1px 2px #000,inset 0 -1px 1px #ffffff4d}
+#msz::-webkit-slider-thumb{-webkit-appearance:none;width:31px;height:11px;border-radius:6px;background:#575757;box-shadow:var(--raise)}
+#mdot{width:21px;height:21px;min-width:0;flex:none;padding:0;border-radius:50%;border:1.5px solid #ddd;box-shadow:inset 0 2px 3px #fff5,inset 0 -2px 4px #0007,0 1px 2px #000a}
+@media(max-width:640px){#side.mini{width:auto;left:auto!important}#side.mini #mini{width:124px;justify-self:end}}

@@ -14,10 +14,10 @@ function drawMini(){
 let classic=false;
 function morph(toMini){
  if(side.classList.contains('mini')===toMini)return;
- const from=side.offsetHeight;side.classList.toggle('mini',toMini);if(toMini)drawMini();placeGrip();
+ const from=side.offsetHeight,wide=side.offsetWidth;side.classList.toggle('mini',toMini);if(toMini)drawMini();placeGrip();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const ease={duration:320,easing:'cubic-bezier(.22,.8,.24,1)'};
- side.animate([{height:from+'px',overflow:'hidden'},{height:side.offsetHeight+'px',overflow:'hidden'}],ease);
+ side.animate([{height:from+'px',width:wide+'px',overflow:'hidden'},{height:side.offsetHeight+'px',width:side.offsetWidth+'px',overflow:'hidden'}],ease);
  [...side.children].forEach(c=>{if(c.offsetParent)c.animate([{opacity:0,transform:'translateY(-6px) scale(.97)'},{opacity:1,transform:'none'}],ease)});
 }
 function fold(){if(classic||hovering||picking||!$('sim').hidden||document.activeElement?.className==='typed')return later_();morph(true)}
@@ -120,3 +120,22 @@ async function gif(turn){
  th=start;recording=false;turnBtn.disabled=recBtn.disabled=false;sig='';
 }
 turnBtn.onclick=()=>gif(true);recBtn.onclick=()=>gif(false);
+
+// ---- view gizmo: every axis end snaps to its own view
+const SIDES=[['F','Front',[0,0,1],0,1.5708,'#56c'],['B','Back',[0,0,-1],Math.PI,1.5708,'#56c'],['L','Left',[1,0,0],1.5708,1.5708,'#5b4'],['R','Right',[-1,0,0],-1.5708,1.5708,'#5b4'],['T','Top',[0,1,0],0,.02,'#e44'],['U','Underside',[0,-1,0],0,3.12,'#e44']];
+const viewGiz=$('giz'),gsvg=viewGiz.querySelector('svg'),NS='http://www.w3.org/2000/svg';
+['gx','gy','gz'].forEach(i=>$(i).style.display='none');
+const axisEnds=SIDES.map(v=>{const g=document.createElementNS(NS,'g');g.innerHTML='<line x1="0" y1="0" stroke="'+v[5]+'" stroke-width="2.5"/><circle r="9.5" fill="'+v[5]+'"/><text text-anchor="middle" dy="3.5" font-size="10" font-weight="700" fill="#fff" stroke="none">'+v[0]+'</text><title>'+v[1]+' view</title>';g.style.cursor='pointer';gsvg.append(g);return g});
+let seen_='';
+function drawGizmo(){
+ const q=cam.quaternion.clone().invert(),key=q.toArray().map(n=>n.toFixed(3)).join();
+ if(key!==seen_){seen_=key;SIDES.map((v,i)=>({i,a:new V(...v[2]).applyQuaternion(q)})).sort((a,b)=>a.a.z-b.a.z).forEach(({i,a})=>{const g=axisEnds[i],x=a.x*37,y=-a.y*37;g.children[0].setAttribute('x2',x);g.children[0].setAttribute('y2',y);[g.children[1],g.children[2]].forEach(e=>{e.setAttribute(e.tagName==='circle'?'cx':'x',x);e.setAttribute(e.tagName==='circle'?'cy':'y',y)});g.style.opacity=a.z<-.2?.45:1;gsvg.append(g)})}
+ requestAnimationFrame(drawGizmo);
+}
+drawGizmo();
+viewGiz.title='Tap a letter for that view, or the middle to reset';
+viewGiz.onclick=e=>{
+ const r=gsvg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100-50,y=(e.clientY-r.top)/r.height*100-50,q=cam.quaternion.clone().invert();
+ let best=null,bd=14,near=-2;SIDES.forEach(v=>{const a=new V(...v[2]).applyQuaternion(q),d=Math.hypot(a.x*37-x,-a.y*37-y);if(d<14&&a.z>near){near=a.z;best=v}});
+ shift.set(0,0,0);if(best){th=best[3];ph=best[4];$('msg').textContent=best[1]+' view'}else{th=-1.35;ph=1.5;dist=5.6}
+};

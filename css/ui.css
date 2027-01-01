@@ -23,3 +23,9 @@
 /* room for the corner dots, and context rules for both themes */
 #pv,#lp,#pm,#tf,#cam{padding-bottom:18px!important}
 #boxc.dim,#bx.dim{display:none}.pill.off,#cols.off{opacity:.3}#cols.off{pointer-events:none}
+
+/* checkboxes: one left edge, box and words on one line, in both themes */
+label:has(>input[type=checkbox]){display:flex!important;flex-direction:row;justify-content:flex-start!important;align-items:center;gap:8px;width:100%;margin:0 0 8px;padding:0;text-align:left;line-height:16px}
+label>input[type=checkbox]{width:15px;height:15px;margin:0;flex:none}
+#mini>.drag{width:14px!important;height:9px!important;margin:-9px -4px -9px auto!important}#mini>.drag svg{width:8px;height:8px}
+#giz svg{overflow:visible}
