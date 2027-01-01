@@ -794,7 +794,7 @@ function openProject(text){
 // ---- 3D export: written straight from the meshes in short bursts, so the page never locks up
 function visibleMeshes(){
  buildWaiting(Infinity);const out=[];
- [...($('exh').checked?[head]:[]),...braidGroup.children.filter(g=>g.visible)].forEach(g=>{g.updateMatrixWorld(true);g.traverse(m=>{if(m.isMesh)out.push([m,g===head?'Head':(g.children[0].userData.s.name||'Braid')])})});return out;
+ [...($('exh').checked?[head]:[]),...braidGroup.children.filter(g=>g.visible)].forEach(g=>{g.updateMatrixWorld(true);g.traverse(m=>{if(!m.isMesh)return;const s=g===head?null:g.children[0].userData.s;out.push([m,s?s.name||'Braid':'Head',s])})});return out;
 }
 async function objFile(step){
  const list=visibleMeshes(),parts=[],v=new V;let base=1,t=performance.now();
@@ -806,17 +806,27 @@ async function objFile(step){
  }
  return new Blob(parts);
 }
+// what Blender needs to make the braid move again: evenly spaced points, how many are held by the scalp, and the sim sliders
+function physicsData(s){
+ const all=[...s.p,...tail(s).p],path=[],STEPLEN=.08;let pinned=0,run=STEPLEN;
+ all.forEach((q,i)=>{if(i)run+=q.distanceTo(all[i-1]);if(run>=STEPLEN||i===all.length-1||i===s.p.length-1){path.push(+q.x.toFixed(4),+q.y.toFixed(4),+q.z.toFixed(4));if(i<s.p.length)pinned++;run=0}});
+ return{path,pinned,size:s.size,weight:$('sw').value/100,stiffness:$('ss').value/100,damping:$('sd').value/100};
+}
 async function glbFile(step){
  const list=visibleMeshes(),bin=[],g={asset:{version:'2.0',generator:'Braid Studio'},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[]},mats=new Map(),owners=new Map(),v=new V,nm=new THREE.Matrix3();let size=0,t=performance.now();
  const store=(a,target,extra)=>{const pad=(4-a.byteLength%4)%4;bin.push(a);if(pad)bin.push(new Uint8Array(pad));g.bufferViews.push({buffer:0,byteOffset:size,byteLength:a.byteLength,target});size+=a.byteLength+pad;return g.accessors.push({bufferView:g.bufferViews.length-1,...extra})-1};
  for(let k=0;k<list.length;k++){
-  const[m,name]=list[k],{position:p,normal:n}=m.geometry.attributes,ix=m.geometry.index,P=new Float32Array(p.count*3),N=new Float32Array(p.count*3),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];nm.getNormalMatrix(m.matrixWorld);
+  const[m,name,stroke]=list[k],{position:p,normal:n}=m.geometry.attributes,ix=m.geometry.index,P=new Float32Array(p.count*3),N=new Float32Array(p.count*3),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];nm.getNormalMatrix(m.matrixWorld);
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).toArray(P,i*3);for(let a=0;a<3;a++){const x=P[i*3+a];if(x<lo[a])lo[a]=x;if(x>hi[a])hi[a]=x}v.fromBufferAttribute(n,i).applyNormalMatrix(nm);if(!v.lengthSq())v.set(0,1,0);v.toArray(N,i*3)}
   const c=m.material.color,key=c.getHexString();if(!mats.has(key))mats.set(key,g.materials.push({name:'#'+key,doubleSided:true,pbrMetallicRoughness:{baseColorFactor:[c.r**2.2,c.g**2.2,c.b**2.2,1],metallicFactor:0,roughnessFactor:.7}})-1);
   const prim={attributes:{POSITION:store(P,34962,{componentType:5126,count:p.count,type:'VEC3',min:lo,max:hi}),NORMAL:store(N,34962,{componentType:5126,count:p.count,type:'VEC3'})},material:mats.get(key)};
   if(ix){const small=p.count<65535;prim.indices=store((small?Uint16Array:Uint32Array).from(ix.array),34963,{componentType:small?5123:5125,count:ix.count,type:'SCALAR'})}
-  const id=g.nodes.push({name:name+' part '+(k+1),mesh:g.meshes.push({primitives:[prim]})-1})-1;
-  if(!owners.has(name)){owners.set(name,g.nodes.push({name,children:[]})-1);g.scenes[0].nodes.push(owners.get(name))}g.nodes[owners.get(name)].children.push(id);
+  if(!owners.has(name)){
+   const node={name,mesh:g.meshes.push({name,primitives:[]})-1};
+   if(stroke&&!stroke.baby)node.extras={braid:physicsData(stroke)};
+   owners.set(name,node);g.scenes[0].nodes.push(g.nodes.push(node)-1);
+  }
+  g.meshes[owners.get(name).mesh].primitives.push(prim);
   if(performance.now()-t>30){step((k+1)/list.length);await pause();t=performance.now()}
  }
  g.buffers.push({byteLength:size});let json=new TextEncoder().encode(JSON.stringify(g));const fill4=new Uint8Array((4-json.length%4)%4).fill(32),len=json.length+fill4.length;
@@ -921,7 +931,11 @@ $('pvx').onclick=()=>$('pvb').click();
 $('pvs').onclick=()=>{shoot(1600,2000);$('pvc').toBlob(b=>{give('braid-preview.png',b);pt=0;sig=''})};
 // user light: a movable lamp that works in the editor and the preview
 const baseLights=[];scene.traverse(o=>{if(o.isLight&&o.parent!==studio)baseLights.push([o,o.intensity])});
-const lamp=new THREE.PointLight(0xffffff,1,14,1),bulb=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),new THREE.MeshBasicMaterial());
+const lamp=new THREE.PointLight(0xffffff,1,14,1),bulb=new THREE.Sprite(new THREE.SpriteMaterial({depthTest:false,transparent:true,map:(()=>{
+ const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.scale(128/24,128/24);x.lineCap=x.lineJoin='round';
+ const art=new Path2D('M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.8.7-1 1.5-1 3.5h-5c0-2-.2-2.8-1-3.5zM12 1v1.5M3.5 9H2M22 9h-1.5M5.5 3.5l1 1M18.5 3.5l-1 1');
+ x.strokeStyle='#222';x.lineWidth=3.6;x.stroke(art);x.strokeStyle='#fff';x.lineWidth=1.7;x.stroke(art);return new THREE.CanvasTexture(c)})()}));
+bulb.scale.set(.22,.22,1);bulb.renderOrder=3;
 lamp.shadow.mapSize.set(1024,1024);lamp.shadow.bias=-.003;lamp.castShadow=true;scene.add(lamp,bulb);
 function setLamp(){
  lamp.visible=$('lo').checked;lamp.color.set($('lc').value);lamp.intensity=$('li').value/45;
