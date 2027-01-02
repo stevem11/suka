@@ -417,11 +417,12 @@ const closed=new Set();
 function renderTree(){
  const used=new Set();$('tl').replaceChildren();
  strokes.forEach(s=>{
+  if(s.patch&&/^Braid /.test(s.name||''))s.name=s.name.replace('Braid','Hair_patch');
   if(s.box&&/^Braid /.test(s.name||''))s.name=s.name.replace('Braid','Root_Braid');
-  if(!s.name||used.has(s.name)){const kind=s.box?'Root_Braid ':s.baby?'Baby hair ':s.coil?'Coil ':'Braid ';do s.name=kind+String(++serial).padStart(3,'0');while(strokes.some(x=>x!==s&&x.name===s.name))}used.add(s.name);
+  if(!s.name||used.has(s.name)){const kind=s.patch?'Hair_patch ':s.box?'Root_Braid ':s.baby?'Baby hair ':s.coil?'Coil ':'Braid ';do s.name=kind+String(++serial).padStart(3,'0');while(strokes.some(x=>x!==s&&x.name===s.name))}used.add(s.name);
  });
  const row_=s=>{
-  const row=document.createElement('div');row.className='node'+(s===sel||more.includes(s)?' sel':'')+(s.baby?' baby':'')+(s.group?' grp':'');
+  const row=document.createElement('div');row.dataset.i=strokes.indexOf(s);row.className='node'+(s===sel||more.includes(s)?' sel':'')+(s.baby?' baby':'')+(s.group?' grp':'');
   const btn=(html,label,f)=>{const b=document.createElement('button');b.innerHTML=html;b.title=label;b.setAttribute('aria-label',label+' '+s.name);b.onclick=f;row.append(b);return b};
   const name=btn('<span></span><i></i>','Select',()=>{if(s.locked||s.hidden){$('msg').textContent='Unlock and show this path to edit it.';return}choose(s)});name.onclick=e=>{if(s.locked||s.hidden){$('msg').textContent='Unlock and show this path to edit it.';return}
    if(e.shiftKey&&sel){const i=strokes.indexOf(treeAnchor&&strokes.includes(treeAnchor)?treeAnchor:sel),j=strokes.indexOf(s);more=strokes.slice(Math.min(i,j),Math.max(i,j)+1).filter(x=>x!==sel&&!x.locked&&!x.hidden);redraw();return}
@@ -437,8 +438,8 @@ function renderTree(){
  strokes.forEach(s=>{
   if(!s.group){$('tl').append(row_(s));return}
   if(seen.has(s.group))return;seen.add(s.group);
-  const id=s.group,all=strokes.filter(x=>x.group===id),shut=closed.has(id),hidden=all.every(x=>x.hidden),locked=all.every(x=>x.locked),title='Group '+seen.size;
-  const head_=document.createElement('div');head_.className='node folder'+(all.every(x=>x===sel||more.includes(x))?' sel':'');
+  const id=s.group,all=strokes.filter(x=>x.group===id),shut=closed.has(id),hidden=all.every(x=>x.hidden),locked=all.every(x=>x.locked),title=all[0].groupName||'Group '+seen.size;
+  const head_=document.createElement('div');head_.dataset.i=strokes.indexOf(all[0]);head_.className='node folder'+(all.every(x=>x===sel||more.includes(x))?' sel':'');
   const btn=(html,label,f)=>{const b=document.createElement('button');b.innerHTML=html;b.title=label;b.setAttribute('aria-label',label+' '+title);b.onclick=f;head_.append(b);return b};
   btn(shut?'\u25b8':'\u25be',shut?'Expand':'Collapse',()=>{shut?closed.delete(id):closed.add(id);renderTree()}).className='fold';
   const name=btn('<span></span><i></i>','Select',()=>{const free=all.filter(x=>!x.locked&&!x.hidden);if(!free.length){$('msg').textContent='Unlock and show the group to edit it.';return}more=[];choose(free[0])});
@@ -499,7 +500,7 @@ function shine(camera,renderer){
 }
 // what each built braid depended on, so a redraw only rebuilds braids that changed
 const made=new WeakMap(),rooted=()=>strokes.filter(x=>!x.baby&&!x.hidden),groupOf=s=>braidGroup.children.find(g=>g.children[0].userData.s===s);
-function build(s){const g=make(s);g.visible=!s.hidden;made.set(g,{tail:tails.get(s.p),moving:!!sim,near:s.baby&&s.snap?rooted():null});return g}
+function build(s){if(s.patch){const g=patchGroup(s);g.visible=!s.hidden;return g}const g=make(s);g.visible=!s.hidden;made.set(g,{tail:tails.get(s.p),moving:!!sim,near:s.baby&&s.snap?rooted():null});return g}
 function current(g,s){const m=made.get(g);if(!m||m.tail!==tails.get(s.p)||m.moving!==!!sim)return false;if(!m.near)return true;const now=rooted();return now.length===m.near.length&&now.every((x,i)=>x===m.near[i])}
 function make(s){
  const g=new THREE.Group(),mat=hairMat(s.color);mat.map=mat.bumpMap=tex;mat.bumpScale=.004;
@@ -583,7 +584,7 @@ let base=null,before=null;
 function erase(e){
  const h=castB(e);if(!h||cast(e,head)?.distance<h.distance-.1)return;
  const s=h.object.userData.s;
- if(eraseBy==='stroke'){strokes=strokes.filter(x=>x!==s);drop(groupOf(s));return}
+ if(eraseBy==='stroke'||s.patch){strokes=strokes.filter(x=>x!==s);drop(groupOf(s));return}
  const dd=s.p.map(v=>v.distanceTo(h.point)),min=Math.min(...dd),r=Math.max(.09,min+.001);
  const td=tail(s).p.map(v=>v.distanceTo(h.point)),tm=Math.min(...td);
  if(tm<min){const q={...s,hang:td.indexOf(tm)*STEP/2.4};strokes=strokes.map(x=>x===s?q:x);drop(groupOf(s));braidGroup.add(build(q));return}
@@ -595,7 +596,7 @@ function erase(e){
 }
 function endErase(){if(before&&before!==strokes){strokes=holdJoints(sync(before,strokes));past.push(before);future=[];redraw()}before=null}
 // a braid whose tip is close to where the pen lands gets continued
-function nearTip(pt){let best=null,bd=Infinity;strokes.forEach(s=>{if(!s.baby!==!baby||s.hidden||s.locked||s.box)return;const d=s.p[s.p.length-1].distanceTo(pt);if(d<.1+.05*s.size&&d<bd){best=s;bd=d}});return best}
+function nearTip(pt){let best=null,bd=Infinity;strokes.forEach(s=>{if(!s.baby!==!baby||s.hidden||s.locked||s.box||s.patch)return;const d=s.p[s.p.length-1].distanceTo(pt);if(d<.1+.05*s.size&&d<bd){best=s;bd=d}});return best}
 function cancel(){if(live)drop(live);live=cur=null;if(base){base=null;redraw()}}
 cv.onpointerdown=e=>{
  cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,e);moved=0;
@@ -606,7 +607,7 @@ cv.onpointerdown=e=>{
  const h=cast(e,head);
  const hi=tool==='select'?pickHandle(e):null;
  if(hi!==null){startDrag(hi);mode='handle'}
- else if(tool==='points'||(tool==='pen'&&box&&h))mode='orbit';
+ else if(tool==='points'||tool==='patch'||(tool==='pen'&&box&&h))mode='orbit';
  else if(tool==='pen'&&h){mode='draw';base=nearTip(h.point);
   if(base){cur={...base,p:[...base.p],n:[...base.n]};drop(groupOf(base));cur.hang=0;live=build(cur);braidGroup.add(live)}
   else cur={p:[],n:[],tp:$('tp').value/100,size:$('sz').value/100,color,style,hang:0,baby,dens:+$('dn').value,curl:$('cl').value/100,dir:$('di').value*Math.PI/180,weave:$('wv').value/100,snap:$('sn').checked,both:$('bo').checked};
@@ -627,9 +628,9 @@ cv.onpointermove=e=>{
 cv.onpointerup=cv.onpointercancel=e=>{
  ptr.delete(e.pointerId);if(tc)tc.enabled=true;
  if(mode==='gizmo'&&e.type==='pointercancel')dropGizmo();
- if(mode==='orbit'&&moved<8&&e.type==='pointerup'&&(tool==='points'||(tool==='pen'&&box)))tap(e);
+ if(mode==='orbit'&&moved<8&&e.type==='pointerup'&&(tool==='points'||tool==='patch'||(tool==='pen'&&box)))tap(e);
  if(mode==='draw'&&cur){const s=cur,old=base;if(s.p.length>(old?old.p.length:2)){s.hang=s.baby?0:old?old.hang:$('hg').value/100;base=null;cancel();commit(old?strokes.map(x=>x===old?s:x):[...strokes,s])}else cancel()}
- else if(mode==='erase'||mode==='handle'){if(mode==='handle'){if(moved<8)tapPoint(drag.i,multiOn||e.shiftKey||e.ctrlKey||e.metaKey);else endDrag()}endErase();showHandles()}
+ else if(mode==='erase'||mode==='handle'){if(mode==='handle'){if(moved<8)tapPoint(drag.i,$('tfp').checked);else endDrag()}endErase();showHandles()}
  else if(tool==='select'&&mode==='orbit'&&moved<8){const h=castB(e);if(h&&sel&&(multiOn||e.shiftKey||e.ctrlKey||e.metaKey)){toggle(h.object.userData.s)}else{more=[];const same=h&&h.object.userData.s===sel;ringAt=null;if(same)insertPoint(h.point);else popAt=null;sel=h?h.object.userData.s:null;withGroup();}if(sel){$('tp').value=(sel.tp||0)*100;$('sz').value=sel.size*100;$('hg').value=(sel.hang||0)*100;if(sel.baby){$('dn').value=sel.dens;$('cl').value=sel.curl*100;$('di').value=Math.round(sel.dir*180/Math.PI);$('wv').value=sel.weave*100;$('sn').checked=sel.snap;$('bo').checked=sel.both}}redraw()}
  if(!ptr.size)mode=null;
 };
@@ -644,7 +645,7 @@ $('giz').onclick=()=>{shift.set(0,0,0);th=-1.35;ph=1.5;dist=5.6};
 document.querySelectorAll('#tools button').forEach(b=>b.onclick=()=>{
  if(b.dataset.t!=='points'){if(editing){pend=null;endEdit();showPending()}else finishPoints()}tool=b.dataset.t;$('em').hidden=tool!=='erase';$('pm').hidden=tool!=='points';ringAt=null;if(tool==='select')loadGizmo();document.querySelectorAll('#tools button').forEach(x=>x.classList.toggle('on',x===b));
  if(sel&&tool!=='select'){sel=null;redraw()}
- $('msg').textContent={pen:'Draw on the head. Drag the background to rotate.',select:'Tap a braid, then tap or drag its points.',erase:'Rub over a braid to erase that section.',points:'Drag the background or head to rotate.'}[tool]});
+ $('msg').textContent={pen:'Draw on the head. Drag the background to rotate.',select:'Tap a braid, then tap or drag its points.',erase:'Rub over a braid to erase that section.',patch:'Tap the scalp to outline the patch.',points:'Drag the background or head to rotate.'}[tool]});
 const cols=['#1c1a1b','#4a2a1a','#8a5a30','#c9a05a','#7a2e1e','#2a35a8','#5b2585'],names=['Natural black','Chestnut brown','Light brown','Blonde','Auburn','Blue','Purple'];
 function pickColor(c){color=c;document.querySelectorAll('#cols button,#recent button').forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
 cols.forEach((c,i)=>{const b=document.createElement('button');b.style.backgroundColor=c;b.dataset.c=c;b.title=names[i];b.setAttribute('aria-label',names[i]);b.onclick=()=>{pickColor(c);if(sel)edit({color:c});else $('msg').textContent='Colour set for new braids. Select a braid to recolour it.'};$('cols').append(b)});
@@ -741,7 +742,7 @@ function simStep(){
  sim.forEach(({s,t,p})=>{tails.set(s.p,{len:t.len,size:t.size,p:p.map(q=>q.clone()),n:p.map(q=>outward(q))});
   drop(groupOf(s));braidGroup.add(build(s))});
 }
-const ranges=[...document.querySelectorAll('#side input[type=range],#lp input[type=range],#pm input[type=range]')];
+const ranges=[...document.querySelectorAll('#side input[type=range],#lp input[type=range],#pm input[type=range],#hp input[type=range]')];
 ranges.forEach(r=>{const box=document.createElement('div');box.className='pill';r.before(box);
  const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',(t==='+'?'More ':'Less ')+r.getAttribute('aria-label'));b.onclick=()=>{f();r.dispatchEvent(new Event('change'))};return b};
  box.append(btn('−',()=>r.stepDown(5)),r,btn('+',()=>r.stepUp(5)))});
@@ -1089,6 +1090,7 @@ function hoverSnap(e){
  ringAt={p:t.p,text:!flat?'Centre here':!pend?(t.end!==null&&!t.s.locked?'Continue '+t.s.name:'Start underneath '+t.s.name):own&&own.s===t.s?'Cross over':t.end!==null?(fusable(penLook(),t.s)?'Join to ':'Tie to ')+t.s.name:'Cross over, or finish underneath'};
 }
 function tap(e){
+ if(tool==='points'&&pmode==='patch'){patchTap(e);return}
  const h=cast(e,head),brush=tool==='points';let n=null;
  if(h){n=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(n.dot(ray.ray.direction)>0)n.negate()}
  if(brush){
@@ -1113,7 +1115,7 @@ function coil(c){
 }
 const pendingPath=()=>pmode==='path'?weavePath(pend):coil(pend[pend.length-1]);
 function panel(){
- $('pmt').textContent={path:continuing()?'Carries on '+continuing().s.name+'. Tap where the braid goes next, then create.':pend?'Tap the next points, then create.':'Tap the scalp to drop points, or tap the end of a braid or the tip of a cone to carry it on.',flat:'Tap to place the centre, or drag the blue point to move it.',cone:'Tap to place the centre, or drag the blue point to move it.'}[pmode];
+ $('pmt').textContent={patch:'',path:continuing()?'Carries on '+continuing().s.name+'. Tap where the braid goes next, then create.':pend?'Tap the next points, then create.':'Tap the scalp to drop points, or tap the end of a braid or the tip of a cone to carry it on.',flat:'Tap to place the centre, or drag the blue point to move it.',cone:'Tap to place the centre, or drag the blue point to move it.'}[pmode];
  $('cww').hidden=$('chw').hidden=pmode!=='cone';$('ctw').hidden=$('cdw').hidden=$('crw').hidden=$('ctlw').hidden=$('clfw').hidden=pmode==='path';$('pmu').hidden=pmode!=='path';
  $('pmf').textContent=continuing()?'Continue braid':'Create braid';
  $('pmf').disabled=!pend||(pmode==='path'&&pend.length<2);
