@@ -783,7 +783,8 @@ function give(filename,data,now){
 function attempt(fn){return()=>{try{fn()}catch(e){$('dl').hidden=false;$('dln').textContent='Could not prepare the file';$('dls').textContent=String(e.message||e).slice(0,160);$('dlgo').onclick=null}}}
 $('dlx').onclick=()=>$('dl').hidden=true;
 const flat=a=>a.flatMap(v=>[+v.x.toFixed(4),+v.y.toFixed(4),+v.z.toFixed(4)]),vecs=a=>{const o=[];for(let i=0;i<a.length;i+=3)o.push(new V(a[i],a[i+1],a[i+2]));return o};
-const projectText=()=>JSON.stringify({app:'braid-studio',customs:customs.map(c=>({...c,pos:c.pos.map(v=>+v.toFixed(5))})),
+let modelId='classic';
+const projectText=()=>JSON.stringify({app:'braid-studio',head:modelId,customs:customs.map(c=>({...c,pos:c.pos.map(v=>+v.toFixed(5))})),
  strokes:strokes.map(s=>{const t=tails.get(s.p);return{...s,p:flat(s.p),n:flat(s.n),ids:anchors.get(s.p),tail:t&&{len:t.len,size:t.size,p:flat(t.p),n:flat(t.n)}}})});
 $('save').onclick=attempt(()=>{const text=projectText();give(downloads?'braid-project.json':'braid-project.braid',text,true);if(!downloads){$('dl').hidden=true;$('msg').textContent='Project saved to your downloads.'}});
 function openProject(text){
