@@ -71,3 +71,9 @@ body:not(.classic) #hp button{background:#565656;color:#eee}
 body.classic #models .box{background:#eee;color:#111}body.classic #models button{background:#fff;color:#111}
 /* head thumbnails: 64 x 64, drawn from 128 px files so they stay sharp */
 #models .box{width:min(260px,100%)}#models img{width:64px;height:64px;aspect-ratio:auto}
+/* AI enhance */
+#aigo{grid-column:1/-1;width:auto;height:32px;border-radius:8px;background:#fff;font-weight:600}body:not(.classic) #aigo{background:#565656;color:#eee}
+#ai{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#000a;padding:12px}#ai[hidden]{display:none}
+#ai .box{width:min(380px,100%);max-height:100%;overflow-y:auto;display:grid;gap:8px;padding:14px;border-radius:16px;background:#222;color:#ddd;font-size:11px}
+#ai img{width:100%;max-height:52vh;object-fit:contain;border-radius:8px}#ai p{margin:0}#ai input{height:30px;border-radius:8px;border:1px solid #555;background:#111;color:#eee;padding:0 8px;font-size:16px}
+#ai .btns{display:flex;gap:6px;flex-wrap:wrap}#ai button{flex:1;width:auto;height:32px;border-radius:8px;background:#565656;color:#eee;padding:0 10px}#ai button[hidden]{display:none}
