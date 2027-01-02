@@ -64,3 +64,10 @@ body:not(.classic) #hp button{background:#565656;color:#eee}
  #pm #pmf{height:28px!important}#pm .seg button,#hpb button{height:26px!important;font-size:10px}#pm #pmm.seg button{height:34px!important}
  #pm>.drag{display:none!important}
 }
+#models{position:fixed;inset:0;display:grid;place-items:center;background:#0009;z-index:60;padding:16px}#models[hidden]{display:none}
+#models .box{width:min(380px,100%);display:grid;gap:10px;padding:14px;border-radius:16px;background:#222;color:#ddd;font-size:12px;box-shadow:0 8px 30px #000a}
+#models .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}#models button{width:auto;height:auto;border-radius:10px;background:#555;color:#eee;padding:8px;display:grid;gap:6px;justify-items:center}
+#models img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#666}#mnote{margin:0}#mnote:empty{display:none}
+body.classic #models .box{background:#eee;color:#111}body.classic #models button{background:#fff;color:#111}
+/* head thumbnails: 64 x 64, drawn from 128 px files so they stay sharp */
+#models .box{width:min(260px,100%)}#models img{width:64px;height:64px;aspect-ratio:auto}

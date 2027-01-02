@@ -67,7 +67,7 @@ let shownFor=null;
 setInterval(()=>{
  const p=sel&&sel.patch?sel:null,drawing=tool==='points'&&pmode==='patch',hp=$('hp'),host=p&&tool!=='points'?document.body:$('pm');
  if(hp.parentNode!==host)host.append(hp);hp.classList.toggle('inside',host===$('pm'));hp.hidden=!(drawing||(p&&tool!=='points'));$('pm').classList.toggle('patching',pmode==='patch');
- $('hpb').hidden=!drawing;
+ $('hpb').hidden=!drawing;if(host===$('pm'))hp.classList.remove('covered');
  if(!drawing&&outline.length){outline=[];showOutline()}
  if(p&&p!==shownFor){Object.entries(PATCH).forEach(([id,k])=>$(id).value=p[k]);$('ps').checked=p.short}shownFor=p;
  // several points can only be chosen while the box is ticked
@@ -119,9 +119,9 @@ tl.addEventListener('click',e=>{const name=e.target.closest('.name');if(!name)re
 // ---- panels: the one opened last sits on top; menus close each other; phones show one at a time
 const FLOAT=['pv','lp','pm','tf','cam','im','ex','hist','hp'],MENUS=['im','ex','hist'],phone=matchMedia('(max-width:640px)');
 let order=[],top_=20;
-function restack(){FLOAT.forEach(id=>$(id).classList.toggle('covered',phone.matches&&order.length>0&&order[order.length-1]!==id))}
+function restack(){FLOAT.forEach(id=>$(id).classList.toggle('covered',!$(id).classList.contains('inside')&&phone.matches&&order.length>0&&order[order.length-1]!==id))}
 const watch_=new MutationObserver(list=>list.forEach(m=>{
- const e=m.target,id=e.id,open=!e.hidden,was=order.includes(id);
+ const e=m.target,id=e.id,open=!e.hidden&&!e.classList.contains('inside'),was=order.includes(id);
  if(open&&!was){order.push(id);e.style.zIndex=++top_;if(MENUS.includes(id))MENUS.forEach(o=>{if(o!==id)$(o).hidden=true});else MENUS.forEach(o=>$(o).hidden=true)}
  if(!open&&was)order=order.filter(x=>x!==id);
  restack();
